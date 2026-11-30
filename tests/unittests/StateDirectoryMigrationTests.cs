@@ -3,7 +3,7 @@ using TsuMind.Audit.Core.Pro;
 namespace TsuMind.Audit.Tests;
 
 /// <summary>
-/// TM7 B8: chuyen thu muc du lieu <c>tsudev\tsuswico</c> -> <c>TsuMIND\TsuSwico</c> lan chay dau. Cho cu GIU (TM11 moi
+/// TM7 B8: chuyen thu muc du lieu <c>tsudev\tsuswico</c> -> <c>TsuMIND\TsuSwico</c> lan chay dau. Cho cu GIU (TM11 moi TMNC-EXCEPTION: ten/duong dan cu
 /// go), cai dat/phien cu doc duoc o cho moi, hang C khong tao tep khi khong co gi de chuyen, dang xuat xoa ca hai.
 /// </summary>
 public sealed class StateDirectoryMigrationTests : IDisposable

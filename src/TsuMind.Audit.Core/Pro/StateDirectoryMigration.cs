@@ -1,8 +1,8 @@
 namespace TsuMind.Audit.Core.Pro;
 
 /// <summary>
-/// Buoc chuyen thu muc du lieu lan chay dau sau doi ten TsuDEV -> TsuMIND (TM7 B8, TSUMIND_MIGRATION muc 0.5):
-/// <c>%LOCALAPPDATA%\tsudev\tsuswico\</c> (cu) -> <c>%LOCALAPPDATA%\TsuMIND\TsuSwico\</c> (moi).
+/// Buoc chuyen thu muc du lieu lan chay dau sau doi ten TsuDEV -> TsuMIND (TM7 B8, TSUMIND_MIGRATION muc 0.5): TMNC-EXCEPTION: ten/duong dan cu
+/// <c>%LOCALAPPDATA%\tsudev\tsuswico\</c> (cu) -> <c>%LOCALAPPDATA%\TsuMIND\TsuSwico\</c> (moi). TMNC-EXCEPTION: ten/duong dan cu
 ///
 /// Quy tac: cho moi TRONG va cho cu CO tep ⇒ CHEP (khong di chuyen) sang cho moi; cho cu giu nguyen toi TM11, chi
 /// them tep danh dau <see cref="MarkerFile"/> de khong chep lai lan nua. Refresh token DPAPI chep sang van giai ma
@@ -53,7 +53,7 @@ public static class StateDirectoryMigration
             Directory.Move(staging, newDirectory);
 
             File.WriteAllText(Path.Combine(legacyDirectory, MarkerFile),
-                "Du lieu da chep sang " + newDirectory + " (doi ten TsuDEV -> TsuMIND). Thu muc nay giu lai de tuong thich," +
+                "Du lieu da chep sang " + newDirectory + " (doi ten TsuDEV -> TsuMIND). Thu muc nay giu lai de tuong thich," + // TMNC-EXCEPTION: ten cu
                 " se xoa o ban sau.\r\n");
             return Outcome.Migrated;
         }
@@ -64,7 +64,7 @@ public static class StateDirectoryMigration
     /// <summary>
     /// "Dang xuat va xoa du lieu cuc bo" phai xoa CA cho cu: neu khong, ban sao refresh token o cho cu van nam tren
     /// dia sau khi nguoi dung tuong da xoa. Xoa moi tep du lieu cua app + tep danh dau, roi thu muc rong (ca cha
-    /// <c>tsudev\</c> neu rong).
+    /// <c>tsudev\</c> neu rong). TMNC-EXCEPTION: ten/duong dan cu
     /// </summary>
     public static void ClearLegacy(string legacyDirectory)
     {
