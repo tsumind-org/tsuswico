@@ -1,6 +1,8 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> **Phiên kế tiếp:** đọc `logs/handover/20261123-01_av1-resend-chan.md` mục 2-3 (`v26.11.2201` đã phát hành; winget #484563 + #486462 chờ; AV1: thư DeepInstinct ĐÃ GỬI 23/11 (Resend team B); APEX 👤 tự nộp; đo lại VT sau 3-7 ngày).
+> **Phiên kế tiếp (30/11):** làm `docs/PLAN.md` Phase TM7 (B0-B2 → B4 → B3/B5 → B8 → B7), phiếu TM7. ⚠ XK3 còn MỞ.
+
+> **Trước đó:** đọc `logs/handover/20261123-01_av1-resend-chan.md` mục 2-3 (`v26.11.2201` đã phát hành; winget #484563 + #486462 chờ; AV1: thư DeepInstinct ĐÃ GỬI 23/11 (Resend team B); APEX 👤 tự nộp; đo lại VT sau 3-7 ngày).
 
 > ## ⚠️ QUAN HỆ VỚI `docs/STATE.md` - đọc trước khi ghi vào file này
 >
@@ -17,8 +19,8 @@
 > **`docs/STATE.md` thắng**. File này chỉ trỏ tới đó, không chép lại nội dung
 > (`AGENTS.md` mục 1: mỗi tri thức ghi một lần duy nhất).
 
-- **Phiên gần nhất:** tsuswico-6e - 22/11/2026
-- **Bàn giao gần nhất:** `logs/handover/20261123-01_av1-resend-chan.md`
+- **Phiên gần nhất:** tsuswico-10 - 30/11/2026 (TM7 B11 xong, #90)
+- **Bàn giao gần nhất:** `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (mục 7; việc kế: `docs/PLAN.md` Phase TM7 - B0-B2 rồi B3-B8)
 
 ## Hàng đợi task (làm từ trên xuống)
 

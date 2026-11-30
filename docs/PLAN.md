@@ -186,6 +186,25 @@ Làm ở phiên S004 (20/08/2026).
 - ⛔ **Giới hạn không sửa được bằng mã:** `26.8.18`/`26.8.18.2` đã cài trên máy
       người dùng không đọc được số hiệu dạng mới - `docs/STATE.md` mục 4.7
 
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_*`)
+
+Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xanh.
+
+- [x] B11 URL GitHub `tsumind-org` + bộ quy ước v10.7.0 (#90, 30/11/2026; kèm PRO3 phần 7.3/7.5/7.6 + token mới)
+- [ ] B0-B2 kiểm kê + `allowlist-legacy.txt` (đo 30/11: `check-naming` full 1460 dòng)
+- [ ] B3 văn bản hiển thị TsuDEV → TsuMIND, `Tsu Swico` → `TsuSwico` (cần chuẩn `PRODUCT_POLICY` đổi "TsuDEV Pro" trước - test 7.5/7.6 đối chiếu nguyên văn)
+- [ ] B4 định danh code (`Tsudev.Audit.*` → `TsuMind.Audit.*`, sln/csproj bằng `git mv`), khoá lưu đọc cũ/ghi mới
+- [ ] B5 tài sản thương hiệu TsuMIND (`.standards/assets/brand/tsumind/`)
+- [ ] B8 thư mục dữ liệu `%LOCALAPPDATA%\tsudev\tsuswico` → `TsuMIND\TsuSwico` + bước chuyển lần chạy đầu + test
+- [ ] B7 CI `NAMING_STRICT=1` (sau B3-B5)
+
+## Phase TM7b - Phần chờ của TM7
+
+- [ ] B9 URL `*.tsumind.com` một chỗ cấu hình - bật khi `curl -sI https://swico.tsumind.com` = 200 (TM4 + TM6)
+- [ ] B10 updater/kênh mới + winget `tsumind.TsuSwico` + Scoop rename - sau B8 + B9
+- [ ] Email `@tsumind.com` - khi TM10 xong
+- [ ] Đăng nhập `id.tsumind.com` - khi TM5 xong
+
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**
 
 - ⛔ **Nộp hồ sơ SignPath Foundation** - duyệt mất vài ngày tới vài tuần,
