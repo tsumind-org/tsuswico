@@ -311,6 +311,8 @@ jobs:
             if (-not (Test-Path (Join-Path $dir $f))) {
               if (Test-Path $nk) { Get-Content $nk | Out-Host }
               Get-ChildItem -Force -Recurse (Split-Path $dir) -ErrorAction SilentlyContinue | Out-Host
+              Get-ChildItem -Force -Recurse (Split-Path $cu) -ErrorAction SilentlyContinue | Out-Host
+              Write-Host "LOCALAPPDATA=$env:LOCALAPPDATA USERPROFILE=$env:USERPROFILE"
               throw "Chua chep $f sang $dir"
             }
             if (-not (Test-Path (Join-Path $cu $f))) { throw "Buoc chuyen da xoa $f o cho cu" }
