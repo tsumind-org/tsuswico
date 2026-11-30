@@ -302,8 +302,11 @@ jobs:
           $dir = Join-Path $env:LOCALAPPDATA 'TsuMIND\TsuSwico'
           $cu = Join-Path $env:LOCALAPPDATA 'tsudev\tsuswico'   # TMNC-EXCEPTION: cho du lieu cu (TM7 B8)
           New-Item -ItemType Directory -Force $cu | Out-Null
-          Set-Content -NoNewline (Join-Path $cu 'installation-id') '0b6f6c1e-1d4c-4c43-9a51-0d0c5b4a7f10'
-          Set-Content -NoNewline (Join-Path $cu 'state.json') '{}'
+          [IO.File]::WriteAllText((Join-Path $cu 'installation-id'), '0b6f6c1e-1d4c-4c43-9a51-0d0c5b4a7f10')
+          [IO.File]::WriteAllText((Join-Path $cu 'state.json'), '{}')
+          foreach ($f in 'installation-id', 'state.json') {
+            if (-not (Test-Path (Join-Path $cu $f))) { throw "Khong ghi duoc tep mau $f vao $cu" }
+          }
           $nk = Join-Path $env:RUNNER_TEMP 'b8-chuyen.log'
           ./publish/swico.exe account --log-file $nk | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "account thoat voi ma $LASTEXITCODE" }
