@@ -4,8 +4,8 @@
   ADR-0002 mục 2.3-2.4). Chưa gồm đồng bộ báo cáo (P4 - viết bổ sung khi có `TsuSync`).
 - **Cập nhật**: 20/11/2026 (phiên tsuswico-93). Checklist nguồn: `.standards/docs/PRODUCT_POLICY.md` mục 7 (giả mạo
   quyền lợi, dùng lại token, liệt kê thiết bị, rò mã cài đặt), `.standards/docs/AUTH_AND_ACCOUNT.md` mục 7, 14.3.
-- **Mã**: `src/Tsudev.Audit.Core/Pro/` (logic, test trên Linux), `src/Tsudev.Audit.Windows/ProAdapters.cs` (DPAPI,
-  mở trình duyệt), `src/Tsudev.Audit.Cli/Program.Pro.cs` (nối CLI).
+- **Mã**: `src/TsuMind.Audit.Core/Pro/` (logic, test trên Linux), `src/TsuMind.Audit.Windows/ProAdapters.cs` (DPAPI,
+  mở trình duyệt), `src/TsuMind.Audit.Cli/Program.Pro.cs` (nối CLI).
 
 ## 1. Tài sản và ranh giới tin cậy
 

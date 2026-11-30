@@ -10,7 +10,7 @@ miền con `swico.tsudev.com` của hệ tsudev.com, cấu hình ở `wrangler.j
   | Trang | Nguồn |
   | --- | --- |
   | `/huong-dan/` | các mục `Cách dùng`, `Kết quả đầu ra`, `Tự động cập nhật`, `Đánh số phiên bản` của `README.md` |
-  | `/luat-phat-hien/` | `src/Tsudev.Audit.Core/Rules/detection-rules.json` + `docs/DETECTION-RULES.md` |
+  | `/luat-phat-hien/` | `src/TsuMind.Audit.Core/Rules/detection-rules.json` + `docs/DETECTION-RULES.md` |
   | `/quyen-rieng-tu/`, `/dieu-khoan/` | `PRIVACY.md`, `EULA.txt` |
   | `/nhat-ky/`, `/ban-quyen/` | `CHANGELOG.md` (6 bản gần nhất), `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` |
   | `/tai-ve/` | GitHub Releases (phiên bản, liên kết, SHA-256 từ `SHA256SUMS.txt`) lúc build |
@@ -23,7 +23,7 @@ miền con `swico.tsudev.com` của hệ tsudev.com, cấu hình ở `wrangler.j
   `scripts/brand-assets.mjs` từ MỘT ảnh gốc `assets/brand/source/` (cấu hình `assets/brand/brand.json`); không sửa tay - đổi logo: thay ảnh gốc rồi `node website/scripts/brand-assets.mjs`, CI chạy `--check`.
 * Font Be Vietnam Pro tự host (SIL OFL 1.1); `src/styles/tokens.css` sao nguyên văn `.standards/tokens/tokens.css`.
 * Header bảo mật ở `public/_headers`: CSP chặt cho mọi trang; riêng `/bao-cao-mau/xem/*` cho CSS nội tuyến và script
-  nội tuyến THEO BĂM (`sha256` + `'unsafe-hashes'` cho đúng trình xử lý `tsudevFilter(this)`) vì đó là tệp báo cáo
+  nội tuyến THEO BĂM (`sha256` + `'unsafe-hashes'` cho đúng trình xử lý `tsuMindFilter(this)`) vì đó là tệp báo cáo
   một-tệp do chương trình sinh ra (vẫn không nạp gì từ nguồn ngoài, `noindex`). Sinh lại báo cáo mà đổi script thì
   `check-dist` báo băm lệch: cập nhật băm trong `_headers`.
 * `scripts/check-dist.mjs` chạy sau mỗi lần build: title, `og:site_name`, canonical, độ dài mô tả, chặn CSS/JS nội

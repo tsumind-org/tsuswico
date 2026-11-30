@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 3 cua bo test cu: tinh diem rui ro va bien cua tung nhan.</summary>
 public class RiskScoringTests

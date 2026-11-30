@@ -89,6 +89,6 @@ anywhere.
 ## Verify it yourself
 
 The source is public. All code that touches the network lives in **two files**:
-`src/Tsudev.Audit.Windows/UpdateAdapters.cs` (update check and download) and `src/Tsudev.Audit.Core/Pro/ProHttp.cs`
+`src/TsuMind.Audit.Windows/UpdateAdapters.cs` (update check and download) and `src/TsuMind.Audit.Core/Pro/ProHttp.cs`
 (the account connections above; only called when signed in - `ProAccount.cs`, guarded by the `ProOfflineGuardTests`
 tests). Threat model: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).

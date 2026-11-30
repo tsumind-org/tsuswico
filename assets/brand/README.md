@@ -30,12 +30,12 @@ tự đổi theo hệ thống); favicon.ico/PNG dự phòng, icon ứng dụng, 
 
 | Tệp | Dùng ở |
 | --- | --- |
-| `app/app.ico` (7 lớp 16-256) | Icon `swico.exe` (`ApplicationIcon` trong `Tsudev.Audit.Cli.csproj`) **và** icon bộ cài (`SetupIconFile`) - cùng một tệp nên không thể lệch |
+| `app/app.ico` (7 lớp 16-256) | Icon `swico.exe` (`ApplicationIcon` trong `TsuMind.Audit.Cli.csproj`) **và** icon bộ cài (`SetupIconFile`) - cùng một tệp nên không thể lệch |
 | `app/icon-{16..512}.png` | Nguồn cho tài liệu, danh bạ tsudev.com/apps |
 | `app/wizard-large-WxH.bmp` (5 cỡ) | `WizardImageFile` - trang chào/kết thúc của bộ cài |
 | `app/wizard-small-NxN.bmp` (4 cỡ) | `WizardSmallImageFile` - góc trên các trang bộ cài |
 | `website/public/` (favicon, PWA, apple-touch, og-image, logo `<picture>`) | swico.tsudev.com |
-| `report/favicon-32.png` (trùng byte `website/public/favicon-32x32.png`), `report/logo-swico-72.png`, `report/logo-tsudev-56.png` | Nhúng vào assembly (`Tsudev.Audit.Core.csproj`) ⇒ data URI trong báo cáo HTML: favicon tab, logo đầu trang (ô 36px), logo nhà làm ở chân trang (ô 28px) - giống header/footer website |
+| `report/favicon-32.png` (trùng byte `website/public/favicon-32x32.png`), `report/logo-swico-72.png`, `report/logo-tsudev-56.png` | Nhúng vào assembly (`TsuMind.Audit.Core.csproj`) ⇒ data URI trong báo cáo HTML: favicon tab, logo đầu trang (ô 36px), logo nhà làm ở chân trang (ô 28px) - giống header/footer website |
 
 Ảnh trình thuật sĩ là BMP 24-bit trộn sẵn nền trắng (mọi bản Inno 6.x đọc được); dãy cỡ phủ bảng cỡ của Inno trước
 6.6.0 lẫn từ 6.6.0, Setup tự chọn ảnh khớp vùng ảnh nhất. CI (job Smoke test Windows) biên dịch thử bộ cài ở mỗi PR.

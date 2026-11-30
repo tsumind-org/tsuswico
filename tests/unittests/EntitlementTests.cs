@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Kiem JWS quyen loi (PRODUCT_POLICY 7.4, ADR-0002 muc 2.3) voi JWKS gia.</summary>
 public class EntitlementTests
@@ -209,8 +209,8 @@ public class EntitlementTests
         Assert.Equal("https://tsudev.com/api/me/entitlements", ProContract.EntitlementsUrl);
         Assert.Equal("tsu-ent+jwt", ProContract.EntitlementType);
         Assert.Equal("X-Tsu-Installation", ProContract.InstallationHeader);
-        // offline_access: refresh token luu DPAPI (P3); thieu tsudev.entitlements ⇒ 403 insufficient_scope.
-        Assert.Equal("openid offline_access tsudev.entitlements", ProContract.Scope);
+        // offline_access: refresh token luu DPAPI (P3); thieu scope quyen loi ⇒ 403 insufficient_scope.
+        Assert.Equal("openid offline_access tsudev.entitlements", ProContract.Scope); // TMNC-EXCEPTION: scope IdP (TM5)
         Assert.Equal("tsuswico", ProContract.ClientId);
         Assert.Equal("https://tsudev.com/pro?app=tsuswico", ProContract.ProUrl("tsuswico"));
     }

@@ -37,12 +37,12 @@ if ($SkipTests) {
 
 # --- 2/4 build --------------------------------------------------------------
 Write-Host "`n[2/4] Build toan bo solution" -ForegroundColor Cyan
-dotnet build Tsudev.SystemAudit.sln -c $Configuration
+dotnet build TsuMind.SystemAudit.sln -c $Configuration
 if ($LASTEXITCODE -ne 0) { throw 'Build THAT BAI.' }
 
 # --- 3/4 publish ------------------------------------------------------------
 Write-Host "`n[3/4] Publish thanh 1 file .exe duy nhat" -ForegroundColor Cyan
-dotnet publish src/Tsudev.Audit.Cli -c $Configuration -r win-x64 -o publish
+dotnet publish src/TsuMind.Audit.Cli -c $Configuration -r win-x64 -o publish
 if ($LASTEXITCODE -ne 0) { throw 'Publish THAT BAI.' }
 
 $exe = Join-Path $PSScriptRoot 'publish/swico.exe'

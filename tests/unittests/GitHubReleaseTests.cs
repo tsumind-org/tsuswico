@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 15 cua bo test cu: doc du lieu ban phat hanh tu GitHub.</summary>
 public class GitHubReleaseTests

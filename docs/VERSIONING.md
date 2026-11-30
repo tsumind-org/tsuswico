@@ -6,7 +6,7 @@
 >
 > | Chỗ thực thi | Việc nó làm |
 > |---|---|
-> | `src/Tsudev.Audit.Core/Updates/ReleaseName.cs` | `Validate()` - từ chối mọi số hiệu sai quy ước, có test |
+> | `src/TsuMind.Audit.Core/Updates/ReleaseName.cs` | `Validate()` - từ chối mọi số hiệu sai quy ước, có test |
 > | `.github/workflows/release.yml`, bước *Kiểm tra quy ước đặt tên* | Dừng hẳn quy trình phát hành trước khi build |
 > | `.github/workflows/ci.yml` | Kiểm `VersionPrefix` ở **mỗi PR** |
 >

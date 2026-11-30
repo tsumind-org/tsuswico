@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text;
-using Tsudev.Audit.Core.Abstractions;
-using Tsudev.Audit.Core.Models;
-using Tsudev.Audit.Core.Rendering;
-using Tsudev.Audit.Core.Reports;
-using Tsudev.Audit.Core.Serialization;
-using Tsudev.Audit.Core.Testing;
+using TsuMind.Audit.Core.Abstractions;
+using TsuMind.Audit.Core.Models;
+using TsuMind.Audit.Core.Rendering;
+using TsuMind.Audit.Core.Reports;
+using TsuMind.Audit.Core.Serialization;
+using TsuMind.Audit.Core.Testing;
 
 // Bao cao mau: HAI may bia, mot may sach va mot may co dau hieu kich hoat trai
 // phep, de trang tong hop co du ca hai mau ket luan. Thoi diem quet co dinh de
@@ -21,7 +21,7 @@ var utf8 = new UTF8Encoding(false);
 
 foreach (var machine in new[] { Demo.Clean(scanDay), Demo.Suspicious(scanDay.AddMinutes(14)) })
 {
-    // CO Y khong dung FileNaming.Level3: ten "tsudev-ket-qua-ra-quet-*" bi .gitignore
+    // CO Y khong dung FileNaming.Level3: ten "tsumind-ket-qua-ra-quet-*" bi .gitignore
     // chan de bao cao may THAT khong bao gio lot vao repo. Mau gia lap dat ten khac
     // khuon; trang tong hop doc de quy nen khong phu thuoc ten thu muc.
     var dir = Path.Combine(level2, "mau-" + machine.ComputerName);
@@ -31,7 +31,7 @@ foreach (var machine in new[] { Demo.Clean(scanDay), Demo.Suspicious(scanDay.Add
     foreach (var report in new[] { lic, hw })
     {
         File.WriteAllText(Path.Combine(dir, report.HtmlReportFile),
-            renderer.Render(report, dashboardRelativeLink: "../tsudev-tong-hop.html"), utf8);
+            renderer.Render(report, dashboardRelativeLink: "../tsumind-tong-hop.html"), utf8);
         File.WriteAllText(Path.Combine(dir, Path.ChangeExtension(report.HtmlReportFile, ".json")),
             AuditJson.WriteReport(report), utf8);
     }

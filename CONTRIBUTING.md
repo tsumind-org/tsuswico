@@ -12,10 +12,10 @@ _English summary below._
 
 1. Fork, tạo nhánh từ `main`. Cần .NET SDK theo `global.json`.
 2. Viết mã kèm **test** xUnit trong `tests/unittests`: mọi chức năng mới hoặc lỗi được sửa phải có test. Logic thuần đặt
-   trong `Tsudev.Audit.Core` để test chạy được trên Linux ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) mục 2).
+   trong `TsuMind.Audit.Core` để test chạy được trên Linux ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) mục 2).
 3. Chạy như CI trước khi gửi (cảnh báo là lỗi - `TreatWarningsAsErrors`, bộ phân tích .NET `latest-recommended`):
    ```bash
-   dotnet build Tsudev.SystemAudit.sln -c Release
+   dotnet build TsuMind.SystemAudit.sln -c Release
    dotnet test tests/unittests -c Release
    ```
 4. Commit theo [Conventional Commits](https://www.conventionalcommits.org/). Mở PR vào `main`, mô tả cách đã kiểm.

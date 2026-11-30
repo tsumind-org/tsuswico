@@ -30,7 +30,7 @@ const tim = (mau) => {
 const CHUP = [
   { ten: 'bao-cao-ban-quyen', tep: tim(/Windows_License_Audit_DEMO-KHO-02_.*\.html$/) },
   { ten: 'phan-cung', tep: tim(/Windows_Hardware_Inventory_DEMO-KETOAN-01_.*\.html$/) },
-  { ten: 'tong-hop', tep: tim(/tsudev-tong-hop\.html$/) },
+  { ten: 'tong-hop', tep: tim(/tsumind-tong-hop\.html$/) },
 ];
 
 const trinhDuyet = await chromium.launch();

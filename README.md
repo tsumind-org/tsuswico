@@ -251,15 +251,15 @@ Bốn định dạng cùng lúc: **HTML** để đọc, **JSON** để tích h�
 
 ```
 <thư mục chứa exe>/
-  tsudev-bao-cao-ra-quet-<Máy>-<Ngày>/          ← cấp 2
-    tsudev-tong-hop.html                         ← trang tổng hợp mọi máy
-    tsudev-ket-qua-ra-quet-<Máy>-<Ngày>/         ← cấp 3
+  tsumind-bao-cao-ra-quet-<Máy>-<Ngày>/          ← cấp 2
+    tsumind-tong-hop.html                         ← trang tổng hợp mọi máy
+    tsumind-ket-qua-ra-quet-<Máy>-<Ngày>/         ← cấp 3
       Windows_License_Audit_*.html / .json / .xlsx / .csv
       Windows_Hardware_Inventory_*.html / .json / .xlsx / .csv
 ```
 
 Quét nhiều máy: copy các thư mục **cấp 3** từ máy khác vào cấp 2 →
-`tsudev-tong-hop.html` tự đọc đệ quy (**không giới hạn độ sâu**) và gom lại.
+`tsumind-tong-hop.html` tự đọc đệ quy (**không giới hạn độ sâu**) và gom lại.
 
 ## Bộ luật phát hiện cập nhật độc lập
 
@@ -303,14 +303,14 @@ Sau khi bạn tự `swico login`, có thêm các kết nối tới tsudev.com đ
 không kèm dữ liệu quét); `swico logout` thu hồi và xoá hết.
 
 Toàn bộ mã chạm tới mạng nằm trong hai file để bạn tự kiểm chứng:
-`src/Tsudev.Audit.Windows/UpdateAdapters.cs` và `src/Tsudev.Audit.Core/Pro/ProHttp.cs`. Chi tiết:
+`src/TsuMind.Audit.Windows/UpdateAdapters.cs` và `src/TsuMind.Audit.Core/Pro/ProHttp.cs`. Chi tiết:
 [`PRIVACY.md`](PRIVACY.md); mô hình đe doạ: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
 
 ## Kiến trúc
 
 ```
 src/
-  Tsudev.Audit.Core/        net10.0         ← KHÔNG phụ thuộc Windows
+  TsuMind.Audit.Core/        net10.0         ← KHÔNG phụ thuộc Windows
     Models/                                    JSON schema v3.0 (hợp đồng dùng chung)
     Abstractions/                              Các "cổng" (port): IWmiQuery, IRegistryReader...
     Collectors/                                TOÀN BỘ logic nghiệp vụ
@@ -320,8 +320,8 @@ src/
     Reports/                                   Lắp ráp collector thành báo cáo
     Rendering/                                 HTML + XLSX + Dashboard
     Testing/                                   Adapter giả lập cho unit test
-  Tsudev.Audit.Windows/     net10.0-windows ← Adapter mỏng: WMI, Registry, Process
-  Tsudev.Audit.Cli/         net10.0-windows ← 1 file exe
+  TsuMind.Audit.Windows/     net10.0-windows ← Adapter mỏng: WMI, Registry, Process
+  TsuMind.Audit.Cli/         net10.0-windows ← 1 file exe
 assets/
   brand/                    Logo sản phẩm: MỘT ảnh gốc → icon exe/bộ cài, ảnh trình thuật sĩ, ảnh nhúng báo cáo
                             HTML (favicon + logo sản phẩm + logo nhà làm tsudev) - xem brand/README.md
@@ -396,7 +396,7 @@ trên máy không có mạng. Chi tiết: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY
 
 ### Giới hạn cần biết
 
-Lớp `Tsudev.Audit.Windows` biên dịch được nhưng **chưa từng chạy trên Windows
+Lớp `TsuMind.Audit.Windows` biên dịch được nhưng **chưa từng chạy trên Windows
 thật**. Cần xác nhận tên thuộc tính WMI, đặc biệt `MSFT_MpComputerStatus`,
 `MSFT_MpThreatDetection` (trường `ThreatName` có thể phải tra chéo qua
 `MSFT_MpThreat`) và `MSFT_ScheduledTask`.

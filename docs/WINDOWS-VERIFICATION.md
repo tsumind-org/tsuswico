@@ -8,7 +8,7 @@
 > Toàn bộ logic nghiệp vụ đã có 64 test bảo vệ, nhưng lớp chạm hệ điều hành thì chưa.
 
 Chép kết quả từng mục vào cột **Kết quả thật** rồi gửi lại. Chỗ nào lệch, gần
-như chắc chắn lỗi nằm gọn trong `src/Tsudev.Audit.Windows/WindowsAdapters.cs`.
+như chắc chắn lỗi nằm gọn trong `src/TsuMind.Audit.Windows/WindowsAdapters.cs`.
 
 ---
 
@@ -89,7 +89,7 @@ Rồi trên Windows `git clone` như bình thường.
 
 | # | Việc cần làm | Kỳ vọng | Kết quả thật |
 |---|---|---|---|
-| A1 | `dotnet build Tsudev.SystemAudit.sln -c Release` | Không lỗi. Gói `System.Management` restore được. | |
+| A1 | `dotnet build TsuMind.SystemAudit.sln -c Release` | Không lỗi. Gói `System.Management` restore được. | |
 | A2 | `dotnet test tests/unittests -c Release` | `Passed: 179, Failed: 0` | |
 | A3 | Nháy đúp `publish\swico.exe` | **Hiện hộp thoại UAC** (do `app.manifest`) | |
 | A4 | `.\publish\swico.exe --help` | In danh sách tham số bằng tiếng Việt có dấu, không lỗi font | |
@@ -133,7 +133,7 @@ Rồi trên Windows `git clone` như bình thường.
 | C5 | Kiểm tra `.xlsx`: cột mã số | `"007"` giữ nguyên số 0 ở đầu, **không** thành `7` | |
 | C6 | Mở file `.json` | Đọc được, đúng `SchemaVersion` | |
 | C7 | `.\publish\swico.exe --scope license` rồi `--scope hardware` | Mỗi lần chỉ sinh báo cáo tương ứng | |
-| C8 | Mở `tsudev-tong-hop.html` | Bảng gom đủ các báo cáo, bấm "Mở →" nhảy đúng file | |
+| C8 | Mở `tsumind-tong-hop.html` | Bảng gom đủ các báo cáo, bấm "Mở →" nhảy đúng file | |
 | C9 | Copy thư mục kết quả từ máy khác vào cấp 2, chạy lại | Trang tổng hợp gom cả máy mới | |
 | C10 | `echo $LASTEXITCODE` sau khi chạy | Đúng quy ước 0/1/2/3 | |
 | C12 | Đặt Windows sang **chế độ tối** rồi mở lại file `.html` | Trang đổi sang nền tối, chữ đọc được. **Đầu trang giữ nguyên** nền xanh đậm | |

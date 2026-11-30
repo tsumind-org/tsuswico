@@ -315,7 +315,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 <div class="wrap">
 <div class="hero-top">
 <a class="brand" href="https://swico.tsudev.com" target="_blank" rel="noopener noreferrer" title="Tsu Swico - https://swico.tsudev.com"><span class="brand-logo logo-sp" aria-hidden="true"></span><span class="brand-name">Tsu <span class="brand-sp">Swico</span></span></a>
-<a class="back" href="../tsudev-tong-hop.html">&larr; Trang tổng hợp</a>
+<a class="back" href="../tsumind-tong-hop.html">&larr; Trang tổng hợp</a>
 </div>
 <h1>B&#225;o c&#225;o kiểm tra bản quyền Windows &amp; phần mềm đ&#227; c&#224;i đặt</h1>
 <dl class="meta"><div><dt>M&#225;y</dt><dd>DEMO-KETOAN-01</dd></div><div><dt>Thời điểm qu&#233;t</dt><dd>09:30 09/11/2026</dd></div><div><dt>Phi&#234;n bản dữ liệu</dt><dd>3.0</dd></div></dl>
@@ -399,7 +399,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 <h2>4. Danh s&#225;ch phần mềm đ&#227; c&#224;i đặt (5)</h2>
 <p class="desc">Đọc từ 3 nh&#225;nh registry Uninstall (64-bit, 32-bit v&#224; per-user) - đầy đủ hơn nhiều so với <code>Win32_Product</code>. Cột &quot;Ph&#226;n loại&quot; l&#224; bảng tra theo từ kh&#243;a, kh&#244;ng đầy đủ 100%.</p>
 <div class="table-block" data-paged="1">
-<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsudevFilter(this)" aria-label="Lọc trong bảng">
+<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsuMindFilter(this)" aria-label="Lọc trong bảng">
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table>
 <thead><tr><th>T&#234;n phần mềm</th><th>Phi&#234;n bản</th><th>Nh&#224; ph&#225;t h&#224;nh</th><th>Ng&#224;y c&#224;i đặt</th><th>Thư mục c&#224;i đặt</th><th>Ph&#226;n loại</th><th>M&#227; sản phẩm (GUID)</th></tr></thead>
 <tbody>
@@ -417,7 +417,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 <h2>5. Phần mềm cần kiểm tra thủ c&#244;ng (0)</h2>
 <p class="desc">C&#225;c phần mềm thiếu th&#244;ng tin Nh&#224; ph&#225;t h&#224;nh hoặc Phi&#234;n bản trong registry - thường l&#224; phần mềm portable, tool nội bộ, hoặc c&#224;i đặt kh&#244;ng đ&#250;ng chuẩn. N&#234;n kiểm tra nguồn gốc bản quyền thủ c&#244;ng.</p>
 <div class="table-block" data-paged="1">
-<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsudevFilter(this)" aria-label="Lọc trong bảng">
+<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsuMindFilter(this)" aria-label="Lọc trong bảng">
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table>
 <thead><tr><th>T&#234;n phần mềm</th><th>Phi&#234;n bản</th><th>Nh&#224; ph&#225;t h&#224;nh</th><th>Thư mục c&#224;i đặt</th><th>M&#227; sản phẩm (GUID)</th></tr></thead>
 <tbody>
@@ -445,7 +445,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
     return 10;
   }
   function render(b) {
-    var st = b.tsudev, rows = b.querySelectorAll('tbody tr'), match = [], i;
+    var st = b.tsuMind, rows = b.querySelectorAll('tbody tr'), match = [], i;
     for (i = 0; i < rows.length; i++) {
       if (rows[i].textContent.toLowerCase().indexOf(st.q) === -1) rows[i].style.display = 'none'; else match.push(rows[i]);
     }
@@ -479,28 +479,28 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
   function init() {
     var blocks = document.querySelectorAll('.table-block[data-paged]');
     for (var i = 0; i < blocks.length; i++) (function (b) {
-      b.tsudev = { q: '', page: 0, size: readSize(b) };
+      b.tsuMind = { q: '', page: 0, size: readSize(b) };
       var sel = b.querySelector('select[data-page-size]');
-      sel.value = String(b.tsudev.size);
+      sel.value = String(b.tsuMind.size);
       sel.addEventListener('change', function () {
-        var first = b.tsudev.page * b.tsudev.size, v = parseInt(sel.value, 10);
+        var first = b.tsuMind.page * b.tsuMind.size, v = parseInt(sel.value, 10);
         if (SIZES.indexOf(v) < 0) v = 10;
-        b.tsudev.size = v; b.tsudev.page = Math.floor(first / v);
+        b.tsuMind.size = v; b.tsuMind.page = Math.floor(first / v);
         try { localStorage.setItem(key(b), String(v)); } catch (e) { }
         render(b);
       });
       render(b);
     })(blocks[i]);
   }
-  window.tsudevFilter = function (input) {
+  window.tsuMindFilter = function (input) {
     var b = input.closest('.table-block');
     if (!b) return;
-    if (!b.tsudev) {
+    if (!b.tsuMind) {
       var rows = b.querySelectorAll('tbody tr'), q = input.value.toLowerCase();
       for (var i = 0; i < rows.length; i++) rows[i].style.display = rows[i].textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
       return;
     }
-    b.tsudev.q = input.value.toLowerCase(); b.tsudev.page = 0; render(b);
+    b.tsuMind.q = input.value.toLowerCase(); b.tsuMind.page = 0; render(b);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();</script>

@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Du lieu dung chung cho nhieu lop test: mot MAY GIA LAP BI NHIEM, hai bao
@@ -73,7 +73,7 @@ public static class Infected
     private static readonly Lazy<AuditReport> _hw =
         new(() => HardwareReportBuilder.Build(NewCtx("2026-08-17T10:05:00+07:00"), Options));
     private static readonly Lazy<string> _html =
-        new(() => new HtmlReportRenderer().Render(Lic, "../tsudev-tong-hop.html"));
+        new(() => new HtmlReportRenderer().Render(Lic, "../tsumind-tong-hop.html"));
 
     public static SystemContext Ctx => _ctx.Value;
     public static List<RiskFinding> Findings => _findings.Value;

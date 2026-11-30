@@ -1,9 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// JWKS GIA + ky JWS ES256 that bang khoa sinh trong test (ADR-0002 muc 3, P2):

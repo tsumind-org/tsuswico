@@ -38,7 +38,7 @@
     ],
     "documentation_interface": [
       "Met",
-      "The command-line options are documented in README.en.md and printed by --help (src/Tsudev.Audit.Core/Cli/CliOptions.cs): https://github.com/tsumind-org/tsuswico/blob/main/src/Tsudev.Audit.Core/Cli/CliOptions.cs"
+      "The command-line options are documented in README.en.md and printed by --help (src/TsuMind.Audit.Core/Cli/CliOptions.cs): https://github.com/tsumind-org/tsuswico/blob/main/src/TsuMind.Audit.Core/Cli/CliOptions.cs"
     ],
     "sites_https": [
       "Met",

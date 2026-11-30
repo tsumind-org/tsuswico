@@ -8,9 +8,9 @@
 
 | Tầng | Thư mục | Nền tảng | Test trên Linux |
 |---|---|---|---|
-| Nghiệp vụ thuần | `src/Tsudev.Audit.Core/` | `net10.0` | ✅ |
-| Adapter hệ thống | `src/Tsudev.Audit.Windows/` | `net10.0-windows` | ❌ |
-| Điểm vào | `src/Tsudev.Audit.Cli/` | `net10.0-windows` | ❌ |
+| Nghiệp vụ thuần | `src/TsuMind.Audit.Core/` | `net10.0` | ✅ |
+| Adapter hệ thống | `src/TsuMind.Audit.Windows/` | `net10.0-windows` | ❌ |
+| Điểm vào | `src/TsuMind.Audit.Cli/` | `net10.0-windows` | ❌ |
 
 Vì sao tách, và chi tiết từng thư mục con: [`README.md`](../README.md) mục *Kiến trúc*.
 
@@ -22,7 +22,7 @@ Lý do đầy đủ + lịch sử vi phạm: [`docs/STATE.md`](STATE.md) mục 4
 | Luật | Hệ quả nếu vi phạm |
 |---|---|
 | **Logic thuần phải nằm trong Core**, không nằm ở adapter | Bộ test chạy trên Linux không với tới được (đã vấp 2 lần ở phiên S001) |
-| **Mọi mã chạm mạng nằm gọn trong `src/Tsudev.Audit.Windows/UpdateAdapters.cs`** | `PRIVACY.md` mời người dùng tự kiểm chứng bằng cách đọc đúng file đó |
+| **Mọi mã chạm mạng nằm gọn trong `src/TsuMind.Audit.Windows/UpdateAdapters.cs`** | `PRIVACY.md` mời người dùng tự kiểm chứng bằng cách đọc đúng file đó |
 | **Mọi chỗ đọc/ghi JSON đi qua `Core/Serialization/AuditJson.cs`** | Mã sinh lúc biên dịch; gọi `JsonSerializer` trực tiếp sẽ hỏng khi cắt tỉa |
 | **Luật phát hiện là dữ liệu có phiên bản** (`Core/Rules/`), không phải mã | Xem [`docs/DETECTION-RULES.md`](DETECTION-RULES.md) |
 
@@ -30,7 +30,7 @@ Lý do đầy đủ + lịch sử vi phạm: [`docs/STATE.md`](STATE.md) mục 4
 
 `.standards/docs/PROJECT_STRUCTURE.md` mô tả cây `src/components|features|services|utils` -
 cây đó dành cho project Web/Electron của hệ sinh thái. Repo này là **.NET solution**
-nên `src/` chia theo **project biên dịch** (`Tsudev.Audit.Core` / `.Windows` / `.Cli`),
+nên `src/` chia theo **project biên dịch** (`TsuMind.Audit.Core` / `.Windows` / `.Cli`),
 đúng chuẩn .NET và đúng ranh giới Ports & Adapters ở mục 1.
 
 Giữ nguyên tinh thần của quy ước: mỗi file một trách nhiệm, hàm dùng ≥ 2 nơi thì

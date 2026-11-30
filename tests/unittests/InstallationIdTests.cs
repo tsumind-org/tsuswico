@@ -1,6 +1,6 @@
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Ma cai dat - AUTH_AND_ACCOUNT 14.3 / muc 16 ca 15, ADR-0002 muc 2.3.</summary>
 public class InstallationIdTests
@@ -66,7 +66,7 @@ public class InstallationIdTests
     public void Ma_nguon_khong_dung_dinh_danh_phan_cung()
     {
         // Lop ma cai dat KHONG duoc cham toi bo thu thap (MAC, serial, ma san pham).
-        var src = File.ReadAllText(Path.Combine(Root(), "src", "Tsudev.Audit.Core", "Pro", "InstallationId.cs"));
+        var src = File.ReadAllText(Path.Combine(Root(), "src", "TsuMind.Audit.Core", "Pro", "InstallationId.cs"));
         foreach (var bad in new[] { "Collectors", "Serial", "MacAddress", "NetworkInterface", "ProductId", "Guid.NewGuid" })
             Assert.DoesNotContain(bad, src, StringComparison.Ordinal);
         Assert.Contains("RandomNumberGenerator.GetBytes", src, StringComparison.Ordinal);
@@ -75,7 +75,7 @@ public class InstallationIdTests
     private static string Root()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
-            if (File.Exists(Path.Combine(d.FullName, "Tsudev.SystemAudit.sln"))) return d.FullName;
+            if (File.Exists(Path.Combine(d.FullName, "TsuMind.SystemAudit.sln"))) return d.FullName;
         throw new InvalidOperationException();
     }
 }

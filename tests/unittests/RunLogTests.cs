@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Tsudev.Audit.Core.Logging;
+using TsuMind.Audit.Core.Logging;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Nhat ky co cau truc (docs/STATE.md 3.5 muc 3): JSON Lines, chi bat bang --log-file.</summary>
 public class RunLogTests

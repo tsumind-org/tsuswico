@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 17 cua bo test cu: tien trinh quet - thu tu buoc, huy, ma thoat.</summary>
 public class ProgressTests

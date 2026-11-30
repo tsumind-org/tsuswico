@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 19 cua bo test cu: token giao dien trong bao cao HTML (AGENTS.md muc 6).
@@ -152,7 +152,7 @@ public class DesignTokenTests
     [Fact]
     public void File_xlsx_cung_theo_token()
     {
-        var stylePath = H.TempFile("tsudev-token", ".xlsx");
+        var stylePath = H.TempFile("tsumind-token", ".xlsx");
         try
         {
             new XlsxWriter().Write(stylePath, Infected.NamedTables(Infected.FreshLicenseReport()));

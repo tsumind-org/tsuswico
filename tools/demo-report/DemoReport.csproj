@@ -11,6 +11,6 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Tsudev.Audit.Core/Tsudev.Audit.Core.csproj" />
+    <ProjectReference Include="../../src/TsuMind.Audit.Core/TsuMind.Audit.Core.csproj" />
   </ItemGroup>
 </Project>

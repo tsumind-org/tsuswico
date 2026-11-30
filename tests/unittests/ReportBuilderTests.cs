@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 7 cua bo test cu: dung bao cao hoan chinh tu may gia lap bi nhiem.</summary>
 public class ReportBuilderTests

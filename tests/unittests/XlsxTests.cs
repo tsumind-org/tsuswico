@@ -1,6 +1,6 @@
 using System.IO.Compression;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 9 + 9b cua bo test cu: XlsxWriter va toan ven goi OPC.</summary>
 public class XlsxTests
@@ -8,7 +8,7 @@ public class XlsxTests
     [Fact]
     public void Tao_duoc_file_xlsx_co_noi_dung()
     {
-        var tmp = H.TempFile("tsudev-test", ".xlsx");
+        var tmp = H.TempFile("tsumind-test", ".xlsx");
         try
         {
             new XlsxWriter().Write(tmp, Infected.NamedTables(Infected.FreshLicenseReport()));
@@ -60,7 +60,7 @@ public class XlsxTests
     [Fact]
     public void Toan_ven_goi_OPC()
     {
-        var opcPath = H.TempFile("tsudev-opc", ".xlsx");
+        var opcPath = H.TempFile("tsumind-opc", ".xlsx");
         try
         {
             new XlsxWriter().Write(opcPath, Infected.NamedTables(Infected.FreshLicenseReport()));

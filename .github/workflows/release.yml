@@ -92,7 +92,7 @@ jobs:
       - name: Publish exe
         shell: pwsh
         run: |
-          dotnet publish src/Tsudev.Audit.Cli -c Release -r win-x64 -o publish `
+          dotnet publish src/TsuMind.Audit.Cli -c Release -r win-x64 -o publish `
             -p:Version=${{ steps.ver.outputs.version }}
           if ($LASTEXITCODE -ne 0) { throw 'Publish THAT BAI' }
 
@@ -173,7 +173,7 @@ jobs:
                     THIRD-PARTY-NOTICES.md, README.md packaging/portable
           # Kem bo luat va tai lieu cua no: ban portable la ban danh cho ky
           # thuat vien cam USB di tung may, ho can sua duoc luat tai cho.
-          Copy-Item src/Tsudev.Audit.Core/Rules/detection-rules.json packaging/portable
+          Copy-Item src/TsuMind.Audit.Core/Rules/detection-rules.json packaging/portable
           Copy-Item docs/DETECTION-RULES.md packaging/portable
           # Dung 7-Zip (co san tren runner Windows) thay vi Compress-Archive.
           #
@@ -203,7 +203,7 @@ jobs:
           # mot cong cu ben ngoai tu nang cap. CycloneDX 6 da doi tham so dong
           # lenh so voi ban 5 (-f -> -fn, -j -> -F Json) va lam hong buoc nay.
           dotnet tool install --global CycloneDX --version 6.2.0
-          dotnet CycloneDX Tsudev.SystemAudit.sln `
+          dotnet CycloneDX TsuMind.SystemAudit.sln `
             --output packaging/output `
             --filename swico-sbom.json `
             --output-format Json `

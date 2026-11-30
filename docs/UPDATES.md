@@ -53,7 +53,7 @@ bản portable giải nén từ `.zip` thì không có tệp đó. Khi không ch
 định coi là **portable** - đoán nhầm về phía đó chỉ gây phiền (phải tự tải), còn
 đoán nhầm về phía kia thì tạo ra đúng vòng lặp vừa mô tả.
 
-Mã: `InstallKindDetector` trong `src/Tsudev.Audit.Windows/UpdateAdapters.cs`;
+Mã: `InstallKindDetector` trong `src/TsuMind.Audit.Windows/UpdateAdapters.cs`;
 quyết định nằm ở `UpdateChecker` trong Core nên **test được trên Linux**.
 
 ## Bảo mật: xác minh trước khi chạy
@@ -82,7 +82,7 @@ chính file `.exe`. Đó mới là hàng rào thật sự.
 được quét bị gửi đi - chi tiết trong `PRIVACY.md`.
 
 Toàn bộ mã chạm tới mạng nằm gọn trong **một file**:
-`src/Tsudev.Audit.Windows/UpdateAdapters.cs`.
+`src/TsuMind.Audit.Windows/UpdateAdapters.cs`.
 
 ## Tắt kiểm tra cập nhật
 

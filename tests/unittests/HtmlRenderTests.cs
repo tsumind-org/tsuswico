@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 8 cua bo test cu: render HTML va JSON round-trip.</summary>
 public class HtmlRenderTests

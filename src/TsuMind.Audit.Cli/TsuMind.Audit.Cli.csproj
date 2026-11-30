@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+
+    <AssemblyName>swico</AssemblyName>
+    <RootNamespace>TsuMind.Audit.Cli</RootNamespace>
+
+    <!-- Xuat 1 FILE EXE DUY NHAT, khong can cai .NET Runtime tren may dich.
+         Build bang:
+           dotnet publish src/TsuMind.Audit.Cli -c Release -r win-x64
+         (cac thuoc tinh duoi day chi ap dung khi publish, khong anh huong build thuong) -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <InvariantGlobalization>false</InvariantGlobalization>
+
+    <!-- ===== Toc do tai/cai dat: ba thiet lap duoi day, do bang so lieu that =====
+
+         Kich thuoc file setup sau khi Inno Setup nen (LZMA2):
+
+           nen trong single-file + khong cat tia   29,1 MB   <- cau hinh cu
+           bo nen                                  22,2 MB
+           bo nen + ReadyToRun                     23,7 MB   <- cau hinh nay
+           bo nen + ReadyToRun + cat tia            9,6 MB   <- DA THU, PHAI BO
+
+         EnableCompressionInSingleFile=FALSE tuong nhu phan truc giac, nhung
+         nen HAI LAN la phan tac dung: payload da nen roi thi Inno khong nen
+         them duoc nua, nen file setup lai TO HON (29,1 so voi 22,2 MB). Bo nen
+         con xoa luon buoc giai nen runtime moi lan khoi dong. -->
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+
+    <!-- Bien san ma may, khong phai doi JIT bien dich luc khoi dong.
+         Ton them ~1,5 MB trong file setup, doi lai khoi dong nhanh hon han. -->
+    <PublishReadyToRun>true</PublishReadyToRun>
+
+    <!-- ===== KHONG BAT PublishTrimmed - da thu va PHAI BO =====
+
+         Cat tia dua file setup tu 23,7 MB xuong 9,6 MB, rat hap dan. Nhung khi
+         chay THAT tren Windows, no lam MAT DU LIEU WMI mot cach am tham:
+
+           ban cat tia : 11 dong du lieu, tom tat "- - . 0 CPU . -"
+           ban day du  : 15 dong du lieu, tom tat "Microsoft Corporation
+                         Virtual Machine . 1 CPU . 16.0 GB"
+
+         Van hong DU DA dat TrimmerRootAssembly cho System.Management va dung
+         TrimMode=partial. Goi nay lam viec qua COM va phan chieu, nen trinh cat
+         tia khong the biet cai gi that su duoc dung.
+
+         Day la kieu sai TE NHAT ma cong cu nay co the mac: bao cao van sinh ra,
+         nhin binh thuong, nhung THIEU DU LIEU - va nguoi doc khong co dau hieu
+         nao de biet. Doi voi mot cong cu ket luan ve ban quyen, 15 MB tiet kiem
+         duoc khong the danh doi voi dieu do.
+
+         Neu sau nay muon thu lai: job smoke-windows trong ci.yml co san buoc so
+         sanh hai ban tren cung mot may - do la cach duy nhat phat hien duoc. -->
+
+    <!-- Yeu cau quyen Administrator ngay khi chay (hien hop UAC).
+         Can file app.manifest di kem - xem ben duoi. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Icon cua chinh file exe - hien trong Explorer, thanh tac vu va hop
+         thoai UAC. Dung CHUNG mot nguon voi trinh cai dat de khong bao gio
+         lech nhau; sinh tu anh goc assets/brand/source/ boi website/scripts/brand-assets.mjs. -->
+    <ApplicationIcon>../../assets/brand/app/app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TsuMind.Audit.Windows/TsuMind.Audit.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- GIU NGUYEN VEN System.Management, khong cat gi trong do.
+         Goi nay goi WMI qua COM va phan chieu, nen trinh cat tia khong nhin
+         thay duoc cai gi that su duoc dung. Cat nham mot thanh phan o day se
+         lam moi truy van WMI tra ve rong - nghia la bao cao van sinh ra nhung
+         KHONG CO DU LIEU, va loi do chi lo ra tren may Windows that. -->
+    <TrimmerRootAssembly Include="System.Management" />
+  </ItemGroup>
+</Project>
