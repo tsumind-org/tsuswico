@@ -186,17 +186,17 @@ Làm ở phiên S004 (20/08/2026).
 - ⛔ **Giới hạn không sửa được bằng mã:** `26.8.18`/`26.8.18.2` đã cài trên máy
       người dùng không đọc được số hiệu dạng mới - `docs/STATE.md` mục 4.7
 
-## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_*`)
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_*`) ✅ 01/12/2026
 
 Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xanh.
 
 - [x] B11 URL GitHub `tsumind-org` + bộ quy ước v10.7.0 (#90, 30/11/2026; kèm PRO3 phần 7.3/7.5/7.6 + token mới)
-- [ ] B0-B2 kiểm kê + `allowlist-legacy.txt` (đo 30/11: `check-naming` full 1460 dòng)
-- [ ] B3 văn bản hiển thị TsuDEV → TsuMIND, `Tsu Swico` → `TsuSwico` (cần chuẩn `PRODUCT_POLICY` đổi "TsuDEV Pro" trước - test 7.5/7.6 đối chiếu nguyên văn)
-- [ ] B4 định danh code (`Tsudev.Audit.*` → `TsuMind.Audit.*`, sln/csproj bằng `git mv`), khoá lưu đọc cũ/ghi mới
-- [ ] B5 tài sản thương hiệu TsuMIND (`.standards/assets/brand/tsumind/`)
-- [ ] B8 thư mục dữ liệu `%LOCALAPPDATA%\tsudev\tsuswico` → `TsuMIND\TsuSwico` + bước chuyển lần chạy đầu + test
-- [ ] B7 CI `NAMING_STRICT=1` (sau B3-B5)
+- [x] B0-B2 kiểm kê + `allowlist-legacy.txt` (#92; `check-naming` full 1518 → 663)
+- [x] B3 văn bản hiển thị TsuDEV → TsuMIND, `Tsu Swico` → `TsuSwico` (#95; "TsuDEV Pro"/"tài khoản TsuDEV" giữ theo quy ước - allowlist TẠM)
+- [x] B4 định danh code (`Tsudev.Audit.*` → `TsuMind.Audit.*`, sln/csproj bằng `git mv`) (#94; entropy DPAPI + scope OAuth giữ, TMNC-EXCEPTION)
+- [x] B5 tài sản thương hiệu TsuMIND (#95; chân trang "Thuộc hệ sinh thái TsuMIND", logo báo cáo)
+- [x] B8 thư mục dữ liệu `%LOCALAPPDATA%\tsudev\tsuswico` → `TsuMIND\TsuSwico` + bước chuyển lần chạy đầu + test (#96; CI Windows kiểm thật)
+- [x] B7 CI `NAMING_STRICT=1` (#97; `check-naming` full = 0)
 
 ## Phase TM7b - Phần chờ của TM7
 
