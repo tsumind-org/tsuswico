@@ -304,10 +304,15 @@ jobs:
           New-Item -ItemType Directory -Force $cu | Out-Null
           Set-Content -NoNewline (Join-Path $cu 'installation-id') '0b6f6c1e-1d4c-4c43-9a51-0d0c5b4a7f10'
           Set-Content -NoNewline (Join-Path $cu 'state.json') '{}'
-          ./publish/swico.exe account | Out-Host
+          $nk = Join-Path $env:RUNNER_TEMP 'b8-chuyen.log'
+          ./publish/swico.exe account --log-file $nk | Out-Host
           if ($LASTEXITCODE -ne 0) { throw "account thoat voi ma $LASTEXITCODE" }
           foreach ($f in 'installation-id', 'state.json') {
-            if (-not (Test-Path (Join-Path $dir $f))) { throw "Chua chep $f sang $dir" }
+            if (-not (Test-Path (Join-Path $dir $f))) {
+              if (Test-Path $nk) { Get-Content $nk | Out-Host }
+              Get-ChildItem -Force -Recurse (Split-Path $dir) -ErrorAction SilentlyContinue | Out-Host
+              throw "Chua chep $f sang $dir"
+            }
             if (-not (Test-Path (Join-Path $cu $f))) { throw "Buoc chuyen da xoa $f o cho cu" }
           }
           if (-not (Test-Path (Join-Path $cu 'DA-CHUYEN-SANG-TSUMIND.txt'))) { throw 'Thieu tep danh dau o cho cu' }

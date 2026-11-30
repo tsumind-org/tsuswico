@@ -8,15 +8,18 @@ namespace TsuMind.Audit.Core.Pro;
 /// them tep danh dau <see cref="MarkerFile"/> de khong chep lai lan nua. Refresh token DPAPI chep sang van giai ma
 /// duoc (cung tai khoan Windows, entropy khong doi).
 ///
-/// BAT BIEN hang C (ProOfflineGuardTests): khong co cho cu ⇒ khong tao thu muc/tep nao. Chep vao thu muc tam canh
-/// cho moi roi doi ten mot lan ⇒ dut giua chung khong de lai cho moi "co tep nhung thieu" (lan sau se thu lai).
+/// BAT BIEN hang C (ProOfflineGuardTests): khong co cho cu ⇒ khong tao thu muc/tep nao. Tep danh dau chi ghi khi
+/// da chep DU ⇒ dut giua chung thi lan sau chep tiep phan con thieu, khong ghi de tep da co.
 /// </summary>
 public static class StateDirectoryMigration
 {
     /// <summary>Tep danh dau trong cho CU: da chep sang cho moi, khong chep lai.</summary>
     public const string MarkerFile = "DA-CHUYEN-SANG-TSUMIND.txt";
 
-    private const string StagingSuffix = ".dang-chuyen";
+    private const string TempSuffix = ".dang-chuyen";
+
+    /// <summary>Tep tien trinh trong cho MOI: co mat ⇒ lan chuyen truoc chua xong, duoc chep tiep.</summary>
+    public const string ProgressFile = "DANG-CHUYEN-TU-BAN-CU.txt";
 
     /// <summary>Ket qua buoc chuyen (ghi nhat ky, test).</summary>
     public enum Outcome
@@ -33,32 +36,45 @@ public static class StateDirectoryMigration
         Failed
     }
 
-    public static Outcome Migrate(string newDirectory, string legacyDirectory)
+    /// <param name="onError">Nhan loi doc/ghi khi ket qua la <see cref="Outcome.Failed"/> (de ghi nhat ky).</param>
+    public static Outcome Migrate(string newDirectory, string legacyDirectory, Action<Exception>? onError = null)
     {
         try
         {
-            if (HasAnyFile(newDirectory)) return Outcome.NewInUse;
-            if (!Directory.Exists(legacyDirectory)) return Outcome.NoLegacy;
+            if (!Directory.Exists(legacyDirectory)) return HasAnyFile(newDirectory) ? Outcome.NewInUse : Outcome.NoLegacy;
             if (File.Exists(Path.Combine(legacyDirectory, MarkerFile))) return Outcome.AlreadyMigrated;
 
             var files = Directory.GetFiles(legacyDirectory).Where(IsDataFile).ToArray();
-            if (files.Length == 0) return Outcome.NoLegacy;
+            if (files.Length == 0) return HasAnyFile(newDirectory) ? Outcome.NewInUse : Outcome.NoLegacy;
+            // Cho moi da co du lieu ma KHONG co tep tien trinh: nguoi dung da dung ban moi tu truoc - khong tron du
+            // lieu hai noi. Co tep tien trinh ⇒ lan chuyen truoc dut giua chung ⇒ chep tiep.
+            var progress = Path.Combine(newDirectory, ProgressFile);
+            if (HasAnyFile(newDirectory) && !File.Exists(progress)) return Outcome.NewInUse;
 
-            var staging = newDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + StagingSuffix;
-            if (Directory.Exists(staging)) Directory.Delete(staging, recursive: true);   // lan truoc dut giua chung
-            Directory.CreateDirectory(staging);
-            foreach (var f in files) File.Copy(f, Path.Combine(staging, Path.GetFileName(f)));
-
-            if (Directory.Exists(newDirectory)) Directory.Delete(newDirectory);   // rong (HasAnyFile = false)
-            Directory.Move(staging, newDirectory);
+            // Chep TUNG tep: ghi tam roi doi ten (File.Move cung o dia), KHONG ghi de tep da co. Khong doi ten ca
+            // thu muc (Directory.Move): tren Windows de that bai khi trinh diet virus dang giu tep vua ghi.
+            Directory.CreateDirectory(newDirectory);
+            File.WriteAllText(progress, "");
+            foreach (var f in files)
+            {
+                var target = Path.Combine(newDirectory, Path.GetFileName(f));
+                if (File.Exists(target)) continue;
+                var tmp = target + TempSuffix;
+                File.Copy(f, tmp, overwrite: true);
+                File.Move(tmp, target);
+            }
 
             File.WriteAllText(Path.Combine(legacyDirectory, MarkerFile),
                 "Du lieu da chep sang " + newDirectory + " (doi ten TsuDEV -> TsuMIND). Thu muc nay giu lai de tuong thich," + // TMNC-EXCEPTION: ten cu
                 " se xoa o ban sau.\r\n");
+            File.Delete(progress);
             return Outcome.Migrated;
         }
-        catch (IOException) { return Outcome.Failed; }
-        catch (UnauthorizedAccessException) { return Outcome.Failed; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            onError?.Invoke(ex);
+            return Outcome.Failed;
+        }
     }
 
     /// <summary>

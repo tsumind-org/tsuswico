@@ -19,9 +19,11 @@ public static partial class Program
     private static ProAccount CreateProAccount(HttpClient http)
     {
         var dir = ProContract.DefaultStateDirectory();
-        var moved = StateDirectoryMigration.Migrate(dir, ProContract.LegacyStateDirectory());
+        string? error = null;
+        var moved = StateDirectoryMigration.Migrate(dir, ProContract.LegacyStateDirectory(),
+            ex => error = ex.GetType().Name + ": " + ex.Message);
         if (moved is StateDirectoryMigration.Outcome.Migrated or StateDirectoryMigration.Outcome.Failed)
-            Log.Info("pro.state.migrate", null, ("outcome", moved.ToString()));
+            Log.Info("pro.state.migrate", null, ("outcome", moved.ToString()), ("error", error));
         return new ProAccount(
             new ProAccountStore(dir, new DpapiTokenProtector()),
             new InstallationIdStore(dir),

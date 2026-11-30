@@ -41,7 +41,7 @@ public sealed class StateDirectoryMigrationTests : IDisposable
         Assert.True(File.Exists(Path.Combine(NewDir, LocalStateStore.FileName)));
         Assert.False(File.Exists(Path.Combine(NewDir, ProAccountStore.LockFile)));   // tep khoa, tep la: khong chep
         Assert.False(File.Exists(Path.Combine(NewDir, "rac.tmp")));
-        Assert.False(Directory.Exists(NewDir + ".dang-chuyen"));
+        Assert.Empty(Directory.GetFiles(NewDir, "*.dang-chuyen"));
         // Cho cu con nguyen + co tep danh dau
         Assert.Equal("ma-hoa", File.ReadAllText(Path.Combine(OldDir, ProAccountStore.RefreshTokenFile)));
         Assert.True(File.Exists(Path.Combine(OldDir, StateDirectoryMigration.MarkerFile)));
@@ -82,16 +82,27 @@ public sealed class StateDirectoryMigrationTests : IDisposable
     }
 
     [Fact]
-    public void Cho_moi_rong_va_thu_muc_tam_sot_lai_van_chuyen_duoc()
+    public void Lan_truoc_dut_giua_chung_thi_chep_tiep_phan_thieu_khong_ghi_de()
     {
-        SeedOld((InstallationIdStore.FileName, "id-1"));
-        Directory.CreateDirectory(NewDir);                         // rong
-        Directory.CreateDirectory(NewDir + ".dang-chuyen");        // lan truoc dut giua chung
-        File.WriteAllText(Path.Combine(NewDir + ".dang-chuyen", "nua-chung"), "x");
+        SeedOld((InstallationIdStore.FileName, "id-1"), (LocalStateStore.FileName, "{\"cu\":1}"));
+        Directory.CreateDirectory(NewDir);                         // lan truoc: chep xong 1 tep + 1 tep tam do dang
+        File.WriteAllText(Path.Combine(NewDir, InstallationIdStore.FileName), "id-1");
+        File.WriteAllText(Path.Combine(NewDir, LocalStateStore.FileName + ".dang-chuyen"), "{");
+        File.WriteAllText(Path.Combine(NewDir, StateDirectoryMigration.ProgressFile), "");
 
         Assert.Equal(StateDirectoryMigration.Outcome.Migrated, StateDirectoryMigration.Migrate(NewDir, OldDir));
-        Assert.Equal(new[] { InstallationIdStore.FileName },
-                     Directory.GetFiles(NewDir).Select(Path.GetFileName).ToArray());
+        Assert.Equal("{\"cu\":1}", File.ReadAllText(Path.Combine(NewDir, LocalStateStore.FileName)));
+        Assert.False(File.Exists(Path.Combine(NewDir, StateDirectoryMigration.ProgressFile)));
+        Assert.True(File.Exists(Path.Combine(OldDir, StateDirectoryMigration.MarkerFile)));
+    }
+
+    [Fact]
+    public void Cho_moi_rong_van_chuyen_duoc()
+    {
+        SeedOld((InstallationIdStore.FileName, "id-1"));
+        Directory.CreateDirectory(NewDir);
+        Assert.Equal(StateDirectoryMigration.Outcome.Migrated, StateDirectoryMigration.Migrate(NewDir, OldDir));
+        Assert.Equal(new[] { InstallationIdStore.FileName }, Directory.GetFiles(NewDir).Select(Path.GetFileName).ToArray());
     }
 
     [Fact]
