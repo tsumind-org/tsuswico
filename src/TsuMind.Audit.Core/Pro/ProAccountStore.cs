@@ -21,7 +21,7 @@ public interface ITokenProtector
 public sealed record AccountInfo(string Subject, DateTimeOffset SignedInAt);
 
 /// <summary>
-/// Cac tep phien dang nhap trong <c>%LOCALAPPDATA%\tsudev\tsuswico\</c> (ADR-0002 muc 2.3).
+/// Cac tep phien dang nhap trong <c>%LOCALAPPDATA%\TsuMIND\TsuSwico\</c> (ADR-0002 muc 2.3).
 ///
 /// BAT BIEN: chi DOC thi khong tao thu muc/tep nao. Chua dang nhap ⇒ <see cref="HasSession"/> = false
 /// va khong co lop nao goi mang (hang C, test <c>ProOfflineGuardTests</c>).

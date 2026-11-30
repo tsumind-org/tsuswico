@@ -65,12 +65,15 @@ encrypted, and this document **must** be updated before that release.
 
 ### What is stored on the computer
 
-Only after signing in, in `%LOCALAPPDATA%\tsudev\tsuswico\` of the Windows account running the tool:
+Only after signing in, in `%LOCALAPPDATA%\TsuMIND\TsuSwico\` of the Windows account running the tool:
 `refresh-token.dpapi` (refresh token, **encrypted with Windows DPAPI** - only this Windows account on this computer can
 decrypt it), `account.json` (TsuDEV account ID `sub` and sign-in time - no e-mail, no name), `entitlement.jws` and
 `jwks.json` (signed entitlement valid for at most 7 days, and the public keys to check it offline), `installation-id`,
 and `state.json` (the Pro end date this computer last saw and the one already reported as expired, so the renewal reminder and the expiry notice show correctly). No password is stored. Nothing is
-written to the registry.
+written to the registry. Releases before the TsuMIND rename kept these files in `%LOCALAPPDATA%\tsudev\tsuswico\`: <!-- TMNC-EXCEPTION -->
+the first time the new release uses the account, if the new folder is empty, they are **copied** (locally, nothing is
+sent) into the new folder; the old folder stays, marked with `DA-CHUYEN-SANG-TSUMIND.txt`, until a later release.
+`swico logout` also deletes the old folder.
 
 ### Deleting it
 

@@ -88,7 +88,7 @@ swico.exe logout                   Sign out and delete account data on this comp
 
 **TsuDEV account (optional).** `swico login` opens the default browser at tsudev.com (OIDC + PKCE; the result comes
 back to a temporary `127.0.0.1` port on the same machine); the password is only ever typed on tsudev.com. The refresh
-token is stored DPAPI-encrypted in `%LOCALAPPDATA%\tsudev\tsuswico\`. These three commands are interactive only - they
+token is stored DPAPI-encrypted in `%LOCALAPPDATA%\TsuMIND\TsuSwico\`. These three commands are interactive only - they
 cannot be combined with `--silent`/`--json-only`, and `--silent`/`--json-only` scans never contact tsudev.com even when
 signed in. Nothing is lost without an account. Full list of connections and files: [PRIVACY.en.md](PRIVACY.en.md).
 

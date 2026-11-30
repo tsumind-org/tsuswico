@@ -37,9 +37,16 @@ public static class ProContract
 
     public const string InstallationHeader = "X-Tsu-Installation";
 
-    /// <summary>Thu muc du lieu cuc bo (ADR-0002 muc 2.3): <c>%LOCALAPPDATA%\tsudev\tsuswico\</c>.</summary>
+    /// <summary>
+    /// Thu muc du lieu cuc bo (ADR-0002 muc 2.3): <c>%LOCALAPPDATA%\TsuMIND\TsuSwico\</c> (tu TM7; ban truoc o
+    /// <see cref="LegacyStateDirectory"/>, chep sang bang <see cref="StateDirectoryMigration"/>).
+    /// </summary>
     public static string DefaultStateDirectory() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "tsudev", "tsuswico");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TsuMIND", "TsuSwico");
+
+    /// <summary>Thu muc du lieu cua ban truoc TM7 - chi DOC de chuyen + xoa khi dang xuat; giu toi TM11.</summary>
+    public static string LegacyStateDirectory() => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "tsudev", "tsuswico"); // TMNC-EXCEPTION: cho cu, doc de chuyen (TM11 go)
 
     /// <summary>Trang Pro cho ban ngoai cua hang (muc 7.3 "Kenh").</summary>
     public static string ProUrl(string clientId) => "https://tsudev.com/pro?app=" + Uri.EscapeDataString(clientId);

@@ -16,6 +16,9 @@
 - Trường `tool` trong JSON (`--json-only`, nhật ký `--log-file`) đổi thành `"TsuSwico"`. Kịch bản so khớp chuỗi cũ
   `"Tsu Swico"` cần cập nhật.
 - Bộ cài: cài đè xoá lối tắt tên cũ "Tsu Swico" (thư mục cài, AppId không đổi).
+- Thư mục dữ liệu tài khoản chuyển sang `%LOCALAPPDATA%\TsuMIND\TsuSwico\`. Lần đầu dùng tới tài khoản, dữ liệu ở chỗ
+  cũ `%LOCALAPPDATA%\tsudev\tsuswico\` được chép sang (vẫn đăng nhập, giữ mã cài đặt); chỗ cũ giữ lại có tệp đánh dấu,
+  `swico logout` xoá cả hai. Định danh assembly trong manifest exe: `TsuMind.TsuSwico`. Khoá ký và khoá updater không đổi.
 
 ## [26.11.2201] - 22/11/2026
 
