@@ -15,7 +15,9 @@
 ^scripts/\(sync\|check\)-standards\.sh:
 
 # --- Tên do bên thứ ba quy định / bất khả xâm phạm ---
-# Tài khoản GitHub của chủ dự án; repo cũ tsudev-tsudev/swico mà updater bản 26.8.18.x đã cài gọi tới
+# tsudev-tsudev: từ 01/12/2026 (D-19, phiếu 20261201-ACC1R) là TÀI KHOẢN GIỮ TÊN, KHÔNG còn là tài khoản chủ dự án
+# (chủ dự án nay là tsumind-tsudev). Chỉ còn trong dòng lịch sử + repo cũ tsudev-tsudev/swico mà updater bản 26.8.18.x
+# đã cài gọi tới (sống nhờ chuyển hướng 301, ADR-0001). MUST NOT tạo repo cùng tên dưới tsudev-tsudev.
 ^[^:]*:[0-9]*:.*tsudev-tsudev
 # Tên tệp phát hành / gói Scoop cũ tsudev-swico* (bản đã phát hành, ADR-0003; tên repo cũ bất khả xâm phạm)
 ^[^:]*:[0-9]*:.*tsudev-swico
