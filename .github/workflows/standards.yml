@@ -23,3 +23,10 @@ jobs:
 
       - name: Đối chiếu với bộ quy ước trung tâm
         run: ./scripts/sync-standards.sh --check
+
+      # TM7 B7: tên TsuMIND - mọi dòng còn tên cũ phải nằm trong allowlist-legacy.txt hoặc có TMNC-EXCEPTION.
+      - name: Cổng tên TsuMIND (check-naming, chặn)
+        env:
+          NAMING_LEGACY: full
+          NAMING_STRICT: '1'
+        run: .standards/scripts/check-naming.sh
