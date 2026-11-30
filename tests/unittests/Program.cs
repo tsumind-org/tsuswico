@@ -1,6 +1,6 @@
-using Tsudev.Audit.Core.Updates;
+using TsuMind.Audit.Core.Updates;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 // ---------------------------------------------------------------------------
 // CONG KIEM TRA QUY UOC DAT TEN - duoc release.yml goi TRUOC khi build:

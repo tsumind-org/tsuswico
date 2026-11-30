@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 18 cua bo test cu: dinh dang ngay gio hien thi (docs/DESIGN_SYSTEM.md).

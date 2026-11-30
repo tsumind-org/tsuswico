@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 1-2 cua bo test cu: doc dau ra cua ospp.vbs va ngay thang WMI.</summary>
 public class ParserTests

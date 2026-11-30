@@ -59,9 +59,9 @@ Lệnh hay dùng:
 
 ```bash
 export PATH="$HOME/.dotnet:$PATH"
-dotnet build  Tsudev.SystemAudit.sln -c Release          # build tất cả
+dotnet build  TsuMind.SystemAudit.sln -c Release          # build tất cả
 dotnet run   --project tests/unittests -c Release        # chạy test
-dotnet publish src/Tsudev.Audit.Cli -c Release -r win-x64 -o publish   # ra exe
+dotnet publish src/TsuMind.Audit.Cli -c Release -r win-x64 -o publish   # ra exe
 ```
 
 ## 2. Quy ước ghi nhật ký - làm ĐỀU, không dồn cuối phiên

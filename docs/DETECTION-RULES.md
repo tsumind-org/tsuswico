@@ -11,7 +11,7 @@ các bộ luật phát hiện bị vô hiệu hoá trong thực tế.
 
 ## Cách xử lý: luật là dữ liệu, không phải mã
 
-Toàn bộ dấu hiệu nằm trong `src/Tsudev.Audit.Core/Rules/detection-rules.json`,
+Toàn bộ dấu hiệu nằm trong `src/TsuMind.Audit.Core/Rules/detection-rules.json`,
 tách hẳn khỏi mã nguồn quét.
 
 **Điều này KHÔNG phải bảo mật bằng che giấu.** Luật vẫn công khai như trước.
@@ -69,7 +69,7 @@ Cùng phiên bản thì không cảnh báo, để không làm nhiễu mỗi lầ
 
 ```bash
 # 1. Sửa file, nhớ TĂNG version
-vi src/Tsudev.Audit.Core/Rules/detection-rules.json
+vi src/TsuMind.Audit.Core/Rules/detection-rules.json
 
 # 2. Kiểm chứng - bộ test bắt được bộ luật rỗng và sai định dạng
 dotnet test tests/unittests -c Release

@@ -1,8 +1,8 @@
-using Tsudev.Audit.Core.Cli;
-using Tsudev.Audit.Core.Localization;
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Cli;
+using TsuMind.Audit.Core.Localization;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// PRODUCT_POLICY v1.2.0 muc 7.6 (bo quy uoc v4.0.0) - nhac gia han 7 ngay cuoi + bao het ky mot lan. Sau ca dau

@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 4 cua bo test cu: quet dau hieu crack tren may GIA LAP BI NHIEM.</summary>
 public class ActivationScanTests

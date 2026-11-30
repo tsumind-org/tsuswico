@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 10 cua bo test cu: bo luat phat hien tach roi.

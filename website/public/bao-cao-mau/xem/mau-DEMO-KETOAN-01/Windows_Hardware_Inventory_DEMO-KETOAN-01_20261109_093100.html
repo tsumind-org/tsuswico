@@ -315,7 +315,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 <div class="wrap">
 <div class="hero-top">
 <a class="brand" href="https://swico.tsudev.com" target="_blank" rel="noopener noreferrer" title="Tsu Swico - https://swico.tsudev.com"><span class="brand-logo logo-sp" aria-hidden="true"></span><span class="brand-name">Tsu <span class="brand-sp">Swico</span></span></a>
-<a class="back" href="../tsudev-tong-hop.html">&larr; Trang tổng hợp</a>
+<a class="back" href="../tsumind-tong-hop.html">&larr; Trang tổng hợp</a>
 </div>
 <h1>B&#225;o c&#225;o cấu h&#236;nh phần cứng thiết bị</h1>
 <dl class="meta"><div><dt>M&#225;y</dt><dd>DEMO-KETOAN-01</dd></div><div><dt>Thời điểm qu&#233;t</dt><dd>09:31 09/11/2026</dd></div><div><dt>Phi&#234;n bản dữ liệu</dt><dd>3.0</dd></div></dl>
@@ -380,7 +380,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 </table></div>
 </div>
 <div class="table-block" data-paged="1">
-<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsudevFilter(this)" aria-label="Lọc trong bảng">
+<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsuMindFilter(this)" aria-label="Lọc trong bảng">
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table>
 <thead><tr><th>Ổ đĩa</th><th>Nh&#227;n</th><th>Hệ thống file</th><th class="num">Tổng dung lượng</th><th class="num">Dung lượng trống</th><th class="num">Tỷ lệ c&#242;n trống (%)</th></tr></thead>
 <tbody>
@@ -404,7 +404,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 <section class="card" id="sec-net">
 <h2>6. Card mạng (đang hoạt động)</h2>
 <div class="table-block" data-paged="1">
-<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsudevFilter(this)" aria-label="Lọc trong bảng">
+<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsuMindFilter(this)" aria-label="Lọc trong bảng">
 <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table>
 <thead><tr><th>T&#234;n adapter</th><th>Địa chỉ MAC</th><th>Địa chỉ IP</th><th>Default Gateway</th><th>DHCP</th></tr></thead>
 <tbody>
@@ -454,7 +454,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
 </div>
 <div class="table-block" data-paged="1">
 <h3>Lịch sử ph&#225;t hiện mối đe dọa (file .exe, .doc, ... đ&#227; bị Defender gắn cờ)</h3>
-<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsudevFilter(this)" aria-label="Lọc trong bảng">
+<input class="filter" type="search" placeholder="Lọc trong bảng..." oninput="tsuMindFilter(this)" aria-label="Lọc trong bảng">
 <div class="table-scroll" tabindex="0" role="region" aria-label="Lịch sử ph&#225;t hiện mối đe dọa (file .exe, .doc, ... đ&#227; bị Defender gắn cờ)"><table>
 <thead><tr><th>T&#234;n mối đe dọa</th><th>File/Đường dẫn</th><th>Thời gian ph&#225;t hiện</th><th>Đ&#227; xử l&#253;</th></tr></thead>
 <tbody>
@@ -483,7 +483,7 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
     return 10;
   }
   function render(b) {
-    var st = b.tsudev, rows = b.querySelectorAll('tbody tr'), match = [], i;
+    var st = b.tsuMind, rows = b.querySelectorAll('tbody tr'), match = [], i;
     for (i = 0; i < rows.length; i++) {
       if (rows[i].textContent.toLowerCase().indexOf(st.q) === -1) rows[i].style.display = 'none'; else match.push(rows[i]);
     }
@@ -517,28 +517,28 @@ details.method summary{cursor:pointer;font-weight:var(--fw-semibold);color:var(-
   function init() {
     var blocks = document.querySelectorAll('.table-block[data-paged]');
     for (var i = 0; i < blocks.length; i++) (function (b) {
-      b.tsudev = { q: '', page: 0, size: readSize(b) };
+      b.tsuMind = { q: '', page: 0, size: readSize(b) };
       var sel = b.querySelector('select[data-page-size]');
-      sel.value = String(b.tsudev.size);
+      sel.value = String(b.tsuMind.size);
       sel.addEventListener('change', function () {
-        var first = b.tsudev.page * b.tsudev.size, v = parseInt(sel.value, 10);
+        var first = b.tsuMind.page * b.tsuMind.size, v = parseInt(sel.value, 10);
         if (SIZES.indexOf(v) < 0) v = 10;
-        b.tsudev.size = v; b.tsudev.page = Math.floor(first / v);
+        b.tsuMind.size = v; b.tsuMind.page = Math.floor(first / v);
         try { localStorage.setItem(key(b), String(v)); } catch (e) { }
         render(b);
       });
       render(b);
     })(blocks[i]);
   }
-  window.tsudevFilter = function (input) {
+  window.tsuMindFilter = function (input) {
     var b = input.closest('.table-block');
     if (!b) return;
-    if (!b.tsudev) {
+    if (!b.tsuMind) {
       var rows = b.querySelectorAll('tbody tr'), q = input.value.toLowerCase();
       for (var i = 0; i < rows.length; i++) rows[i].style.display = rows[i].textContent.toLowerCase().indexOf(q) === -1 ? 'none' : '';
       return;
     }
-    b.tsudev.q = input.value.toLowerCase(); b.tsudev.page = 0; render(b);
+    b.tsuMind.q = input.value.toLowerCase(); b.tsuMind.page = 0; render(b);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();</script>

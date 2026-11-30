@@ -1,6 +1,6 @@
-using Tsudev.Audit.Core.Rendering;
+using TsuMind.Audit.Core.Rendering;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 9c cua bo test cu: thuong hieu trong bao cao HTML. Tu 20/11/2026 bao cao dung CUNG

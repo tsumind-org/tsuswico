@@ -153,9 +153,9 @@ Mọi kết nối mới hoặc dữ liệu mới rời khỏi máy (ví dụ đ�
 
 Mã nguồn công khai. Toàn bộ mã chạm tới mạng nằm trong **hai file**:
 
-- `src/Tsudev.Audit.Windows/UpdateAdapters.cs` - kiểm tra và tải bản cập nhật
-- `src/Tsudev.Audit.Core/Pro/ProHttp.cs` - các kết nối tài khoản ở bảng trên; chỉ được gọi khi đã đăng nhập
+- `src/TsuMind.Audit.Windows/UpdateAdapters.cs` - kiểm tra và tải bản cập nhật
+- `src/TsuMind.Audit.Core/Pro/ProHttp.cs` - các kết nối tài khoản ở bảng trên; chỉ được gọi khi đã đăng nhập
   (`ProAccount.cs`, có test `ProOfflineGuardTests` canh)
 
-Mọi lệnh gọi hệ thống phục vụ quét tập trung tại `src/Tsudev.Audit.Windows/WindowsAdapters.cs`. Bạn cũng có thể chặn
+Mọi lệnh gọi hệ thống phục vụ quét tập trung tại `src/TsuMind.Audit.Windows/WindowsAdapters.cs`. Bạn cũng có thể chặn
 công cụ bằng tường lửa và quan sát - nó vẫn quét bình thường, chỉ ghi một ghi chú rằng chưa đối chiếu được phiên bản.

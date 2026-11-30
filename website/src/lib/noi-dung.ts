@@ -216,12 +216,12 @@ export function banMoiNhat(): Promise<BanPhatHanh | null> {
 export const mb = (b: number) => `${(b / 1048576).toFixed(1).replace('.', ',')} MB`;
 
 // ---------------------------------------------------------------------------------------------------------------
-// Bộ luật phát hiện (src/Tsudev.Audit.Core/Rules/detection-rules.json) - đọc lúc build, trang không bao giờ lệch tệp.
+// Bộ luật phát hiện (src/TsuMind.Audit.Core/Rules/detection-rules.json) - đọc lúc build, trang không bao giờ lệch tệp.
 
 export interface LuatPhatHien {
   version: string; updatedUtc: string; notes: string;
   scanRoots: string[]; suspiciousNames: string[]; legitimateTaskNames: string[];
   hookDirectories: string[]; hookFiles: string[]; knownKmsHosts: string[]; hostsInterferenceKeywords: string[];
 }
-export const TEP_LUAT = 'src/Tsudev.Audit.Core/Rules/detection-rules.json';
+export const TEP_LUAT = 'src/TsuMind.Audit.Core/Rules/detection-rules.json';
 export const boLuat = (): LuatPhatHien => JSON.parse(docTep(TEP_LUAT));

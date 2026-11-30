@@ -10,8 +10,8 @@
     <OutputType>Exe</OutputType>
     <GenerateProgramFile>false</GenerateProgramFile>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Tsudev.Audit.Tests</RootNamespace>
-    <AssemblyName>Tsudev.Audit.Tests</AssemblyName>
+    <RootNamespace>TsuMind.Audit.Tests</RootNamespace>
+    <AssemblyName>TsuMind.Audit.Tests</AssemblyName>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <!-- Bo test khong can phan tich CA - giu nguyen quyet dinh cu. -->
@@ -26,6 +26,6 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Tsudev.Audit.Core/Tsudev.Audit.Core.csproj" />
+    <ProjectReference Include="../../src/TsuMind.Audit.Core/TsuMind.Audit.Core.csproj" />
   </ItemGroup>
 </Project>

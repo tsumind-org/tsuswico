@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 5 cua bo test cu: thu thap phan mem tu registry.</summary>
 public class SoftwareCollectorTests

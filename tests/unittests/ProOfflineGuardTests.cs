@@ -1,6 +1,6 @@
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// CANH HANG C (QU-STD-AUTH, ADR-0002 muc 2.1, PRO1 P3 muc e): khi CHUA dang nhap, KHONG duong nao
@@ -63,7 +63,7 @@ public class ProOfflineGuardTests
     public void CLI_thoat_truoc_khi_goi_mang_va_khong_hien_o_silent_json_only()
     {
         var root = RepoRoot();
-        var pro = File.ReadAllText(Path.Combine(root, "src", "Tsudev.Audit.Cli", "Program.Pro.cs"));
+        var pro = File.ReadAllText(Path.Combine(root, "src", "TsuMind.Audit.Cli", "Program.Pro.cs"));
         var body = pro[pro.IndexOf("private static void ShowProRenewal", StringComparison.Ordinal)..];
         var guard = body.IndexOf("if (!account.IsSignedIn) return;", StringComparison.Ordinal);
         Assert.True(guard > 0, "ShowProRenewal phai kiem IsSignedIn");
@@ -73,14 +73,14 @@ public class ProOfflineGuardTests
         Assert.Contains("Console.WriteLine(\"  \" + url.AbsoluteUri);", pro, StringComparison.Ordinal);
         Assert.DoesNotContain("Info(\"  \" + url", pro, StringComparison.Ordinal);
 
-        var main = File.ReadAllText(Path.Combine(root, "src", "Tsudev.Audit.Cli", "Program.cs"));
+        var main = File.ReadAllText(Path.Combine(root, "src", "TsuMind.Audit.Cli", "Program.cs"));
         Assert.Contains("if (!opts.Silent && !opts.JsonOnly) ShowProRenewal();", main, StringComparison.Ordinal);
     }
 
     private static string RepoRoot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
-            if (File.Exists(Path.Combine(d.FullName, "Tsudev.SystemAudit.sln"))) return d.FullName;
+            if (File.Exists(Path.Combine(d.FullName, "TsuMind.SystemAudit.sln"))) return d.FullName;
         throw new InvalidOperationException("Khong tim thay goc repo.");
     }
 }

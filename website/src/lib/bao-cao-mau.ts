@@ -14,7 +14,7 @@ export interface MauBaoCao { may: string; loai: string; ketLuan: string; html: s
 export function danhSachMau(): { tongHop: string; baoCao: MauBaoCao[] } {
   const tep = duyet(GOC);
   const url = (p: string) => '/bao-cao-mau/xem/' + relative(GOC, p).split('\\').join('/');
-  const tongHop = tep.find((p) => p.endsWith('tsudev-tong-hop.html'));
+  const tongHop = tep.find((p) => p.endsWith('tsumind-tong-hop.html'));
   if (!tongHop) throw new Error('Chưa sinh báo cáo mẫu: chạy npm run bao-cao-mau');
   const baoCao = tep.filter((p) => p.endsWith('.json')).map((p) => {
     const r = JSON.parse(readFileSync(p, 'utf8')) as { ComputerName: string; ReportKind: string; VerdictText?: string; HtmlReportFile: string };

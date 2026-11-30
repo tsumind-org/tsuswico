@@ -1,9 +1,9 @@
 using System.Net.Sockets;
 using System.Text;
-using Tsudev.Audit.Core.Cli;
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Cli;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// PRO1 P3 - <c>swico login|logout|account</c> (ADR-0002 muc 2.3) chay tren IdP GIA (<see cref="FakeIdp"/>):
@@ -436,7 +436,7 @@ public class AuthorizationRequestTests
         Assert.Equal("code", q["response_type"]);
         Assert.Equal("tsuswico", q["client_id"]);
         Assert.Equal("http://127.0.0.1:50123/callback", q["redirect_uri"]);
-        Assert.Equal("openid offline_access tsudev.entitlements", q["scope"]);
+        Assert.Equal("openid offline_access tsudev.entitlements", q["scope"]); // TMNC-EXCEPTION: scope IdP (TM5)
         Assert.Equal("S256", q["code_challenge_method"]);
         Assert.Equal(PkcePair.ChallengeOf(r.Pkce.Verifier), q["code_challenge"]);
         Assert.Equal("consent", q["prompt"]);   // thieu ⇒ oidc-provider bo offline_access
@@ -446,7 +446,7 @@ public class AuthorizationRequestTests
     }
 
     [Fact]
-    public void Diem_cuoi_production_dung_discovery_tsudev()
+    public void Diem_cuoi_production_dung_discovery_idp()
     {
         var e = ProEndpoints.Production;
         Assert.Equal("https://tsudev.com/oidc/auth", e.Authorization.AbsoluteUri);

@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 8b cua bo test cu: ket luan license khong duoc bao NHAM la hop le.

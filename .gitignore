@@ -275,6 +275,9 @@ msbuild.binlog
 # [Ll]ogs/
 artifacts/
 packaging/output/
+tsumind-bao-cao-ra-quet-*/
+tsumind-ket-qua-ra-quet-*/
+# Ten thu muc ket qua cua ban truoc TM7 (allowlist-legacy.txt), giu de khong lo commit nham
 tsudev-bao-cao-ra-quet-*/
 tsudev-ket-qua-ra-quet-*/
 /logs/*.log

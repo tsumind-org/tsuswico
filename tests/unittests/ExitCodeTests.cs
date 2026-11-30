@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 12 cua bo test cu: ma thoat.</summary>
 public class ExitCodeTests

@@ -12,7 +12,7 @@ JavaScript nào từ bên ngoài.
 
 | Gói | Phiên bản | Giấy phép | Dùng ở đâu | Vì sao cần |
 |---|---|---|---|---|
-| `System.Management` | 8.0.0 | MIT | `Tsudev.Audit.Windows` | Gói chính thức của Microsoft để truy vấn WMI/CIM. Không có cách nào khác để đọc thông tin phần cứng và trạng thái Defender trên Windows. |
+| `System.Management` | 8.0.0 | MIT | `TsuMind.Audit.Windows` | Gói chính thức của Microsoft để truy vấn WMI/CIM. Không có cách nào khác để đọc thông tin phần cứng và trạng thái Defender trên Windows. |
 
 ## Phụ thuộc bắc cầu
 
@@ -40,7 +40,7 @@ dùng gói bên thứ ba nào**.
 ## Cách sinh lại danh sách này
 
 ```bash
-dotnet list Tsudev.SystemAudit.sln package --include-transitive
+dotnet list TsuMind.SystemAudit.sln package --include-transitive
 ```
 
 Danh sách này được đối chiếu với SBOM sinh tự động trong quy trình phát hành.

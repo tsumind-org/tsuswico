@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 6 cua bo test cu: dien giai ket qua DISM/SFC.</summary>
 public class SystemIntegrityTests

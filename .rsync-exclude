@@ -17,7 +17,7 @@
 #
 # Số đo ngày 03/11/2026: 278MB trên giấy -> 8,1MB thật sau khi loại.
 
-# ── Bản dựng .NET. 158M trong src/Tsudev.Audit.Cli chỉ là bin/obj.
+# ── Bản dựng .NET. 158M trong src/TsuMind.Audit.Cli chỉ là bin/obj.
 # Dựng lại bằng `dotnet build`.
 bin/
 obj/

@@ -21,6 +21,10 @@
 ^[^:]*:[0-9]*:.*tsudev-swico
 # Bản ký trước khi đổi tên org (v26.11.2001/2201): kiểm chữ ký PHẢI dùng danh tính tsudev-org cũ + đối chiếu SHA256
 ^[^:]*:[0-9]*:.*tsudev-org
+# Thư mục kết quả quét của bản trước TM7: .gitignore giữ mẫu cũ để không lỡ commit
+^\.gitignore:[0-9]*:tsudev-\(bao-cao\|ket-qua\)-ra-quet
+# Khoá giao diện toàn hệ localStorage "tsudev-theme" (.standards ECOSYSTEM_IDENTITY - đổi ở trung tâm)
+^[^:]*:[0-9]*:.*tsudev-theme
 
 # --- TẠM - phần chờ của Phase TM7b (docs/PLAN.md); XOÁ dòng tương ứng khi mở khoá ---
 # B9 tên miền: *.tsudev.com còn là đích đang chạy (tsumind.com chưa trả 200); email @tsudev.com chờ TM10

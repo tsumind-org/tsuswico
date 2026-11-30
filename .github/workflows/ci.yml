@@ -33,19 +33,19 @@ jobs:
 
       - name: Restore
         # --locked-mode: goi NuGet phai TRUNG packages.lock.json (Scorecard Pinned-Dependencies, AN1).
-        # Doi goi => chay `dotnet restore Tsudev.SystemAudit.sln --force-evaluate` roi commit lock file.
-        run: dotnet restore Tsudev.SystemAudit.sln --locked-mode
+        # Doi goi => chay `dotnet restore TsuMind.SystemAudit.sln --force-evaluate` roi commit lock file.
+        run: dotnet restore TsuMind.SystemAudit.sln --locked-mode
 
       # Cong audit (AN1 B2): goi NuGet co lo hong da cong bo (ke ca goi bac cau) => do.
       - name: Kiem lo hong goi NuGet
         run: |
-          dotnet list Tsudev.SystemAudit.sln package --vulnerable --include-transitive | tee vuln.txt
+          dotnet list TsuMind.SystemAudit.sln package --vulnerable --include-transitive | tee vuln.txt
           if grep -q "has the following vulnerable packages" vuln.txt; then
             echo "::error::Co goi NuGet dinh lo hong - xem log o tren"; exit 1
           fi
 
       - name: Build
-        run: dotnet build Tsudev.SystemAudit.sln -c Release --no-restore
+        run: dotnet build TsuMind.SystemAudit.sln -c Release --no-restore
 
       - name: Unit tests
         run: dotnet test tests/unittests -c Release --no-build --logger "console;verbosity=normal"
@@ -108,7 +108,7 @@ jobs:
         run: dotnet test tests/unittests -c Release
 
       - name: Publish single-file exe
-        run: dotnet publish src/Tsudev.Audit.Cli -c Release -r win-x64 -o publish
+        run: dotnet publish src/TsuMind.Audit.Cli -c Release -r win-x64 -o publish
 
       - name: Run --help
         run: ./publish/swico.exe --help
@@ -120,7 +120,7 @@ jobs:
       - name: Bien dich thu bo cai (Inno Setup) + cong tai san nhan dien
         shell: pwsh
         run: |
-          if (-not (Select-String -Path src/Tsudev.Audit.Cli/Tsudev.Audit.Cli.csproj -SimpleMatch '<ApplicationIcon>../../assets/brand/app/app.ico</ApplicationIcon>' -Quiet)) {
+          if (-not (Select-String -Path src/TsuMind.Audit.Cli/TsuMind.Audit.Cli.csproj -SimpleMatch '<ApplicationIcon>../../assets/brand/app/app.ico</ApplicationIcon>' -Quiet)) {
             throw 'ApplicationIcon phai tro assets/brand/app/app.ico (BRAND_ASSETS.md muc 15)'
           }
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"

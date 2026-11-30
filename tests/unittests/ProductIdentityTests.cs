@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Ban sac san pham Tsu Swico (tsudev-standards v5.0.0, DESIGN_SYSTEM muc 1.2 + 7; phieu 20261121-STD50):
@@ -88,7 +88,7 @@ public class ProductIdentityTests
     private static string RepoRoot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
-            if (File.Exists(Path.Combine(d.FullName, "Tsudev.SystemAudit.sln"))) return d.FullName;
+            if (File.Exists(Path.Combine(d.FullName, "TsuMind.SystemAudit.sln"))) return d.FullName;
         throw new InvalidOperationException("Khong tim thay goc repo.");
     }
 }

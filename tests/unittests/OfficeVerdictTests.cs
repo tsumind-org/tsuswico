@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 8c cua bo test cu: Office phai co tieng noi trong ket luan.

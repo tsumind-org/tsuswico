@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 16 cua bo test cu: doi chieu ma bam truoc khi chay file tai ve.</summary>
 public class ChecksumTests

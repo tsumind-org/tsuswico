@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 13b cua bo test cu: quy uoc dat ten phien ban (docs/VERSIONING.md).

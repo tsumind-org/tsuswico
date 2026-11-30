@@ -70,7 +70,7 @@ OutputDir=..\output
 OutputBaseFilename=tsuswico_{#AppVersion}_windows-x64-setup
 ; Icon + anh trinh thuat si SINH tu MOT anh goc boi website/scripts/brand-assets.mjs
 ; (assets/brand/, CI chay --check) - KHONG sua tay, KHONG cat tay (BRAND_ASSETS.md muc 14-15).
-; Exe dung CHUNG app.ico (Tsudev.Audit.Cli.csproj) nen icon exe va icon bo cai khong the lech.
+; Exe dung CHUNG app.ico (TsuMind.Audit.Cli.csproj) nen icon exe va icon bo cai khong the lech.
 ; Thieu tep thi DUNG bien dich: truoc day "#if FileExists" am tham bo icon/anh -> bo cai
 ; phat hanh ra mang icon mac dinh cua Inno ma khong cong nao bao.
 #define Brand "..\..\assets\brand\app\"
@@ -84,7 +84,7 @@ SetupIconFile={#Brand}app.ico
 WizardImageFile={#Brand}wizard-large-164x314.bmp,{#Brand}wizard-large-202x386.bmp,{#Brand}wizard-large-269x515.bmp,{#Brand}wizard-large-336x643.bmp,{#Brand}wizard-large-430x824.bmp
 WizardSmallImageFile={#Brand}wizard-small-58x58.bmp,{#Brand}wizard-small-77x77.bmp,{#Brand}wizard-small-97x97.bmp,{#Brand}wizard-small-124x124.bmp
 ; Payload (swico.exe) nay KHONG con duoc nen san ben trong nua - xem ghi chu
-; trong Tsudev.Audit.Cli.csproj - nen buoc nen o day moi thuc su co tac dung.
+; trong TsuMind.Audit.Cli.csproj - nen buoc nen o day moi thuc su co tac dung.
 ; lzma2/max cham khi DONG GOI nhung giai nen nhanh nhu cac muc khac, ma nguoi
 ; dung chi cam nhan toc do giai nen.
 Compression=lzma2/max

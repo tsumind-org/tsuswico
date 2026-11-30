@@ -2,9 +2,9 @@ using System.Collections.Concurrent;
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using Tsudev.Audit.Core.Pro;
+using TsuMind.Audit.Core.Pro;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// IdP GIA cuc bo (PRO1 P3): dong vai <c>/oidc/token</c>, <c>/oidc/jwks</c>, <c>/oidc/token/revocation</c>,

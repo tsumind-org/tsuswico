@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// PRODUCT_POLICY muc 1.4 (phieu T3): lan chay dau theo ngon ngu cua he thong.
@@ -123,7 +123,7 @@ public class LocalizationTests
 
         foreach (var report in new[] { lic, hw })
         {
-            var html = renderer.Render(report, "../tsudev-tong-hop.html");
+            var html = renderer.Render(report, "../tsumind-tong-hop.html");
             Assert.Contains("<html lang=\"en\">", html, StringComparison.Ordinal);
 
             // Bo khoi script: no CO Y chua ca hai bo chuoi (xem test duoi).

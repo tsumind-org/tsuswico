@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 14 cua bo test cu: cong kiem tra cap nhat.</summary>
 public class UpdateCheckerTests

@@ -1,4 +1,4 @@
-namespace Tsudev.Audit.Tests;
+namespace TsuMind.Audit.Tests;
 
 /// <summary>Muc 13 cua bo test cu: so hieu phien ban (CalVer YY.M.DDNN).</summary>
 public class VersionNumberTests
