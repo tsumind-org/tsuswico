@@ -146,12 +146,12 @@ public class HtmlRenderTests
     /// <summary>
     /// QU-STD-1 (09/11/2026): token doc tu .standards/tokens/, khong con ban sao
     /// tokens/ cuc bo. Ban sao cu giu text-muted #5F7891 - tuong phan 4,13:1 tren
-    /// nen bg-base, truot WCAG AA; bo quy uoc v2.0.0 doi sang #52627A, v5.0.0 (token v3.0.0, nen trung tinh) #52525B.
+    /// nen bg-base, truot WCAG AA; bo quy uoc v2.0.0 doi sang #52627A, v5.0.0 (token v3.0.0, nen trung tinh) #52525B, v10.7.0 #475569.
     /// </summary>
     [Fact]
     public void Token_lay_tu_bo_quy_uoc_chung()
     {
-        Assert.Equal("#52525B", DesignTokens.Color("light", "text-muted"), ignoreCase: true);
+        Assert.Equal("#475569", DesignTokens.Color("light", "text-muted"), ignoreCase: true);
         Assert.DoesNotContain("#5F7891", Infected.Html, StringComparison.OrdinalIgnoreCase);
 
         // Wordmark o chan trang: tsu = text-primary, dev = text-link (BRAND_ASSETS.md).

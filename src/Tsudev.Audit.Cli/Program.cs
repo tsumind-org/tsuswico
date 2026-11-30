@@ -106,10 +106,10 @@ public static partial class Program
         var gate = CheckForUpdate(opts);
         if (gate is not null) return gate.Value;
 
-        // Thong bao "nhieu thiet bi chua co Pro" (ADR-0002 muc 2.4) - cung cho voi hop thoai cap nhat,
-        // TRUOC khi quet. --silent/--json-only (RMM/GPO, khong ai xem) MUST NOT hien; chua dang nhap
-        // thi ShowProNotice tra ve ngay, khong mang, khong tep.
-        if (!opts.Silent && !opts.JsonOnly) ShowProNotice(opts);
+        // Nhac gia han Pro (PRODUCT_POLICY 7.6) - cung cho voi hop thoai cap nhat, TRUOC khi quet.
+        // --silent/--json-only (RMM/GPO, khong ai xem) MUST NOT hien; chua dang nhap
+        // thi ShowProRenewal tra ve ngay, khong mang, khong tep.
+        if (!opts.Silent && !opts.JsonOnly) ShowProRenewal();
 
         using var cancel = new CancellationTokenSource();
         using var progress = new ConsoleProgressReporter();

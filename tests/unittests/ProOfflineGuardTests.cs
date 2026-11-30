@@ -24,14 +24,14 @@ public class ProOfflineGuardTests
         Assert.Equal(RefreshStatus.NotSignedIn, (await a.RefreshAsync(CancellationToken.None)).Status);
         Assert.Null(await a.LogoutAsync(CancellationToken.None));
 
-        // Duong cua lan quet tuong tac: ProNoticePrompt voi nguon tu ForRunAsync.
+        // Duong cua lan quet tuong tac: ProRenewalPrompt voi nguon tu ForRunAsync.
         var output = new StringWriter();
-        var choice = new ProNoticePrompt(await a.ForRunAsync(true, CancellationToken.None),
-                                         new LocalStateStore(rig.Dir.Path), ProTestKit.ClientId, output,
-                                         () => throw new InvalidOperationException("khong duoc cho phim"),
-                                         _ => throw new InvalidOperationException("khong duoc mo URL"))
-            .Run(rig.Now, interactive: true, "C:\\bao-cao");
-        Assert.Equal(ProNoticeChoice.NotShown, choice);
+        var choice = new ProRenewalPrompt(await a.ForRunAsync(true, CancellationToken.None),
+                                          new LocalStateStore(rig.Dir.Path), ProTestKit.ClientId, output,
+                                          () => throw new InvalidOperationException("khong duoc cho phim"),
+                                          _ => throw new InvalidOperationException("khong duoc mo URL"))
+            .Run(rig.Now, interactive: true);
+        Assert.Equal(ProRenewalChoice.NotShown, choice);
         Assert.Equal("", output.ToString());
 
         Assert.Equal(0, guard.Calls);
@@ -56,7 +56,7 @@ public class ProOfflineGuardTests
     }
 
     /// <summary>
-    /// Lop Cli (net10.0-windows) khong chay duoc tren Linux - canh bang van ban nguon: ShowProNotice
+    /// Lop Cli (net10.0-windows) khong chay duoc tren Linux - canh bang van ban nguon: ShowProRenewal
     /// thoat TRUOC moi luot goi mang khi chua dang nhap, va chi duoc goi khi khong --silent/--json-only.
     /// </summary>
     [Fact]
@@ -64,9 +64,9 @@ public class ProOfflineGuardTests
     {
         var root = RepoRoot();
         var pro = File.ReadAllText(Path.Combine(root, "src", "Tsudev.Audit.Cli", "Program.Pro.cs"));
-        var body = pro[pro.IndexOf("private static void ShowProNotice", StringComparison.Ordinal)..];
+        var body = pro[pro.IndexOf("private static void ShowProRenewal", StringComparison.Ordinal)..];
         var guard = body.IndexOf("if (!account.IsSignedIn) return;", StringComparison.Ordinal);
-        Assert.True(guard > 0, "ShowProNotice phai kiem IsSignedIn");
+        Assert.True(guard > 0, "ShowProRenewal phai kiem IsSignedIn");
         Assert.True(guard < body.IndexOf("ForRunAsync", StringComparison.Ordinal), "kiem IsSignedIn TRUOC ForRunAsync");
 
         // URL uy quyen (mang state) KHONG duoc di qua Info/Warn - chung ghi vao --log-file (THREAT_MODEL T10).
@@ -74,7 +74,7 @@ public class ProOfflineGuardTests
         Assert.DoesNotContain("Info(\"  \" + url", pro, StringComparison.Ordinal);
 
         var main = File.ReadAllText(Path.Combine(root, "src", "Tsudev.Audit.Cli", "Program.cs"));
-        Assert.Contains("if (!opts.Silent && !opts.JsonOnly) ShowProNotice(opts);", main, StringComparison.Ordinal);
+        Assert.Contains("if (!opts.Silent && !opts.JsonOnly) ShowProRenewal();", main, StringComparison.Ordinal);
     }
 
     private static string RepoRoot()

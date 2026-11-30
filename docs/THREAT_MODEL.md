@@ -1,6 +1,6 @@
 # Mô hình đe doạ - Tài khoản TsuDEV và quyền lợi Pro trong Tsu Swico
 
-- **Phạm vi**: `swico login` / `account` / `logout`, quyền lợi Pro, thông báo "nhiều thiết bị chưa có Pro" (PRO1 P3,
+- **Phạm vi**: `swico login` / `account` / `logout`, quyền lợi Pro, nhắc gia hạn / báo hết kỳ Pro (PRODUCT_POLICY 7.6; thông báo "nhiều thiết bị" 7.3 đã gỡ 30/11/2026 theo PRODUCT_POLICY v2.0.0) (PRO1 P3,
   ADR-0002 mục 2.3-2.4). Chưa gồm đồng bộ báo cáo (P4 - viết bổ sung khi có `TsuSync`).
 - **Cập nhật**: 20/11/2026 (phiên tsuswico-93). Checklist nguồn: `.standards/docs/PRODUCT_POLICY.md` mục 7 (giả mạo
   quyền lợi, dùng lại token, liệt kê thiết bị, rò mã cài đặt), `.standards/docs/AUTH_AND_ACCOUNT.md` mục 7, 14.3.
