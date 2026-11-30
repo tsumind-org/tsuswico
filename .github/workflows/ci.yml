@@ -292,6 +292,7 @@ jobs:
           if ($LASTEXITCODE -ne 3) { throw "account --json-only phai bi tu choi (3), nhan $LASTEXITCODE" }
           if (Test-Path $dir) { throw "Lenh tai khoan khi chua dang nhap da tao $dir" }
           Write-Host 'Lenh tai khoan: hang C dat (khong tep), che do khong tuong tac bi tu choi'
+          exit 0
 
       # TM7 B8 - buoc chuyen thu muc du lieu tren Windows THAT: cho cu co tep (khong co phien) ⇒ lan chay
       # dau chep sang cho moi + danh dau cho cu, khong xoa; logout xoa CA hai cho.
