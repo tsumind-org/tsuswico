@@ -62,7 +62,7 @@ Phân loại repo: **sản phẩm**.
       chỉ gom các URL GitHub về một chỗ cấu hình để đổi một dòng. **TUYỆT ĐỐI không tạo lại repo tên cũ.**
 - [ ] **B12. Phần chờ**: mục nào trong B8-B11 chưa mở khoá (mục 5) thì ghi vào `docs/PLAN.md` của repo dưới
       `## Phase TM7b - ...` kèm điều kiện mở khoá; làm ngay khi điều kiện đạt, không chờ phiếu mới.
-- [ ] **B13. Báo về**: ghi mục 7 phiếu này (PR, số dòng trước/sau, ngoại lệ, phần chờ); có phiên `tsudev-standards` đang chạy
+- [x] **B13. Báo về**: ghi mục 7 phiếu này (PR, số dòng trước/sau, ngoại lệ, phần chờ); có phiên `tsudev-standards` đang chạy
       thì `SendMessage` một dòng; không thì phiên điều phối tự đo lại khi cập nhật `logs/TM7_TRACKER.md`.
 
 ## 2. Bảng ánh xạ cho repo này
@@ -138,6 +138,21 @@ Phân loại repo: **sản phẩm**.
   - Còn `tsudev-org` có chủ đích: ADR lịch sử, `docs/STATE.md` lịch sử, hướng dẫn kiểm bản cũ `v26.11.2001/2201`
     (TMNC-EXCEPTION, regexp neo thẻ + BẮT BUỘC đối chiếu SHA256SUMS từ `tsumind-org` - PR docs kế).
   - Đo: `tsu ?dev` ngoài `.standards/` 1363 dòng; `check-naming` full 1460. B0-B10, B12 còn lại: `docs/PLAN.md` Phase TM7/TM7b.
+- 01/12/2026 - tsuswico-35: **B0-B8 (trừ B9/B10) + B7 XONG** - mỗi mốc một PR, CI 10/10 xanh rồi squash merge.
+  - #92 B0-B2 `allowlist-legacy.txt` (BRE; lịch sử, tên bất khả xâm phạm, phần chờ TM7b TẠM).
+  - #94 B4 `Tsudev.Audit.*` → `TsuMind.Audit.*` (`git mv` sln/csproj), tên tệp kết quả `tsumind-*` (`.gitignore` giữ mẫu cũ),
+    CSP hash báo cáo mẫu sinh lại. Giữ có chủ đích (TMNC-EXCEPTION): entropy DPAPI refresh token, scope `tsudev.entitlements` (TM5).
+  - #95 B3/B5 hiển thị TsuMIND / TsuSwico (bộ cài `[InstallDelete]` lối tắt tên cũ, trường JSON `tool`), chân trang
+    "Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)" + logo ngang tối/sáng, biểu tượng báo cáo `logo-tsumind-56.png`.
+  - #96 B8 `%LOCALAPPDATA%\TsuMIND\TsuSwico`: lần đầu dùng tài khoản CHÉP từng tệp app từ chỗ cũ (tệp tiến trình cho lần
+    dở dang, không ghi đè, không trộn với dữ liệu bản mới), đánh dấu `DA-CHUYEN-SANG-TSUMIND.txt`, giữ chỗ cũ tới TM11;
+    `logout` xoá cả hai; không tạo gì khi không có chỗ cũ (hạng C). `app.manifest` → `TsuMind.TsuSwico`. 351 test; CI
+    Windows kiểm thật. **Khoá ký/updater/AppId không đổi.**
+  - #97 B7 `NAMING_LEGACY=full NAMING_STRICT=1 check-naming.sh` trong workflow quy ước (chặn).
+  - Đo `check-naming` full: **1518 → 663 (allowlist) → 236 (B4) → 24 (B3/B5) → 0 (B8)**.
+  - Ngoại lệ TẠM chờ `.standards` đổi: `TsuDEV Pro` (PRODUCT_POLICY 7.5/7.6), `tài khoản TsuDEV` (AUTH_AND_ACCOUNT), câu định vị
+    3.7.3 "Ứng dụng TsuDEV miễn phí" (PRO3 #93), `tsudev-theme` (ECOSYSTEM_IDENTITY).
+  - Phần chờ (Phase TM7b `docs/PLAN.md`): B9 `*.tsumind.com`, B10 updater/winget `tsumind.TsuSwico`/Scoop, email, `id.tsumind.com`.
 
 ---
 
