@@ -19,9 +19,9 @@
 - Đo lại: `~/projects/tsudev-standards/tsudev-standards/scripts/b11/gh-url-audit.sh --owner tsudev-tsudev --chi-tiet`.
 
 ## 2. Việc của repo này
-- [ ] Bản phát hành KẾ TIẾP: updater chỉ gọi `api.github.com/repos/tsumind-org/tsuswico/...` (không `tsudev-tsudev/swico`);
+- [x] (01/12, tsuswico-36: đã đúng sẵn từ #90 - `UpdateAdapters.cs:27`; bản phát hành kế mang theo) Bản phát hành KẾ TIẾP: updater chỉ gọi `api.github.com/repos/tsumind-org/tsuswico/...` (không `tsudev-tsudev/swico`);
       kiểm test updater. Bản 26.8.18/26.8.18.2 đã cài vẫn sống nhờ chuyển hướng `tsudev-tsudev/swico` → giữ ghi chú ADR-0001.
-- [ ] `allowlist-legacy.txt` dòng 18: ghi rõ `tsudev-tsudev` nay là tài khoản giữ tên (D-19), không còn là tài khoản chủ dự án.
+- [x] (#99) `allowlist-legacy.txt` dòng 18: ghi rõ `tsudev-tsudev` nay là tài khoản giữ tên (D-19), không còn là tài khoản chủ dự án.
 - [ ] Đo bước 3 D-19: sau bản mới, chỉ còn dòng lịch sử (journal, PLAN cũ, ADR) - báo số dòng cho phiên điều phối.
 
 ## 3. Ràng buộc
