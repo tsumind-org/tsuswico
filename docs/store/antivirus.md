@@ -1,4 +1,4 @@
-# Báo nhầm antivirus - Tsu Swico
+# Báo nhầm antivirus - TsuSwico
 
 Quy trình: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3. Job `virustotal` của `release.yml` quét mọi
 `tsuswico_*.exe` / `tsuswico_*.zip` của Release nháp; có engine gắn cờ ⇒ Release giữ ở nháp.
@@ -19,11 +19,11 @@ DeepInstinct qua email `vt-fps-requests@deepinstinct.com`; APEX = SecureAge, bi�
 
 ## Hồ sơ báo nhầm (DISTRIBUTION_TRUST mục 3.1) - 👤 nộp ở cổng false positive của APEX và DeepInstinct
 
-- **Sản phẩm:** Tsu Swico 26.11.2201 (`tsuswico_26.11.2201_windows-x64-setup.exe`), kèm 26.11.2001 cho APEX.
+- **Sản phẩm:** TsuSwico 26.11.2201 (`tsuswico_26.11.2201_windows-x64-setup.exe`), kèm 26.11.2001 cho APEX.
 - **SHA-256:** `5439b7cbb3cea3bfe73abcad2f597102ebf48f16d0f6ceb131875f927be346db` (26.11.2201); `7a1ec864f8c3fcf28fccb3c183dfd2ca19f7ee49999ad93983028fe14a3cb196` (26.11.2001).
 - **Nguồn:** https://github.com/tsumind-org/tsuswico/releases/tag/v26.11.2201 (commit `c4307d9`); chứng thực: `gh attestation verify <tệp> -R tsudev-org/tsuswico` (bản ký trước khi org đổi tên; TMNC-EXCEPTION); SBOM `swico-sbom.json` trong Release.
 - **VirusTotal:** https://www.virustotal.com/gui/file/5439b7cbb3cea3bfe73abcad2f597102ebf48f16d0f6ceb131875f927be346db
-- **Mô tả (gửi hãng, tiếng Anh):** *Tsu Swico is an open-source (Apache-2.0) Windows CLI that audits Windows/Office licensing and collects hardware inventory into a local HTML/XLSX report. It runs locally; its only network calls are an update check against the GitHub Releases API (can be disabled with `--no-update-check`) and, only after the user runs `swico login`, the TsuDEV account service. The installer is a standard Inno Setup 6 package built reproducibly on GitHub Actions with SLSA provenance; the contained `swico.exe` scans clean (0/70). Not yet Authenticode-signed (SignPath Foundation application pending).*
+- **Mô tả (gửi hãng, tiếng Anh):** *TsuSwico is an open-source (Apache-2.0) Windows CLI that audits Windows/Office licensing and collects hardware inventory into a local HTML/XLSX report. It runs locally; its only network calls are an update check against the GitHub Releases API (can be disabled with `--no-update-check`) and, only after the user runs `swico login`, the TsuDEV account service. The installer is a standard Inno Setup 6 package built reproducibly on GitHub Actions with SLSA provenance; the contained `swico.exe` scans clean (0/70). Not yet Authenticode-signed (SignPath Foundation application pending).*
 - **Chính sách:** `PRIVACY.en.md`, `SECURITY.md` trong repo.
 
 ## Đã gửi

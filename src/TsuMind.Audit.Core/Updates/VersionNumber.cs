@@ -67,7 +67,7 @@ public readonly record struct VersionNumber(int Year, int Month, int Day, int Re
         if (string.IsNullOrWhiteSpace(text)) return false;
 
         // Bo tien to cua TEN PHAT HANH day du TRUOC, vi ten do chua dau '-' va
-        // '_' ma buoc cat hau to ben duoi se cat nham thanh "tsudev". Ten phat
+        // '_' ma buoc cat hau to ben duoi se cat nham thanh "tsudev". Ten phat // TMNC-EXCEPTION: ten phat hanh cu tsudev-swico
         // hanh xuat hien o truong `name` cua GitHub Release, o tieu de ban ghi
         // thay doi, va trong bao cao loi ma nguoi dung dan vao - phai doc duoc
         // ca ba. Dung chung ReleaseName.StripPrefix de hai noi khong the lech.

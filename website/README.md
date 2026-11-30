@@ -1,6 +1,6 @@
 # Website swico.tsudev.com
 
-Trang sản phẩm của Tsu Swico: [Astro](https://astro.build) dựng trang tĩnh; JavaScript phía trình duyệt chỉ có
+Trang sản phẩm của TsuSwico: [Astro](https://astro.build) dựng trang tĩnh; JavaScript phía trình duyệt chỉ có
 `public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Hệ thống, khóa `tsudev-theme` như tsudev.com;
 nạp chặn trong `<head>`, CSP `script-src 'self'`), host bằng Cloudflare Workers Static Assets (Worker `tsuswico`, chỉ phục vụ tệp tĩnh, không chạy mã; tên
 miền con `swico.tsudev.com` của hệ tsudev.com, cấu hình ở `wrangler.jsonc`). Khung dùng chung với `files.tsudev.com`.
@@ -36,7 +36,7 @@ npm ci
 npm run dev          # xem thử ở http://localhost:4321
 npm run build        # dựng vào dist/ và kiểm tra
 npm run check:a11y   # lần đầu: npx playwright install chromium
-npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login` với tài khoản tsudev)
+npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login` với tài khoản Cloudflare của dự án)
 ```
 
 Sau mỗi lần phát hành bản mới, chạy lại `npm run deploy` để trang Tải về cập nhật phiên bản và mã SHA-256.

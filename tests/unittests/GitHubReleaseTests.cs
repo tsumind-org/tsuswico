@@ -90,7 +90,7 @@ public class GitHubReleaseTests
         Assert.True(GitHubReleaseParser.IsPortableAsset("tsuswico_26.8.2001_x64-portable.zip")
                  && GitHubReleaseParser.IsPortableAsset("swico-portable-26.8.18.zip"),
             "IsPortableAsset nhan ca hai dang ten");
-        // Khuon V1 (tsudev-standards VERSIONING 2.2, tu 26.11.2001): them {os}- truoc kien truc.
+        // Khuon V1 (tsumind-standards VERSIONING 2.2, tu 26.11.2001): them {os}- truoc kien truc.
         Assert.True(GitHubReleaseParser.IsInstallerAsset("tsuswico_26.11.2001_windows-x64-setup.exe")
                  && !GitHubReleaseParser.IsInstallerAsset("tsuswico_26.11.2001_windows-x64-portable.zip"),
             "IsInstallerAsset nhan ten khuon V1, khong nham ban portable");

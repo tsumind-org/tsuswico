@@ -8,7 +8,7 @@ using TsuMind.Audit.Windows;
 namespace TsuMind.Audit.Cli;
 
 /// <summary>
-/// Tai khoan TsuDEV va quyen loi Pro (ADR-0002 muc 2.3-2.4, PRO1 P3). Moi luot goi mang di qua
+/// Tai khoan TsuMIND va quyen loi Pro (ADR-0002 muc 2.3-2.4, PRO1 P3). Moi luot goi mang di qua
 /// <see cref="ProAccount"/>; chua dang nhap thi khong co luot nao (hang C).
 /// </summary>
 public static partial class Program

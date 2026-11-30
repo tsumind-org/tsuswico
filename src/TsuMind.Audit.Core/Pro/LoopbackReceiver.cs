@@ -176,11 +176,11 @@ public sealed class LoopbackReceiver : IDisposable
         var title = ok ? Loc.T("Đã nhận phản hồi đăng nhập", "Sign-in response received")
                        : Loc.T("Đăng nhập chưa hoàn tất", "Sign-in not completed");
         var text = ok
-            ? Loc.T("Hãy quay lại cửa sổ Tsu Swico để xem kết quả. Bạn có thể đóng thẻ này.",
-                    "Go back to the Tsu Swico window to see the result. You can close this tab.")
-            : Loc.T("Quay lại cửa sổ Tsu Swico để xem lý do, rồi chạy lại swico login.",
-                    "Go back to the Tsu Swico window for the reason, then run swico login again.");
-        return $"<!doctype html><html lang=\"{Loc.HtmlLang}\"><meta charset=\"utf-8\"><title>{title} - Tsu Swico</title>" +
+            ? Loc.T("Hãy quay lại cửa sổ TsuSwico để xem kết quả. Bạn có thể đóng thẻ này.",
+                    "Go back to the TsuSwico window to see the result. You can close this tab.")
+            : Loc.T("Quay lại cửa sổ TsuSwico để xem lý do, rồi chạy lại swico login.",
+                    "Go back to the TsuSwico window for the reason, then run swico login again.");
+        return $"<!doctype html><html lang=\"{Loc.HtmlLang}\"><meta charset=\"utf-8\"><title>{title} - TsuSwico</title>" +
                $"<body><h1>{title}</h1><p>{text}</p></body></html>";
     }
 

@@ -24,7 +24,7 @@
  *     maskable riêng (nền đặc, vùng an toàn 80%), apple-touch-icon 180 nền đặc, og-image 1200x630.
  *   - assets/brand/app/: icon-{16..1024}.png + app.ico 7 lớp cho ứng dụng desktop (exe + bộ cài), và
  *     wizard-{large,small}-WxH.bmp cho trình thuật sĩ Inno Setup khi brand.json có `installer`.
- *   - assets/brand/report/: favicon + logo sản phẩm + logo nhà làm tsudev NHÚNG vào báo cáo HTML.
+ *   - assets/brand/report/: favicon + logo sản phẩm + biểu tượng TsuMIND NHÚNG vào báo cáo HTML.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +39,7 @@ const require = createRequire(path.join(WEB, 'package.json'));
 const sharp = require('sharp');
 
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/brand/brand.json'), 'utf8'));
-// Bản sắc sản phẩm (tsudev-standards v5.0.0): og-image nền tối ⇒ dùng bảng TỐI của products/<id>.json.
+// Bản sắc sản phẩm (tsumind-standards v5.0.0): og-image nền tối ⇒ dùng bảng TỐI của products/<id>.json.
 const SP = JSON.parse(fs.readFileSync(path.join(ROOT, '.standards/tokens/products', `${CFG.id}.json`), 'utf8'));
 const CHECK = process.argv.includes('--check');
 const outputs = new Map(); // đường dẫn tuyệt đối -> Buffer
@@ -80,7 +80,7 @@ async function tile(buf) {
 
 /**
  * Logo VECTOR xoá nền (BRAND_ASSETS 15.4, 24/11/2026): `vector.dark` (nền Tối), `vector.light` (nền Sáng),
- * `vector.adaptive` (theo prefers-color-scheme) sinh bởi tsudev `packages/brand/build-vector-marks.js` từ ảnh gốc
+ * `vector.adaptive` (theo prefers-color-scheme) sinh bởi repo tsumind `packages/brand/build-vector-marks.js` từ ảnh gốc
  * PNG ở trên. Ô nền đặc (favicon.ico dự phòng, icon ứng dụng, apple-touch, maskable) dựng từ SVG nên sắc ở mọi cỡ;
  * `mark` là logo trong suốt cho og-image.
  */
@@ -293,14 +293,15 @@ async function main() {
 
   // --- Ảnh NHÚNG vào báo cáo HTML của app (data URI, mở file:// không mạng) - cùng ảnh với website:
   //     favicon-32 trùng byte với website/public/favicon-32x32.png; logo sản phẩm 72px = bản 2x cho ô 36px
-  //     ở đầu trang (như header website); logo nhà làm tsudev 56px = bản 2x cho ô 28px ở chân trang, lấy
-  //     từ bản đã sinh của dây chuyền tsudev (website/public/brand/logo-tsudev-144.webp) - CHỈ thu nhỏ.
+  //     ở đầu trang (như header website); biểu tượng TsuMIND 56px = bản 2x cho ô 28px ở khối hệ sinh thái chân
+  //     trang, lấy từ bộ chuẩn (.standards BRAND_ASSETS mục 16, dist/symbol/tsumind-symbol-128.png chép vào
+  //     website/public/brand/) - CHỈ thu nhỏ.
   //     PNG (không WebP) vì báo cáo có thể mở bằng trình duyệt cũ trên máy được quét.
   emit(rep('favicon-32.png'), await png(32));
   emit(rep(`logo-${CFG.id}-72.png`), await png(72));
   emit(
-    rep('logo-tsudev-56.png'),
-    await sharp(fs.readFileSync(pub('brand/logo-tsudev-144.webp')))
+    rep('logo-tsumind-56.png'),
+    await sharp(fs.readFileSync(pub('brand/tsumind-symbol-128.png')))
       .resize(56, 56, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' })
       .png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 })
       .toBuffer()

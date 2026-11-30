@@ -25,11 +25,24 @@
 ^\.gitignore:[0-9]*:tsudev-\(bao-cao\|ket-qua\)-ra-quet
 # Khoá giao diện toàn hệ localStorage "tsudev-theme" (.standards ECOSYSTEM_IDENTITY - đổi ở trung tâm)
 ^[^:]*:[0-9]*:.*tsudev-theme
+# Bộ cài xoá lối tắt tên cũ "Tsu Swico" của bản trước TM7 khi cài đè
+^packaging/innosetup/swico\.iss:[0-9]*:Type: files; Name: .*Tsu Swico\.lnk
+# Trích nguyên văn đường dẫn manifest sai của bản 26.11.2001 (sự cố đổi tên ADR-0001)
+^[^:]*:[0-9]*:.*tsudev/Tsu Swico/
+# Lịch sử bộ quy ước tsudev-conventions v1.0.0
+^docs/CONVENTIONS-README\.md:
+
+# --- TẠM - chờ bộ quy ước đổi tên gói/tài khoản (PRODUCT_POLICY 7.5/7.6 chép nguyên văn "TsuDEV Pro";
+#     AUTH_AND_ACCOUNT "tài khoản TsuDEV" - đăng nhập id.tsudev.com, TM5). XOÁ khi .standards đổi.
+^[^:]*:[0-9]*:.*TsuDEV Pro
+^[^:]*:[0-9]*:.*\([Tt]ài khoản TsuDEV\|TÀI KHOẢN TSUDEV\|TsuDEV account\|TSUDEV ACCOUNT\)
 
 # --- TẠM - phần chờ của Phase TM7b (docs/PLAN.md); XOÁ dòng tương ứng khi mở khoá ---
 # B9 tên miền: *.tsudev.com còn là đích đang chạy (tsumind.com chưa trả 200); email @tsudev.com chờ TM10
 ^[^:]*:[0-9]*:.*tsudev\.com
 # B10 gói: winget tsudev.SWICO (manifest + thư mục tsudev/SWICO trong winget-pkgs)
 ^[^:]*:[0-9]*:.*tsudev[./\\]SWICO
+# B10 gói: mẫu manifest winget của ID cũ tsudev.SWICO (Publisher, PackageName) - đổi cùng ID mới tsumind.TsuSwico
+^packaging/winget/template/tsudev\.SWICO\.
 # B10 gói: Scoop bucket tên tsudev (scoop bucket add tsudev / scoop install tsudev/tsuswico)
 ^[^:]*:[0-9]*:.*scoop \(install\|bucket add\) tsudev

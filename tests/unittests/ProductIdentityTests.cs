@@ -4,10 +4,10 @@ using System.Text.RegularExpressions;
 namespace TsuMind.Audit.Tests;
 
 /// <summary>
-/// Ban sac san pham Tsu Swico (tsudev-standards v5.0.0, DESIGN_SYSTEM muc 1.2 + 7; phieu 20261121-STD50):
+/// Ban sac san pham TsuSwico (tsumind-standards v5.0.0, DESIGN_SYSTEM muc 1.2 + 7; phieu 20261121-STD50):
 /// bao cao HTML/.xlsx gop de <c>.standards/tokens/products/swico.json</c> len lop nen chung luc build,
 /// KHONG khai lai mau o repo nay. Lop nay canh: gop dung, bo bo goc khop ban sinh products.css,
-/// chu ky nha lam giu nhan dien TsuDEV, va khong con vai tro nhan xanh cu cua lop nen trong bao cao.
+/// chu ky nha lam giu nhan dien TsuMIND, va khong con vai tro nhan xanh cu cua lop nen trong bao cao.
 /// </summary>
 public class ProductIdentityTests
 {

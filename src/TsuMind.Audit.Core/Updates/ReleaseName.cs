@@ -6,7 +6,7 @@ namespace TsuMind.Audit.Core.Updates;
 /// Quy uoc dat ten phien ban phat hanh - DUA THANH MA, khong de o dang van ban.
 ///
 /// Nguon quy uoc: <c>docs/DESIGN_SYSTEM.md</c> muc 6 (ap dung cho toan he sinh
-/// thai tsudev). Dang chuan:
+/// thai TsuMIND). Dang chuan:
 ///
 /// <code>
 ///   {ten-app}_{YY}.{M}.{DD}{NN}_{arch}-setup.{ext}
@@ -43,11 +43,11 @@ public static class ReleaseName
 {
     /// <summary>Ten ung dung trong ten file phat hanh.</summary>
     /// <remarks>Doi tu <c>tsudev-swico</c> sang <c>tsuswico</c> ngay 16/11/2026 (ten san pham
-    /// Tsu Swico, repo <c>tsumind-org/tsuswico</c>). Chua ban nao phat hanh theo dang
+    /// TsuSwico, repo <c>tsumind-org/tsuswico</c>). Chua ban nao phat hanh theo dang
     /// <c>tsudev-swico_</c>, nen doi tien to dang moi khong lam gay duong cap nhat nao.</remarks>
     public const string AppName = "tsuswico";
 
-    /// <summary>He dieu hanh trong ten tep (tsudev-standards VERSIONING 2.2, tu 26.11.2001).</summary>
+    /// <summary>He dieu hanh trong ten tep (tsumind-standards VERSIONING 2.2, tu 26.11.2001).</summary>
     public const string DefaultOs = "windows";
 
     /// <summary>Kien truc mac dinh. Du an hien chi phat hanh win-x64.</summary>

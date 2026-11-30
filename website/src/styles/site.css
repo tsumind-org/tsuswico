@@ -1,5 +1,5 @@
-/* Giao diện swico.tsudev.com - lớp nền chung `.standards/tokens/tokens.css` + bản sắc Tsu Swico `.standards/tokens/products.css`
-   (`<html data-product="swico">`: hổ phách hue 68, bo góc `sac`, tiêu đề Space Grotesk - tsudev-standards v5.0.0
+/* Giao diện swico.tsudev.com - lớp nền chung `.standards/tokens/tokens.css` + bản sắc TsuSwico `.standards/tokens/products.css`
+   (`<html data-product="swico">`: hổ phách hue 68, bo góc `sac`, tiêu đề Space Grotesk - tsumind-standards v5.0.0
    DESIGN_SYSTEM mục 1.2). Repo này KHÔNG tự khai mã màu hay bán kính bo góc. Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), xanh chỉ ở điểm nhấn, không chuyển động nền.
    Chế độ màu do public/theme.js đặt vào data-theme; CSS không hỏi hệ điều hành. */
@@ -63,8 +63,10 @@ pre {
 .thuong-hieu picture { display: inline-flex; }
 .thuong-hieu img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
 [data-theme="light"] .thuong-hieu .logo-toi, :root:not([data-theme="light"]) .thuong-hieu .logo-sang { display: none; }
-.thuong-hieu--nho { font-size: 1rem; }
-.thuong-hieu--nho img { width: 1.75rem; height: 1.75rem; }
+/* Khối "Thuộc hệ sinh thái TsuMIND" (ECOSYSTEM_IDENTITY mục 4.4): logo ngang cao 32px, bản nền tối/sáng theo giao diện. */
+.he-sinh-thai { display: inline-flex; }
+.he-sinh-thai img { height: 2rem; width: auto; display: block; }
+[data-theme="light"] .he-sinh-thai .logo-toi, :root:not([data-theme="light"]) .he-sinh-thai .logo-sang { display: none; }
 .menu { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .menu a { display: block; padding: 0.4rem 0.7rem; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-size: 0.94rem; font-weight: 500; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--text-primary); }
@@ -203,7 +205,7 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .bang tr:last-child td { border-bottom: 0; }
 .giay-phep { white-space: pre-wrap; font-size: 0.85rem; }
 
-/* Chân trang: cùng nền trang; hàng cuối "© TsuDEV" + bộ chọn giao diện */
+/* Chân trang: cùng nền trang; hàng cuối "© TsuMIND" + bộ chọn giao diện */
 .chan-trang { padding: 3rem 0 2rem; margin-top: 2rem; }
 .chan-trang__trong { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
 .chan-trang__cot { max-width: 34rem; }

@@ -30,7 +30,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | tsudev.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
-xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
+xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ## Phần B - Riêng của repo này
 
@@ -41,7 +41,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Loại**: phần mềm desktop
 - **Stack**: C# / .NET
 - **Mức phân loại dữ liệu cao nhất**: D1
-- **Người liên hệ khi có sự cố**: chủ project tsudev
+- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND
 
 ### B.2. Nợ chuẩn đang mở
 

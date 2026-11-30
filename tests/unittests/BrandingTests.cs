@@ -5,7 +5,7 @@ namespace TsuMind.Audit.Tests;
 /// <summary>
 /// Muc 9c cua bo test cu: thuong hieu trong bao cao HTML. Tu 20/11/2026 bao cao dung CUNG
 /// anh voi website swico.tsudev.com (assets/brand/report/, sinh boi brand-assets.mjs):
-/// favicon san pham, dau trang = logo san pham, chan trang = logo nha lam tsudev.
+/// favicon san pham, dau trang = logo san pham, chan trang = bieu tuong TsuMIND (khoi he sinh thai).
 /// </summary>
 public class BrandingTests
 {
@@ -47,7 +47,7 @@ public class BrandingTests
     public void Anh_nhung_khop_tep_cua_day_chuyen_thuong_hieu()
     {
         Assert.Equal(DataUriOf("assets", "brand", "report", "logo-swico-72.png"), HtmlReportRenderer.ProductLogoDataUri);
-        Assert.Equal(DataUriOf("assets", "brand", "report", "logo-tsudev-56.png"), HtmlReportRenderer.MakerLogoDataUri);
+        Assert.Equal(DataUriOf("assets", "brand", "report", "logo-tsumind-56.png"), HtmlReportRenderer.MakerLogoDataUri);
     }
 
     [Fact]
@@ -57,17 +57,17 @@ public class BrandingTests
         Assert.Contains("href=\"https://swico.tsudev.com\"", hero, StringComparison.Ordinal);
         Assert.Contains("<span class=\"brand-logo logo-sp\" aria-hidden=\"true\">", hero, StringComparison.Ordinal);
         Assert.Contains(".logo-sp{background-image:url(\"" + HtmlReportRenderer.ProductLogoDataUri + "\")}", Html, StringComparison.Ordinal);
-        Assert.Contains(">Tsu <span class=\"brand-sp\">Swico</span>", hero, StringComparison.Ordinal);
+        Assert.Contains(">Tsu<span class=\"brand-sp\">Swico</span>", hero, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Chan_trang_giu_khoi_nha_lam_tsudev()
+    public void Chan_trang_giu_khoi_he_sinh_thai_tsumind()
     {
         var foot = Html[Html.IndexOf("<footer class=\"foot\">", StringComparison.Ordinal)..];
         Assert.Contains("href=\"https://tsudev.com\"", foot, StringComparison.Ordinal);
         Assert.Contains("<span class=\"brand-logo logo-tsu\" aria-hidden=\"true\">", foot, StringComparison.Ordinal);
         Assert.Contains(".logo-tsu{background-image:url(\"" + HtmlReportRenderer.MakerLogoDataUri + "\")}", Html, StringComparison.Ordinal);
-        Assert.Contains("<span class=\"brand-name\">TsuDEV</span>", foot, StringComparison.Ordinal);
+        Assert.Contains("<span class=\"brand-name\">TsuMIND</span>", foot, StringComparison.Ordinal);
         Assert.True(Html.Contains("rel=\"noopener noreferrer\"", StringComparison.Ordinal),
             "lien ket ra ngoai co rel=noopener noreferrer");
     }

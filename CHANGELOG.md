@@ -6,6 +6,17 @@
 
 ## [Chưa phát hành]
 
+### Thay đổi
+
+- **Đổi tên TsuDEV → TsuMIND (TM7)**: tên sản phẩm hiển thị viết liền **TsuSwico** (bộ cài, `--help`, báo cáo, trang
+  web), nhà phát hành/bản quyền `TsuMIND`; khối "Thuộc hệ sinh thái TsuMIND" với logo TsuMIND ở chân trang website và
+  báo cáo HTML. Gói "TsuDEV Pro" và "tài khoản TsuDEV" giữ tên tới khi chuẩn sản phẩm đổi.
+- Thư mục/tệp kết quả quét mới: `tsumind-bao-cao-ra-quet-*`, `tsumind-ket-qua-ra-quet-*`, `tsumind-tong-hop.html`.
+  Trang tổng hợp đọc đệ quy mọi `*.json`, nên thư mục kết quả tên cũ `tsudev-ket-qua-ra-quet-*` chép vào vẫn được gom.
+- Trường `tool` trong JSON (`--json-only`, nhật ký `--log-file`) đổi thành `"TsuSwico"`. Kịch bản so khớp chuỗi cũ
+  `"Tsu Swico"` cần cập nhật.
+- Bộ cài: cài đè xoá lối tắt tên cũ "Tsu Swico" (thư mục cài, AppId không đổi).
+
 ## [26.11.2201] - 22/11/2026
 
 Bản bảo mật: runtime nhúng chuyển sang .NET 10 LTS (.NET 8 đã hết hỗ trợ 10/11/2026), kèm mọi thay đổi từ 26.11.2001.

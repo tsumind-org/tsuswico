@@ -10,7 +10,7 @@ namespace TsuMind.Audit.Core.Rendering;
 ///
 /// VI SAO PHAI LAM VAY thay vi chep gia tri vao ma nguon:
 /// AGENTS.md muc 6 cam hard-code mau / co chu / radius. .standards/tokens/design-tokens.json
-/// la nguon chan ly duy nhat cua ca he sinh thai tsudev - sua mot gia tri o do
+/// la nguon chan ly duy nhat cua ca he sinh thai TsuMIND - sua mot gia tri o do
 /// thi bao cao doi theo o lan build sau, khong ai phai di tim trong CSS.
 ///
 /// VI SAO NHUNG vao assembly thay vi doc file: bao cao phai xem duoc khi copy
@@ -72,8 +72,8 @@ public static class DesignTokens
         => Str(_product.Value, "colors", mode, role) ?? BaseColor(mode, role);
 
     /// <summary>
-    /// Ma mau cua LOP NEN CHUNG (bo vai tro nhan mac dinh cua TsuDEV), KHONG gop ban sac. Chi dung cho khoi
-    /// lien ket ve he sinh thai (chu ky "tsudev" o chan trang) - DESIGN_SYSTEM muc 1.2.1: giu nhan dien TsuDEV.
+    /// Ma mau cua LOP NEN CHUNG (bo vai tro nhan mac dinh cua TsuMIND), KHONG gop ban sac. Chi dung cho khoi
+    /// lien ket ve he sinh thai (khoi "Thuoc he sinh thai TsuMIND" o chan trang) - DESIGN_SYSTEM muc 1.2.1: giu nhan dien TsuMIND.
     /// </summary>
     public static string BaseColor(string mode, string role)
     {
@@ -171,7 +171,7 @@ public static class DesignTokens
     }
 
     // ---------------------------------------------------------------------
-    // MAU CHU KY THUONG HIEU tsudev.
+    // MAU CHU KY THUONG HIEU TsuMIND.
     //
     // CHAN TRANG (nen trang, doi theo che do): theo .standards/docs/BRAND_ASSETS.md,
     // wordmark dung bang chu that MUST lay mau tu token - "tsu" = text-primary,
@@ -185,7 +185,7 @@ public static class DesignTokens
     // o day viet cung #8FD0FF/#FFA94D cho nen xanh. Do tren goc trai dau trang (primary-active, noi dat chu
     // ky): #FCC181 tren #694003 = 5,6:1.
     //
-    // Chan trang "tsudev" la khoi lien ket ve he sinh thai -> giu nhan dien TsuDEV (BaseColor), khong theo swico.
+    // Chan trang "TsuMIND" la khoi lien ket ve he sinh thai -> giu nhan dien TsuMIND (BaseColor), khong theo swico.
 
     private static void AppendBrand(StringBuilder sb, bool forDarkScheme, string indent = "  ")
     {

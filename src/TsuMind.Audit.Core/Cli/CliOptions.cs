@@ -83,7 +83,7 @@ public static class ExitCodes
 public enum AuditScope { All, License, Hardware }
 
 /// <summary>
-/// Lenh cua mot lan chay. <see cref="Scan"/> la mac dinh (hanh vi cu). Ba lenh tai khoan TsuDEV
+/// Lenh cua mot lan chay. <see cref="Scan"/> la mac dinh (hanh vi cu). Ba lenh tai khoan TsuMIND
 /// (ADR-0002 muc 2.3) chi chay TUONG TAC: chung mo trinh duyet / in trang thai cho nguoi xem.
 /// </summary>
 public enum CliCommand { Scan, Login, Logout, Account }
@@ -237,7 +237,7 @@ public sealed class CliOptions
     public static string UsageText => Loc.IsEnglish ? UsageTextEn : UsageTextVi;
 
     private const string UsageTextVi = """
-Tsu Swico - Kiểm tra bản quyền Windows & cấu hình phần cứng
+TsuSwico - Kiểm tra bản quyền Windows & cấu hình phần cứng
 
 CÁCH DÙNG:
   swico.exe [tham số]
@@ -321,7 +321,7 @@ VÍ DỤ:
 """;
 
     private const string UsageTextEn = """
-Tsu Swico - Windows license & hardware configuration audit
+TsuSwico - Windows license & hardware configuration audit
 
 USAGE:
   swico.exe [options]

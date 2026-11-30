@@ -156,7 +156,7 @@ public class HtmlRenderTests
 
         // Wordmark o chan trang: tsu = text-primary, dev = text-link (BRAND_ASSETS.md).
         // Cam #D2690A cu chi dat 3,29:1 tren nen sang.
-        // Chu ky nha lam la khoi lien ket he sinh thai -> lop nen TsuDEV, khong theo ban sac swico (DESIGN_SYSTEM 1.2.1).
+        // Chu ky nha lam la khoi lien ket he sinh thai -> lop nen TsuMIND, khong theo ban sac swico (DESIGN_SYSTEM 1.2.1).
         Assert.Contains("--brand-dev-foot:" + DesignTokens.BaseColor("light", "text-link"), Infected.Html, StringComparison.Ordinal);
         Assert.Contains("--brand-tsu-foot:" + DesignTokens.BaseColor("light", "text-primary"), Infected.Html, StringComparison.Ordinal);
         Assert.DoesNotContain("#D2690A", Infected.Html, StringComparison.OrdinalIgnoreCase);

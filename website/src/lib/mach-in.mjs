@@ -1,4 +1,4 @@
-// Hoạ tiết chữ ký `mach-in` (đường mạch in) của Tsu Swico - tsudev-standards v5.0.0 DESIGN_SYSTEM mục 1.2.4.
+// Hoạ tiết chữ ký `mach-in` (đường mạch in) của TsuSwico - tsumind-standards v5.0.0 DESIGN_SYSTEM mục 1.2.4.
 // TĨNH (không chuyển động), dùng CHUNG cho nền hero trang chủ (SVG nội tuyến, tô bằng CSS `var(--accent)`) và
 // og-image (scripts/brand-assets.mjs, tô bằng `colors.dark.accent` của .standards/tokens/products/swico.json).
 // Đường mạch chỉ nằm ở hai dải mép trái/phải (giữa để trống cho chữ) và vẽ nét mảnh, mờ: độ phủ < 15%.

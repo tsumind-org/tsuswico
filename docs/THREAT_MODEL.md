@@ -1,4 +1,4 @@
-# Mô hình đe doạ - Tài khoản TsuDEV và quyền lợi Pro trong Tsu Swico
+# Mô hình đe doạ - Tài khoản TsuDEV và quyền lợi Pro trong TsuSwico
 
 - **Phạm vi**: `swico login` / `account` / `logout`, quyền lợi Pro, nhắc gia hạn / báo hết kỳ Pro (PRODUCT_POLICY 7.6; thông báo "nhiều thiết bị" 7.3 đã gỡ 30/11/2026 theo PRODUCT_POLICY v2.0.0) (PRO1 P3,
   ADR-0002 mục 2.3-2.4). Chưa gồm đồng bộ báo cáo (P4 - viết bổ sung khi có `TsuSync`).
@@ -24,7 +24,7 @@ qua TLS; (C) cổng loopback - **mọi tiến trình trên máy** đều gọi t
 
 | # | Đe doạ (STRIDE) | Biện pháp | Kiểm chứng |
 | --- | --- | --- | --- |
-| T1 | **Giả mạo JWS quyền lợi** (S/T): sửa `entitlement.jws` để thành Pro, ký bằng khoá tự sinh, `alg: none`/`HS256` dùng khoá công khai làm bí mật, đổi `aud` lấy JWS của app khác | `EntitlementVerifier`: chỉ `ES256`, `typ` = `tsu-ent+jwt`, khoá theo `kid` từ JWKS, chữ ký P1363 64 byte, `iss`, `aud` = `tsuswico`, `exp`, `exp - iat ≤ 7 ngày`, từ chối `crit`. Kiểm lại MỖI lần đọc đệm. Gate thật ở máy chủ (TsuDEV Sync trả 402) - gate trong app chỉ ẩn/hiện | `EntitlementTests` (P2) |
+| T1 | **Giả mạo JWS quyền lợi** (S/T): sửa `entitlement.jws` để thành Pro, ký bằng khoá tự sinh, `alg: none`/`HS256` dùng khoá công khai làm bí mật, đổi `aud` lấy JWS của app khác | `EntitlementVerifier`: chỉ `ES256`, `typ` = `tsu-ent+jwt`, khoá theo `kid` từ JWKS, chữ ký P1363 64 byte, `iss`, `aud` = `tsuswico`, `exp`, `exp - iat ≤ 7 ngày`, từ chối `crit`. Kiểm lại MỖI lần đọc đệm. Gate thật ở máy chủ (TsuMIND Sync trả 402) - gate trong app chỉ ẩn/hiện | `EntitlementTests` (P2) |
 | T2 | **Thay JWKS đệm** (T): ghi `jwks.json` bằng khoá của kẻ tấn công rồi ký JWS giả | Ai ghi được `jwks.json` là đã chạy mã dưới tài khoản người dùng ⇒ ngoài phạm vi (A). Hệ quả tối đa: app hiện mình là Pro trên máy đó; không lấy được gì từ máy chủ. JWKS chỉ ghi đè khi JWS mới kiểm được bằng nó | `ProLoginTests.JWS_quyen_loi_sai_chu_ky_*` |
 | T3 | **Dùng lại / trộm refresh token** (I/E): đọc tệp token, chép sang máy khác | DPAPI CurrentUser: tệp chép sang tài khoản/máy khác không giải được ⇒ coi như chưa đăng nhập. Xoay vòng mỗi lần dùng + phát hiện dùng lại ở tsudev.com (thu hồi cả cây phiên). **Giới hạn đã biết**: tiến trình độc chạy CÙNG tài khoản Windows giải được DPAPI - không cơ chế phía khách nào chặn được việc đó; thiệt hại giới hạn ở quyền lợi (không có dữ liệu quét trên máy chủ) | `Token_tep_tu_tai_khoan_khac_*`, `Refresh_xoay_vong_*` |
 | T4 | **Tự gây phát hiện dùng lại** (D): hai cửa sổ swico refresh cùng lúc ⇒ lần hai dùng token đã xoay ⇒ tsudev.com thu hồi mọi phiên của người dùng | Khoá tệp `session.lock` (FileShare.None) quanh refresh; không lấy được trong 10 s ⇒ dùng đệm, không refresh. Token mới ghi NGAY sau khi nhận | `Hai_tien_trinh_khong_refresh_song_song` |

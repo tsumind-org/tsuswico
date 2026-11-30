@@ -1,12 +1,12 @@
 {
   "fields": {
-    "name": "Tsu Swico",
+    "name": "TsuSwico",
     "homepage_url": "https://swico.tsudev.com"
   },
   "criteria": {
     "description_good": [
       "Met",
-      "README.en.md describes Tsu Swico: a Windows tool that checks Windows and Office licensing and collects a hardware inventory into HTML/XLSX/JSON reports, with data never leaving the machine: https://github.com/tsumind-org/tsuswico/blob/main/README.en.md"
+      "README.en.md describes TsuSwico: a Windows tool that checks Windows and Office licensing and collects a hardware inventory into HTML/XLSX/JSON reports, with data never leaving the machine: https://github.com/tsumind-org/tsuswico/blob/main/README.en.md"
     ],
     "interact": [
       "Met",
