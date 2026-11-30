@@ -19,6 +19,9 @@ public static partial class Program
     private static ProAccount CreateProAccount(HttpClient http)
     {
         var dir = ProContract.DefaultStateDirectory();
+        var moved = StateDirectoryMigration.Migrate(dir, ProContract.LegacyStateDirectory());
+        if (moved is StateDirectoryMigration.Outcome.Migrated or StateDirectoryMigration.Outcome.Failed)
+            Log.Info("pro.state.migrate", null, ("outcome", moved.ToString()));
         return new ProAccount(
             new ProAccountStore(dir, new DpapiTokenProtector()),
             new InstallationIdStore(dir),
@@ -124,6 +127,7 @@ public static partial class Program
     {
         var wasSignedIn = account.IsSignedIn;
         var revoked = account.LogoutAsync(cancel).GetAwaiter().GetResult();
+        StateDirectoryMigration.ClearLegacy(ProContract.LegacyStateDirectory());   // ban sao o cho cu (TM7 B8)
         Log.Info("pro.logout", null, ("was_signed_in", wasSignedIn), ("revoked", revoked));
         if (!wasSignedIn)
         {

@@ -271,14 +271,16 @@ jobs:
           exit 0
 
       # Tai khoan TsuMIND (PRO1 P3) - hang C tren Windows THAT: sau moi lan quet o tren va cac lenh
-      # tai khoan khi CHUA dang nhap, %LOCALAPPDATA%\tsudev\tsuswico\ PHAI khong ton tai (khong tep,
+      # tai khoan khi CHUA dang nhap, %LOCALAPPDATA%\TsuMIND\TsuSwico\ (va cho cu truoc TM7) PHAI khong ton tai (khong tep,
       # khong mang - phan "khong mang" do ProOfflineGuardTests canh). login/account voi --silent
       # hoac --json-only PHAI bi tu choi (ma 3): chung chi chay tuong tac.
       - name: Lenh tai khoan khi chua dang nhap
         shell: pwsh
         run: |
-          $dir = Join-Path $env:LOCALAPPDATA 'tsudev\tsuswico'
+          $dir = Join-Path $env:LOCALAPPDATA 'TsuMIND\TsuSwico'
+          $cu = Join-Path $env:LOCALAPPDATA 'tsudev\tsuswico'   # TMNC-EXCEPTION: cho du lieu cu (TM7 B8)
           if (Test-Path $dir) { throw "Lan quet chua dang nhap da tao $dir" }
+          if (Test-Path $cu) { throw "Lan quet chua dang nhap da tao $cu" }
           $acc = (./publish/swico.exe account) -join "`n"
           if ($LASTEXITCODE -ne 0) { throw "account thoat voi ma $LASTEXITCODE" }
           if ($acc -notmatch 'Not signed in') { throw "account khong bao chua dang nhap: $acc" }
@@ -290,6 +292,29 @@ jobs:
           if ($LASTEXITCODE -ne 3) { throw "account --json-only phai bi tu choi (3), nhan $LASTEXITCODE" }
           if (Test-Path $dir) { throw "Lenh tai khoan khi chua dang nhap da tao $dir" }
           Write-Host 'Lenh tai khoan: hang C dat (khong tep), che do khong tuong tac bi tu choi'
+
+      # TM7 B8 - buoc chuyen thu muc du lieu tren Windows THAT: cho cu co tep (khong co phien) ⇒ lan chay
+      # dau chep sang cho moi + danh dau cho cu, khong xoa; logout xoa CA hai cho.
+      - name: Chuyen thu muc du lieu sang TsuMIND (TM7 B8)
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:LOCALAPPDATA 'TsuMIND\TsuSwico'
+          $cu = Join-Path $env:LOCALAPPDATA 'tsudev\tsuswico'   # TMNC-EXCEPTION: cho du lieu cu (TM7 B8)
+          New-Item -ItemType Directory -Force $cu | Out-Null
+          Set-Content -NoNewline (Join-Path $cu 'installation-id') '0b6f6c1e-1d4c-4c43-9a51-0d0c5b4a7f10'
+          Set-Content -NoNewline (Join-Path $cu 'state.json') '{}'
+          ./publish/swico.exe account | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "account thoat voi ma $LASTEXITCODE" }
+          foreach ($f in 'installation-id', 'state.json') {
+            if (-not (Test-Path (Join-Path $dir $f))) { throw "Chua chep $f sang $dir" }
+            if (-not (Test-Path (Join-Path $cu $f))) { throw "Buoc chuyen da xoa $f o cho cu" }
+          }
+          if (-not (Test-Path (Join-Path $cu 'DA-CHUYEN-SANG-TSUMIND.txt'))) { throw 'Thieu tep danh dau o cho cu' }
+          ./publish/swico.exe logout | Out-Host
+          if ($LASTEXITCODE -ne 0) { throw "logout thoat voi ma $LASTEXITCODE" }
+          if (Test-Path $dir) { throw "logout chua xoa $dir" }
+          if (Test-Path $cu) { throw "logout chua xoa $cu" }
+          Write-Host 'Buoc chuyen thu muc du lieu: dat (chep, danh dau, logout xoa ca hai)'
           exit 0
 
       - name: Luu ket qua quet de doi chieu khi can

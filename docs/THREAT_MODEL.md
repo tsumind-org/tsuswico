@@ -11,7 +11,7 @@
 
 | Tài sản | Ở đâu | Giá trị với kẻ tấn công |
 | --- | --- | --- |
-| Refresh token (30 ngày, xoay vòng) | `%LOCALAPPDATA%\tsudev\tsuswico\refresh-token.dpapi` (DPAPI CurrentUser + entropy riêng) | Lấy JWS quyền lợi của nạn nhân, đếm thêm thiết bị vào tài khoản |
+| Refresh token (30 ngày, xoay vòng) | `%LOCALAPPDATA%\TsuMIND\TsuSwico\refresh-token.dpapi` (DPAPI CurrentUser + entropy riêng) | Lấy JWS quyền lợi của nạn nhân, đếm thêm thiết bị vào tài khoản |
 | Access token (15 phút) | Chỉ trong bộ nhớ | Như trên, ngắn hạn |
 | Mã cài đặt (128 bit) | `installation-id` | Làm sai số `devices_30d` của tài khoản đó |
 | JWS quyền lợi đệm (≤ 7 ngày) | `entitlement.jws` + `jwks.json` | Không có - JWS có chữ ký, chỉ ẩn/hiện chức năng trong app |

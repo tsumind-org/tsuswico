@@ -156,7 +156,7 @@ swico.exe logout                   Đăng xuất và xoá dữ liệu tài kho�
 
 **Tài khoản TsuDEV (không bắt buộc).** `swico login` mở trình duyệt mặc định tới tsudev.com (OIDC + PKCE, trang nhận
 kết quả là cổng tạm `127.0.0.1` trên chính máy); mật khẩu chỉ nhập trên trang tsudev.com. Refresh token lưu mã hoá
-DPAPI trong `%LOCALAPPDATA%\tsudev\tsuswico\`. Ba lệnh này chỉ chạy tương tác - không dùng cùng `--silent`/`--json-only`,
+DPAPI trong `%LOCALAPPDATA%\TsuMIND\TsuSwico\`. Ba lệnh này chỉ chạy tương tác - không dùng cùng `--silent`/`--json-only`,
 và lần quét `--silent`/`--json-only` không bao giờ gọi tsudev.com dù đã đăng nhập. Không đăng nhập thì không mất chức
 năng nào. Danh sách kết nối và tệp: [`PRIVACY.md`](PRIVACY.md).
 

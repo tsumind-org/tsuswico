@@ -102,7 +102,7 @@ không nhận danh sách thiết bị.
 
 ### Lưu gì trên máy
 
-Chỉ sau khi đăng nhập, trong `%LOCALAPPDATA%\tsudev\tsuswico\` của tài khoản Windows đang chạy:
+Chỉ sau khi đăng nhập, trong `%LOCALAPPDATA%\TsuMIND\TsuSwico\` của tài khoản Windows đang chạy:
 
 | Tệp | Nội dung |
 |---|---|
@@ -113,6 +113,10 @@ Chỉ sau khi đăng nhập, trong `%LOCALAPPDATA%\tsudev\tsuswico\` của tài 
 | `state.json` | Hạn Pro máy này đã thấy và hạn đã báo "hết kỳ" (để nhắc gia hạn / báo hết kỳ đúng một lần) |
 
 Không lưu mật khẩu. Không ghi registry.
+
+Bản phát hành trước đợt đổi tên TsuMIND lưu các tệp này ở `%LOCALAPPDATA%\tsudev\tsuswico\`. Lần đầu bản mới dùng tới <!-- TMNC-EXCEPTION: đường dẫn cũ -->
+tài khoản, nếu thư mục mới còn trống, các tệp trên được **chép** (không gửi đi đâu) sang thư mục mới; thư mục cũ giữ lại
+kèm tệp `DA-CHUYEN-SANG-TSUMIND.txt` và sẽ được bỏ ở bản sau. `swico logout` xoá cả thư mục cũ.
 
 ### Xoá
 
