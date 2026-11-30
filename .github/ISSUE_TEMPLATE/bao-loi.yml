@@ -1,5 +1,5 @@
 name: Báo lỗi / Bug report
-description: Tsu Swico chạy sai hoặc báo cáo sai
+description: TsuSwico chạy sai hoặc báo cáo sai
 labels: [bug]
 body:
   - type: markdown

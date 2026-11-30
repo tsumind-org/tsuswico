@@ -187,7 +187,7 @@ Chạy tối thiểu trên 3 máy khác nhau. Càng khác nhau càng tốt.
 |---|---|---|---|
 | F1 | Chạy `tsuswico_<phiên-bản>_x64-setup.exe` | Hiện EULA, cài được, hiện tiếng Việt | |
 | F2 | Mở Command Prompt mới, gõ `swico --help` | Chạy được (nếu đã chọn thêm vào PATH) | |
-| F3 | Bảng điều khiển → Programs | Có mục "Tsu Swico", gỡ được | |
+| F3 | Bảng điều khiển → Programs | Có mục "TsuSwico", gỡ được | |
 | F4 | Sau khi gỡ: kiểm tra biến PATH | Đường dẫn đã bị rút ra, không để lại rác | |
 | F5 | Cài đè phiên bản cũ | Nâng cấp tại chỗ, **không** tạo mục thứ hai | |
 | **F7** | Biên dịch `swico.iss` với `/DAppVersion=26.8.1901` | `ISCC` không lỗi; file ra tên `tsuswico_26.8.1901_x64-setup.exe` | ⚠️ **CHƯA kiểm** |
@@ -244,7 +244,7 @@ chỉ đo được trên Windows thật với tsudev.com production: DPAPI, trì
 | P1 | Trước khi đăng nhập: `swico.exe account` | "Chưa đăng nhập..."; thư mục `%LOCALAPPDATA%\tsudev\tsuswico\` **không** tồn tại | ✅ 20/11/2026 Win 11 26200 (agent qua WSL, UAC do người bấm): "Chưa đăng nhập", thư mục không tồn tại, mã 0 |
 | P2 | `swico.exe login` | Trình duyệt mặc định mở `tsudev.com/oidc/auth?...`; in kèm liên kết dự phòng | ❌ bản `a7cbf1d`: `explorer.exe <url>` từ tiến trình nâng quyền mở **thư mục Documents**, không mở trình duyệt. ✅ sau sửa (COM ShellWindows): Edge mở trang tsudev.com |
 | P3 | Trong lúc P2, mở Task Manager > Details, bật cột **Elevated** | Tiến trình trình duyệt **Elevated = No** (swico.exe = Yes) | ✅ sau sửa: 2 tiến trình Edge mới + toàn bộ 66 tiến trình `msedge` Elevated = 0 (Edge đang chạy sẵn - chưa đo ca Edge chưa mở) |
-| P4 | Đăng nhập tsudev.com, bấm Cho phép | Tab hiện "Đã nhận phản hồi đăng nhập"; cửa sổ swico in "Đã đăng nhập", mã tài khoản, Gói, số thiết bị | ✅ tab "Đã nhận phản hồi đăng nhập - Tsu Swico"; in tài khoản, Gói: Miễn phí, 1 thiết bị, đệm đến +7 ngày; mã 0 |
+| P4 | Đăng nhập tsudev.com, bấm Cho phép | Tab hiện "Đã nhận phản hồi đăng nhập"; cửa sổ swico in "Đã đăng nhập", mã tài khoản, Gói, số thiết bị | ✅ tab "Đã nhận phản hồi đăng nhập - TsuSwico"; in tài khoản, Gói: Miễn phí, 1 thiết bị, đệm đến +7 ngày; mã 0 |
 | P5 | Mở `%LOCALAPPDATA%\tsudev\tsuswico\` | Có `refresh-token.dpapi` (nhị phân, **không** đọc được chữ `ey`/token), `account.json`, `entitlement.jws`, `jwks.json`, `installation-id` (22 ký tự) | ✅ 5 tệp; `refresh-token.dpapi` 262 B mở đầu khối DPAPI `01000000D08C9DDF`, không chứa token rõ; `installation-id` 22 ký tự |
 | P6 | `swico.exe account` | Thông tin như P4, không lỗi; chạy lần 2 vẫn được (refresh xoay vòng không tự đăng xuất) | ✅ hai lần liên tiếp đều được (refresh xoay vòng, không tự đăng xuất) |
 | P7 | Ngắt mạng, `swico.exe account` | Cảnh báo "Không lấy được quyền lợi mới - đang dùng bản lưu..."; mã thoát 0 | ✅ 20/11/2026 Win 11 (agent tsuswico-4c, exe từ `main` `d043e76`): `HTTPS_PROXY=http://127.0.0.1:9` ⇒ in "Không lấy được quyền lợi mới - đang dùng bản lưu trên máy (nếu còn hạn).", vẫn hiện Gói/thiết bị/hạn bản lưu, mã 0; bỏ proxy chạy lại ⇒ bình thường (phiên không bị đăng xuất) |

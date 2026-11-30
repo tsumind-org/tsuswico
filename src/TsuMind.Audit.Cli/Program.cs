@@ -320,7 +320,7 @@ public static partial class Program
         var writeFiles = jsonOut is null;
         if (writeFiles) Directory.CreateDirectory(level3);
 
-        Info($"=== TsuDEV System Audit ===");
+        Info($"=== TsuMIND System Audit ===");
         Info(Loc.T("Máy: ", "Computer: ") + computerName + "   |   " + Loc.T("Thời gian: ", "Time: ")
              + DateDisplay.DateTimeText(scanTime));
         if (writeFiles) Info(Loc.T("Thư mục kết quả: ", "Results folder: ") + level3);
@@ -435,7 +435,7 @@ public static partial class Program
             arr.Add(System.Text.Json.Nodes.JsonNode.Parse(AuditJson.WriteReport(r)));
         var doc = new System.Text.Json.Nodes.JsonObject
         {
-            ["tool"] = "Tsu Swico",
+            ["tool"] = "TsuSwico",
             ["version"] = CurrentVersion(),
             ["language"] = Loc.HtmlLang,
             ["reports"] = arr
@@ -557,7 +557,7 @@ public static partial class Program
         var plus = version.IndexOf('+', StringComparison.Ordinal);
         if (plus > 0) version = version[..plus];
 
-        Console.WriteLine($"Tsu Swico {version}");
+        Console.WriteLine($"TsuSwico {version}");
         Console.WriteLine(Loc.T("Lược đồ dữ liệu: ", "Data schema: ") + AuditReport.CurrentSchemaVersion);
         Console.WriteLine(Loc.T("Bộ luật phát hiện đóng kèm: ", "Built-in detection rules: ") + DetectionRuleSet.Embedded.Version);
     }
@@ -611,7 +611,7 @@ public static partial class Program
             return;
         }
         Log.Info("run.start", null,
-            ("tool", "Tsu Swico"), ("version", CurrentVersion()), ("args", string.Join(' ', args)),
+            ("tool", "TsuSwico"), ("version", CurrentVersion()), ("args", string.Join(' ', args)),
             ("lang", Loc.HtmlLang), ("scope", opts.Scope), ("silent", opts.Silent), ("json_only", opts.JsonOnly),
             ("elevated", OperatingSystem.IsWindows() && WindowsEnvironment.IsElevated()),
             ("os", Environment.OSVersion.VersionString), ("runtime", Environment.Version.ToString()));

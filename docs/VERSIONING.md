@@ -11,7 +11,7 @@
 > | `.github/workflows/ci.yml` | Kiểm `VersionPrefix` ở **mỗi PR** |
 >
 > **Nguồn quy ước:** [`.standards/docs/DESIGN_SYSTEM.md`](../.standards/docs/DESIGN_SYSTEM.md) mục 6 - áp dụng
-> cho toàn hệ sinh thái TsuDEV. Tài liệu này là bản diễn giải cho repo Tsu Swico,
+> cho toàn hệ sinh thái TsuMIND. Tài liệu này là bản diễn giải cho repo TsuSwico,
 > kèm những gì bị cấm và **vì sao**.
 
 ---
@@ -30,7 +30,7 @@ tsuswico_26.8.1901_windows-x64-setup.exe
 | `M` | Tháng, **không** đệm số 0 | `8` = tháng 8 |
 | `DD` | Ngày, **đệm đủ hai chữ số** | `19`, `09` |
 | `NN` | **Thứ tự bản phát hành trong ngày**, đệm đủ hai chữ số, bắt đầu `01` | `01`, `02` |
-| `os` | `windows` (tsudev-standards VERSIONING 2.2, từ `26.11.2001`) | dự án chỉ phát hành cho Windows |
+| `os` | `windows` (tsumind-standards VERSIONING 2.2, từ `26.11.2001`) | dự án chỉ phát hành cho Windows |
 | `arch` | `x64` \| `x86` \| `arm64` | dự án hiện chỉ phát hành `x64` |
 
 Chuỗi phiên bản trong mã nguồn và manifest là `26.8.1901` - **đồng bộ với tên file**.
@@ -130,7 +130,7 @@ mọi nơi khác lấy theo:
 |---|---|---|
 | `Directory.Build.props` → `VersionPrefix` | số hiệu trần | `26.8.1901` |
 | Tag git *(kích hoạt `release.yml`)* | `v` + số hiệu | `v26.8.1901` |
-| **Tên GitHub Release** | `{Tên sản phẩm} {phiên bản}` | `Tsu Swico 26.8.1901` |
+| **Tên GitHub Release** | `{Tên sản phẩm} {phiên bản}` | `TsuSwico 26.8.1901` |
 | File cài đặt | | `tsuswico_26.8.1901_windows-x64-setup.exe` |
 | Bản portable | | `tsuswico_26.8.1901_windows-x64-portable.zip` |
 | `swico.exe --version` | số hiệu trần | `26.8.1901` |

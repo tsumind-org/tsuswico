@@ -82,6 +82,6 @@ public class CliOptionsTests
 
     [Fact]
     public void Phan_tro_giup_dung_ten_lenh_moi()
-        => Assert.True(CliOptions.UsageText.Contains("swico.exe") && !CliOptions.UsageText.Contains("tsudev-audit.exe"),
+        => Assert.True(CliOptions.UsageText.Contains("swico.exe") && !CliOptions.UsageText.Contains("tsudev-audit.exe"), // TMNC-EXCEPTION: ten exe cu
             "phan tro giup dung ten lenh moi");
 }

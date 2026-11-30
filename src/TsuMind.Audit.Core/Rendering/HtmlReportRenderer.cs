@@ -17,10 +17,10 @@ namespace TsuMind.Audit.Core.Rendering;
 public sealed class HtmlReportRenderer
 {
     public const string BrandUrl = "https://tsudev.com";
-    public const string BrandName = "TsuDEV";
+    public const string BrandName = "TsuMIND";
 
     /// <summary>Ten san pham day du, hien o chan trang va the &lt;meta generator&gt;.</summary>
-    public const string ProductName = "Tsu Swico";
+    public const string ProductName = "TsuSwico";
 
     /// <summary>Trang san pham - dau trang bao cao dan ve day, nhu logo o header website.</summary>
     public const string ProductUrl = "https://swico.tsudev.com";
@@ -41,12 +41,12 @@ public sealed class HtmlReportRenderer
     /// - Favicon: trung byte voi <c>favicon-32x32.png</c> cua website (tab trinh duyet
     ///   cua bao cao giong tab cua trang san pham).
     /// - Logo san pham (dau trang, o 36px, ban 2x): nhu header website.
-    /// - Logo nha lam tsudev (chan trang, o 28px, ban 2x): nhu footer website
-    ///   (BRAND_ASSETS.md muc 15.5 - khoi "nha lam" giu logo tsudev).
+    /// - Bieu tuong TsuMIND (chan trang, o 28px, ban 2x): khoi "Thuoc he sinh thai TsuMIND"
+    ///   (ECOSYSTEM_IDENTITY muc 4.4, BRAND_ASSETS muc 16 - dist/symbol).
     /// </summary>
     public static readonly string FaviconDataUri = PngDataUri("favicon-32.png");
     public static readonly string ProductLogoDataUri = PngDataUri("logo-swico-72.png");
-    public static readonly string MakerLogoDataUri = PngDataUri("logo-tsudev-56.png");
+    public static readonly string MakerLogoDataUri = PngDataUri("logo-tsumind-56.png");
 
     private static string PngDataUri(string name)
     {
@@ -118,17 +118,17 @@ public sealed class HtmlReportRenderer
     }
 
     /// <summary>
-    /// Dau trang: logo SAN PHAM + ten "Tsu Swico", mot lien ket toi trang san pham -
+    /// Dau trang: logo SAN PHAM + ten "TsuSwico", mot lien ket toi trang san pham -
     /// giong header swico.tsudev.com.
     /// </summary>
     private static void AppendProductBrand(StringBuilder sb)
     {
         AppendBrandLink(sb, "brand", ProductUrl, ProductName, "logo-sp");
-        sb.Append("<span class=\"brand-name\">Tsu <span class=\"brand-sp\">Swico</span></span></a>\n");
+        sb.Append("<span class=\"brand-name\">Tsu<span class=\"brand-sp\">Swico</span></span></a>\n");
     }
 
     /// <summary>
-    /// Chan trang: khoi "nha lam" - logo tsudev + "TsuDEV", lien ket toi tsudev.com, giong
+    /// Chan trang: khoi "nha lam" - logo tsudev + "TsuMIND", lien ket toi tsudev.com, giong
     /// footer website (BRAND_ASSETS.md muc 15.5, ECOSYSTEM_IDENTITY.md).
     /// </summary>
     private static void AppendMakerBrand(StringBuilder sb)
@@ -456,8 +456,8 @@ public sealed class HtmlReportRenderer
         .hero-top{display:flex;justify-content:space-between;align-items:center;
                   gap:var(--sp-4);margin-bottom:var(--sp-4)}
 
-        /* Thuong hieu - giong website: dau trang = logo san pham + "Tsu Swico" (lien ket
-           swico.tsudev.com); chan trang = logo tsudev + "TsuDEV" (lien ket tsudev.com). */
+        /* Thuong hieu - giong website: dau trang = logo san pham + "TsuSwico" (lien ket
+           swico.tsudev.com); chan trang = logo tsudev + "TsuMIND" (lien ket tsudev.com). */
         .brand{display:inline-flex;align-items:center;gap:var(--sp-3);text-decoration:none;line-height:1}
         .brand-logo{display:block;width:36px;height:36px;flex:none;background:no-repeat center/contain}
         .brand-name{font-size:var(--fs-h3);font-weight:var(--fw-bold);letter-spacing:var(--ls-heading)}

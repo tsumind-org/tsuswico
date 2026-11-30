@@ -261,7 +261,7 @@ jobs:
           Get-Content json-only.log | ForEach-Object { Write-Host $_ }
           if ($exit -ge 2) { throw "--json-only thoat voi ma $exit" }
           $doc = Get-Content json-only.json -Raw | ConvertFrom-Json
-          if ($doc.tool -ne 'Tsu Swico') { throw 'JSON thieu truong tool' }
+          if ($doc.tool -ne 'TsuSwico') { throw 'JSON thieu truong tool' }
           if ($doc.language -ne 'en') { throw "Ngon ngu bao cao '$($doc.language)', mong doi 'en'" }
           if ($doc.reports.Count -ne 1) { throw "Mong doi 1 bao cao, co $($doc.reports.Count)" }
           if (-not $doc.reports[0].computerName) { throw 'Bao cao JSON thieu computerName' }
@@ -270,7 +270,7 @@ jobs:
           Write-Host "--json-only: JSON hop le, $($doc.reports[0].sections.Count) muc, khong ghi tep"
           exit 0
 
-      # Tai khoan TsuDEV (PRO1 P3) - hang C tren Windows THAT: sau moi lan quet o tren va cac lenh
+      # Tai khoan TsuMIND (PRO1 P3) - hang C tren Windows THAT: sau moi lan quet o tren va cac lenh
       # tai khoan khi CHUA dang nhap, %LOCALAPPDATA%\tsudev\tsuswico\ PHAI khong ton tai (khong tep,
       # khong mang - phan "khong mang" do ProOfflineGuardTests canh). login/account voi --silent
       # hoac --json-only PHAI bi tu choi (ma 3): chung chi chay tuong tac.

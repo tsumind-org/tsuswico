@@ -30,7 +30,7 @@ public sealed record EntitlementCheck(Entitlement? Value, EntitlementError Error
 /// Kiem JWS quyen loi bang ECDsa cua .NET BCL - khong them thu vien JWT nao
 /// (ADR-0002 muc 2.3, PRODUCT_POLICY muc 7.4):
 /// header <c>alg</c> = ES256 (DUY NHAT), <c>typ</c> = tsu-ent+jwt, khoa chon theo <c>kid</c>;
-/// payload <c>iss</c>, <c>aud</c> = client_id cua Tsu Swico, <c>exp</c> chua qua, <c>exp</c> - <c>iat</c> &lt;= 7 ngay.
+/// payload <c>iss</c>, <c>aud</c> = client_id cua TsuSwico, <c>exp</c> chua qua, <c>exp</c> - <c>iat</c> &lt;= 7 ngay.
 ///
 /// VI SAO TU KIEM ma khong dung thu vien: bon dieu kien tren la toan bo hop
 /// dong; thu vien JWT tong quat mo them duong (alg=none, HS256 voi khoa cong

@@ -11,7 +11,7 @@ public static class ProContract
     public const string EntitlementsUrl = "https://tsudev.com/api/me/entitlements";
 
     /// <summary>
-    /// Client OIDC native cua Tsu Swico tren tsudev.com (tsudev#339, OWNER chen 20/11/2026). Cung la
+    /// Client OIDC native cua TsuSwico tren tsudev.com (tsudev#339, OWNER chen 20/11/2026). Cung la
     /// <c>aud</c> cua JWS quyen loi va tham so <c>app</c> cua trang Pro.
     /// </summary>
     public const string ClientId = "tsuswico";

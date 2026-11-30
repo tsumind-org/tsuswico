@@ -18,7 +18,7 @@
 #
 # Danh tính máy in ra STDERR, không phải stdout - để `diff` của hai máy sạch.
 #
-# Khuôn lấy từ scripts/host-manifest.sh của ~/projects/tsudev (§10.1, §12.4
+# Khuôn lấy từ scripts/host-manifest.sh của repo tsumind (§10.1, §12.4
 # của ~/projects/SO-TAY-DI-CHUYEN-CODEBASE.md). Bốn quyết định thiết kế giữ
 # nguyên: LC_ALL=C, danh tính ra stderr, in cả SỐ LƯỢNG lẫn vân tay, và nói
 # thẳng khi một phép đo không hợp lệ thay vì in số trông như số đo.

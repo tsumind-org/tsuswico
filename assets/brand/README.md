@@ -1,4 +1,4 @@
-# Tài sản thương hiệu - Tsu Swico
+# Tài sản thương hiệu - TsuSwico
 
 Chuẩn: `.standards/docs/BRAND_ASSETS.md` mục 12, 14, 15. **Không sửa tay, không cắt tay** tệp nào dưới đây.
 
@@ -7,7 +7,7 @@ Chuẩn: `.standards/docs/BRAND_ASSETS.md` mục 12, 14, 15. **Không sửa tay,
 | Tệp | Cỡ | SHA-256 |
 | --- | --- | --- |
 | `source/logo-swico.png` | 554x543, logo vẽ sẵn trên ô nền `#2C3942` (gốc của gốc) | `cb2f58a2f7344a6c065d5b959a9a1d9c300622403a36fb5f2dfe355fb5ee7bb8` |
-| `source/mark.svg`, `mark-light.svg`, `mark-adaptive.svg` | Logo VECTOR xoá nền (24/11/2026, phiếu `20261124-LG2`) sinh bởi tsudev `packages/brand/build-vector-marks.js` từ PNG trên: bản nền Tối, bản nền Sáng (nét trắng đổi màu `#2C3942`), bản tự đổi theo hệ thống | xem `brand.json` `vector._ghi_chu` |
+| `source/mark.svg`, `mark-light.svg`, `mark-adaptive.svg` | Logo VECTOR xoá nền (24/11/2026, phiếu `20261124-LG2`) sinh bởi repo `tsumind` `packages/brand/build-vector-marks.js` từ PNG trên: bản nền Tối, bản nền Sáng (nét trắng đổi màu `#2C3942`), bản tự đổi theo hệ thống | xem `brand.json` `vector._ghi_chu` |
 
 Chủ dự án duyệt logo riêng ngày 13/11/2026 (phiếu `logs/handover/20261113-01_yeu-cau-logo-rieng-swico.md`).
 Nhận ảnh logo rời từ bất kỳ đâu: đối chiếu SHA-256 với bảng trên trước khi dùng (mục 13).
@@ -35,16 +35,18 @@ tự đổi theo hệ thống); favicon.ico/PNG dự phòng, icon ứng dụng, 
 | `app/wizard-large-WxH.bmp` (5 cỡ) | `WizardImageFile` - trang chào/kết thúc của bộ cài |
 | `app/wizard-small-NxN.bmp` (4 cỡ) | `WizardSmallImageFile` - góc trên các trang bộ cài |
 | `website/public/` (favicon, PWA, apple-touch, og-image, logo `<picture>`) | swico.tsudev.com |
-| `report/favicon-32.png` (trùng byte `website/public/favicon-32x32.png`), `report/logo-swico-72.png`, `report/logo-tsudev-56.png` | Nhúng vào assembly (`TsuMind.Audit.Core.csproj`) ⇒ data URI trong báo cáo HTML: favicon tab, logo đầu trang (ô 36px), logo nhà làm ở chân trang (ô 28px) - giống header/footer website |
+| `report/favicon-32.png` (trùng byte `website/public/favicon-32x32.png`), `report/logo-swico-72.png`, `report/logo-tsumind-56.png` | Nhúng vào assembly (`TsuMind.Audit.Core.csproj`) ⇒ data URI trong báo cáo HTML: favicon tab, logo đầu trang (ô 36px), biểu tượng TsuMIND ở khối hệ sinh thái chân trang (ô 28px) - giống header/footer website |
 
 Ảnh trình thuật sĩ là BMP 24-bit trộn sẵn nền trắng (mọi bản Inno 6.x đọc được); dãy cỡ phủ bảng cỡ của Inno trước
 6.6.0 lẫn từ 6.6.0, Setup tự chọn ảnh khớp vùng ảnh nhất. CI (job Smoke test Windows) biên dịch thử bộ cài ở mỗi PR.
 
 ## Không thuộc dây chuyền này
 
-`website/public/brand/logo-tsudev-*.{avif,webp}` là logo **nhà làm** tsudev (mục 15.5 giữ logo tsudev ở khối "nhà
-làm") - bản đã sinh của dây chuyền repo `tsudev` (`packages/brand/`), chép nguyên. Dây chuyền ở đây chỉ THU NHỎ bản
-144 thành `report/logo-tsudev-56.png` cho báo cáo; tsudev đổi logo ⇒ chép lại bản mới rồi chạy lệnh trên.
+`website/public/brand/tsumind-logo-horizontal{,-light}-240w.*` (khối "Thuộc hệ sinh thái TsuMIND" ở chân trang website,
+`ECOSYSTEM_IDENTITY.md` mục 4.4) và `tsumind-symbol-128.png` là bản đã sinh của bộ nhận diện TsuMIND ở repo bộ quy ước
+(`assets/brand/tsumind/dist/`, `.standards/docs/BRAND_ASSETS.md` mục 16), chép nguyên. Dây chuyền ở đây chỉ THU NHỎ
+`tsumind-symbol-128.png` thành `report/logo-tsumind-56.png` cho báo cáo; bộ chuẩn đổi logo ⇒ chép lại bản mới rồi chạy
+lệnh trên.
 
 ## Mục 12.1 cho sản phẩm desktop này
 

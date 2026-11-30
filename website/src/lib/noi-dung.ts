@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
 
-export const SAN_PHAM = 'Tsu Swico';
+export const SAN_PHAM = 'TsuSwico';
 export const REPO = 'tsumind-org/tsuswico';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const SITE = 'https://swico.tsudev.com';
 // Ủng hộ: một trang trung tâm của hệ sinh thái (phiếu 20261112-01/-02). Site này chỉ liên kết tới, KHÔNG chép số tài
-// khoản hay ảnh QR - sửa thông tin ủng hộ ở repo tsudev, mọi sản phẩm tự đúng theo.
+// khoản hay ảnh QR - sửa thông tin ủng hộ ở repo tsumind, mọi sản phẩm tự đúng theo.
 export const UNG_HO_URL = 'https://tsudev.com/ung-ho/';
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.

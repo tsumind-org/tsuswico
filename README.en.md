@@ -1,11 +1,11 @@
-<img src="assets/brand/app/icon-128.png" alt="Tsu Swico" height="56">
+<img src="assets/brand/app/icon-128.png" alt="TsuSwico" height="56">
 
-# Tsu Swico
+# TsuSwico
 
 [Tiếng Việt](README.md) · **English**
 
 Check Windows and Office licensing status and collect a hardware inventory with **a single `.exe`** - no .NET Runtime
-to install. A product of [TsuDEV](https://tsudev.com). Product page: [swico.tsudev.com](https://swico.tsudev.com)
+to install. A product of [TsuMIND](https://tsudev.com). Product page: [swico.tsudev.com](https://swico.tsudev.com)
 (downloads, guides, sample reports you can open in the browser). The user interface and reports are in Vietnamese.
 
 [![CI](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml)
@@ -39,7 +39,7 @@ scoop install tsudev/tsuswico                # portable
 
 Or download from [Releases](https://github.com/tsumind-org/tsuswico/releases): the installer
 (`tsuswico_<version>_windows-x64-setup.exe`), the portable zip, or the bare `swico.exe`. All three contain the same program.
-The winget id `tsudev.SWICO` is kept after the rename to Tsu Swico so existing installs keep receiving updates.
+The winget id `tsudev.SWICO` is kept after the rename to TsuSwico so existing installs keep receiving updates.
 
 ### Verify downloads
 
@@ -137,6 +137,6 @@ as described in [`.well-known/security.txt`](website/public/.well-known/security
 
 ## License
 
-[Apache-2.0](LICENSE). You may fork and distribute modified versions, but you **may not use the names "TsuDEV" or
-"Tsu Swico"** to publish them (section 6 of the license). See [NOTICE](NOTICE). Reports are technical data for
+[Apache-2.0](LICENSE). You may fork and distribute modified versions, but you **may not use the names "TsuMIND" or
+"TsuSwico"** to publish them (section 6 of the license). See [NOTICE](NOTICE). Reports are technical data for
 reference, not a legal conclusion ([EULA.txt](EULA.txt) section 3).

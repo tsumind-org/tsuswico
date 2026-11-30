@@ -1,4 +1,4 @@
-# Đưa Tsu Swico lên winget
+# Đưa TsuSwico lên winget
 
 ## Vì sao `winget install tsudev.SWICO` chưa chạy được
 

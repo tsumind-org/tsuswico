@@ -1,6 +1,6 @@
 # Tuyên bố quyền riêng tư
 
-**Áp dụng cho:** `Tsu Swico` (bản CLI `swico.exe`). Mục "Tài khoản TsuDEV" áp dụng từ bản phát hành đầu tiên có
+**Áp dụng cho:** `TsuSwico` (bản CLI `swico.exe`). Mục "Tài khoản TsuDEV" áp dụng từ bản phát hành đầu tiên có
 lệnh `swico login` (`26.11.2201`).
 **Cập nhật:** 22/11/2026 · [English](PRIVACY.en.md)
 
@@ -94,7 +94,7 @@ Mọi kết nối đều kèm IP công cộng và `User-Agent: TsuSwico/<phiên-
 
 **Mã cài đặt** là 128 bit ngẫu nhiên sinh ở lần đăng nhập đầu tiên trên máy này - **không** suy ra từ số sê-ri, địa chỉ
 MAC, mã sản phẩm Windows hay bất kỳ dữ liệu quét nào. tsudev.com chỉ lưu bản băm HMAC của nó để đếm số thiết bị dùng
-tài khoản trong 30 ngày (`devices_30d`); bản ghi không hoạt động 90 ngày bị xoá. Tsu Swico chỉ nhận lại **con số**,
+tài khoản trong 30 ngày (`devices_30d`); bản ghi không hoạt động 90 ngày bị xoá. TsuSwico chỉ nhận lại **con số**,
 không nhận danh sách thiết bị.
 
 **Kết quả quét KHÔNG được gửi đi** ở bất kỳ kết nối nào trên. Khi tính năng đồng bộ báo cáo (Pro) ra đời, nó sẽ mã hoá

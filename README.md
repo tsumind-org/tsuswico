@@ -1,11 +1,11 @@
-<img src="assets/brand/app/icon-128.png" alt="Tsu Swico" height="56">
+<img src="assets/brand/app/icon-128.png" alt="TsuSwico" height="56">
 
-# Tsu Swico
+# TsuSwico
 
 Kiểm tra tình trạng bản quyền Windows/Office và thu thập cấu hình phần cứng -
 **một file `.exe` duy nhất**, không cần cài .NET Runtime.
 
-Một sản phẩm của [TsuDEV](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsudev.com).
 
 **Hạng sản phẩm: C - Ngoại tuyến** (theo `.standards/docs/AUTH_AND_ACCOUNT.md`
 mục 1): mọi chức năng quét chạy trọn vẹn không cần Internet và không cần tài
@@ -130,7 +130,7 @@ scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsuswico                # bản portable
 ```
 
-Mã gói winget `tsudev.SWICO` giữ nguyên sau khi đổi tên sản phẩm thành Tsu Swico (đổi mã là tạo gói mới, người đã
+Mã gói winget `tsudev.SWICO` giữ nguyên sau khi đổi tên sản phẩm thành TsuSwico (đổi mã là tạo gói mới, người đã
 cài sẽ không nhận bản cập nhật). Trình quản lý gói tự kiểm SHA-256 trước khi cài.
 
 ## Cách dùng
@@ -324,7 +324,7 @@ src/
   TsuMind.Audit.Cli/         net10.0-windows ← 1 file exe
 assets/
   brand/                    Logo sản phẩm: MỘT ảnh gốc → icon exe/bộ cài, ảnh trình thuật sĩ, ảnh nhúng báo cáo
-                            HTML (favicon + logo sản phẩm + logo nhà làm tsudev) - xem brand/README.md
+                            HTML (favicon + logo sản phẩm + khối hệ sinh thái TsuMIND) - xem brand/README.md
 tests/
   unittests/                net10.0         ← xUnit, 179 ca kiểm tra, chạy được trên mọi nền tảng
 ```
@@ -432,5 +432,5 @@ Kịch bản kiểm chứng đầy đủ: [`docs/WINDOWS-VERIFICATION.md`](docs/
 ## Giấy phép
 
 [Apache-2.0](LICENSE). Bạn được fork và phân phối bản sửa đổi, nhưng **không
-được dùng tên "TsuDEV" hay "Tsu Swico"** để phát hành bản của mình (mục 6 của
+được dùng tên "TsuMIND" hay "TsuSwico"** để phát hành bản của mình (mục 6 của
 giấy phép). Xem [`NOTICE`](NOTICE).

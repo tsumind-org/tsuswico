@@ -6,7 +6,7 @@ import caiBangLenh from '../data/cai-bang-lenh.json';
 const ban = await banMoiNhat();
 const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bản>_windows-x64-setup.exe';
 ---
-<Trang tieuDe="Tải về" moTa="Tải Tsu Swico cho Windows 10, 11: bộ cài, bản di động hoặc chỉ tệp swico.exe; mã SHA-256 từng gói, cách kiểm tra tệp và cài im lặng." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải TsuSwico cho Windows 10, 11: bộ cài, bản di động hoặc chỉ tệp swico.exe; mã SHA-256 từng gói, cách kiểm tra tệp và cài im lặng." duongDan="/tai-ve/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
@@ -23,12 +23,12 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
     <article class="van-ban">
       {ban ? (
         <>
-          <h1>Tải Tsu Swico {ban.phienBan}</h1>
+          <h1>Tải TsuSwico {ban.phienBan}</h1>
           <p>Phát hành ngày {ban.ngay}. Mọi gói được GitHub Actions build từ mã nguồn công khai; trang này chỉ dẫn tới <a href={ban.url} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>, không lưu bản sao.</p>
         </>
       ) : (
         <>
-          <h1>Tải Tsu Swico</h1>
+          <h1>Tải TsuSwico</h1>
           <div class="chu-y"><p><strong>Bản phát hành đầu tiên đang được chuẩn bị.</strong> Khi có, danh sách gói kèm SHA-256 hiện ngay tại đây và ở <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>.</p></div>
         </>
       )}
@@ -51,7 +51,7 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
           ))}
         </section>
       ))}
-      <p>Khi chạy, Tsu Swico xin quyền Administrator vì các bước đọc bản quyền cần quyền đó. Mã nguồn gói:
+      <p>Khi chạy, TsuSwico xin quyền Administrator vì các bước đọc bản quyền cần quyền đó. Mã nguồn gói:
         {caiBangLenh.nhom.flatMap((n) => n.kenh).filter((k) => k.nguon).map((k, i) => <>{i > 0 && ', '}<a href={k.nguon} target="_blank" rel="noopener noreferrer">{k.kenh}</a></>)}.</p>
       <p class="an-di" aria-live="polite" id="chep-trang-thai"></p>
       <script is:inline src="/chep.js" defer></script>
@@ -94,7 +94,7 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
       <p>Mỗi bản phát hành có tệp <code>SHA256SUMS.txt</code>. So mã SHA-256 của tệp bạn tải với mã ở trên hoặc trong tệp đó. PowerShell:</p>
       <pre tabindex="0"><code>Get-FileHash .\{vd} -Algorithm SHA256</code></pre>
       <div class="chu-y">
-        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới tsudev.</p>
+        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows chưa có chứng thư Authenticode (đang chờ duyệt chương trình ký mã miễn phí) nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
       </div>
 

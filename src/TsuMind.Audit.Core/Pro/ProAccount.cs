@@ -40,7 +40,7 @@ public enum RefreshStatus
 public sealed record RefreshOutcome(RefreshStatus Status, Entitlement? Entitlement, string? Detail = null);
 
 /// <summary>
-/// Dang nhap / quyen loi / dang xuat cua Tsu Swico (ADR-0002 muc 2.3, PRO1 P3).
+/// Dang nhap / quyen loi / dang xuat cua TsuSwico (ADR-0002 muc 2.3, PRO1 P3).
 ///
 /// BAT BIEN HANG C (QU-STD-AUTH, ADR-0002 muc 2.1): khi CHUA dang nhap, moi duong tru
 /// <see cref="LoginAsync"/> tra ve ngay ma KHONG goi <see cref="ProHttp"/> va KHONG ghi tep nao.

@@ -1,5 +1,5 @@
 ; ============================================================================
-;  Tsu Swico - kich ban dong goi Inno Setup 6
+;  TsuSwico - kich ban dong goi Inno Setup 6
 ;
 ;  Bien dich:
 ;     iscc /DAppVersion=26.8.1901 packaging\innosetup\swico.iss
@@ -13,8 +13,8 @@
   #define AppVersion "26.8.1901"
 #endif
 
-#define AppName        "Tsu Swico"
-#define AppPublisher   "TsuDEV"
+#define AppName        "TsuSwico"
+#define AppPublisher   "TsuMIND"
 #define AppUrl         "https://github.com/tsumind-org/tsuswico"
 #define AppExeName     "swico.exe"
 #define SourceExe      "..\..\publish\" + AppExeName
@@ -131,6 +131,14 @@ Source: "..\..\PRIVACY.md";          DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\README.md";           DestDir: "{app}"; Flags: ignoreversion
 Source: "SAU-KHI-CAI.txt";           DestDir: "{app}"; Flags: ignoreversion
+
+[InstallDelete]
+; TM7 (30/11/2026): ten hien thi "Tsu Swico" -> "TsuSwico". Ban cu da tao loi tat ten cu; cai de len thi TMNC-EXCEPTION
+; xoa chung de khong con hai loi tat trung nhau (AppId giu nguyen nen thu muc cai + nhom Start Menu cu van dung).
+Type: files; Name: "{group}\Tsu Swico.lnk"
+Type: files; Name: "{group}\Gỡ cài đặt Tsu Swico.lnk"
+Type: files; Name: "{group}\Uninstall Tsu Swico.lnk"
+Type: files; Name: "{autodesktop}\Tsu Swico.lnk"
 
 [Icons]
 Name: "{group}\{#AppName}";                 Filename: "{app}\{#AppExeName}"

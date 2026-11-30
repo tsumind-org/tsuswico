@@ -208,7 +208,7 @@ jobs:
             --filename swico-sbom.json `
             --output-format Json `
             --exclude-test-projects `
-            --set-name "Tsu Swico" `
+            --set-name "TsuSwico" `
             --set-version ${{ steps.ver.outputs.version }}
           if ($LASTEXITCODE -ne 0) { throw 'Sinh SBOM THAT BAI' }
 
@@ -270,7 +270,7 @@ jobs:
           # Ten ban phat hanh - thu nguoi dung thuc su nhin thay - dung ten day
           # du theo quy uoc trong docs/VERSIONING.md.
           tag_name: v${{ steps.ver.outputs.version }}
-          name: Tsu Swico ${{ steps.ver.outputs.version }}
+          name: TsuSwico ${{ steps.ver.outputs.version }}
           files: packaging/output/*
           generate_release_notes: true
           draft: true

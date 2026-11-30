@@ -7,7 +7,7 @@
 
 ## 0. Phiên mới BẮT ĐẦU TỪ ĐÂY - đọc theo đúng thứ tự này
 
-> **Từ 20/08/2026 repo áp dụng bộ quy ước `tsudev-conventions` v1.0.0.**
+> **Từ 20/08/2026 repo áp dụng bộ quy ước `tsudev-conventions` v1.0.0.** <!-- TMNC-EXCEPTION: tên lịch sử -->
 > `AGENTS.md` mục 0 cũng có một danh sách đọc đầu phiên. Hai danh sách **không
 > mâu thuẫn, chúng bổ sung nhau** - đọc theo thứ tự hợp nhất dưới đây.
 >

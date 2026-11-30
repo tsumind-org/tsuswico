@@ -83,7 +83,7 @@ public static class UpdatePrompt
         ArgumentNullException.ThrowIfNull(result);
         var latest = result.Latest;
 
-        var title = Loc.T("Tsu Swico - Đã có phiên bản mới", "Tsu Swico - A new version is available");
+        var title = Loc.T("TsuSwico - Đã có phiên bản mới", "TsuSwico - A new version is available");
         var heading = Loc.T($"Phiên bản {latest?.Version} đã sẵn sàng", $"Version {latest?.Version} is ready");
         var body = Loc.T(
             $"Bạn đang dùng phiên bản {result.Current}.\n\n" +

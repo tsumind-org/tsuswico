@@ -1,6 +1,6 @@
 # Privacy statement
 
-**Applies to:** `Tsu Swico` (the `swico.exe` CLI). The "TsuDEV account" section applies from the first release that
+**Applies to:** `TsuSwico` (the `swico.exe` CLI). The "TsuDEV account" section applies from the first release that
 ships `swico login` (`26.11.2201`).
 **Updated:** 22/11/2026 · [Tiếng Việt](PRIVACY.md) (the Vietnamese text is authoritative)
 
@@ -57,7 +57,7 @@ If the network fails or tsudev.com does not answer, the tool behaves as the free
 
 The **installation ID** is 128 random bits generated at the first sign-in on this computer - **not** derived from serial
 numbers, MAC addresses, the Windows product key or any scan data. tsudev.com stores only an HMAC of it to count the
-devices using the account over 30 days (`devices_30d`); records inactive for 90 days are deleted. Tsu Swico only gets
+devices using the account over 30 days (`devices_30d`); records inactive for 90 days are deleted. TsuSwico only gets
 the **number** back, never a device list.
 
 **Scan results are NOT sent** over any of these connections. When report syncing (Pro) ships it will be end-to-end

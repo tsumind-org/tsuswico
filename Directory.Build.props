@@ -12,10 +12,10 @@
        ============================================================ -->
   <PropertyGroup>
     <VersionPrefix>26.11.2201</VersionPrefix>
-    <Company>TsuDEV</Company>
-    <Authors>TsuDEV</Authors>
-    <Product>Tsu Swico</Product>
-    <Copyright>Copyright (c) 2026 TsuDEV</Copyright>
+    <Company>TsuMIND</Company>
+    <Authors>TsuMIND</Authors>
+    <Product>TsuSwico</Product>
+    <Copyright>Copyright (c) 2026 TsuMIND</Copyright>
     <Description>Kiểm tra bản quyền Windows và thu thập cấu hình phần cứng</Description>
     <RepositoryUrl>https://github.com/tsumind-org/tsuswico</RepositoryUrl>
     <!-- Khoa phien ban goi NuGet (ke ca goi bac cau) trong packages.lock.json. CI restore bang
