@@ -17,7 +17,7 @@
     <Product>Tsu Swico</Product>
     <Copyright>Copyright (c) 2026 TsuDEV</Copyright>
     <Description>Kiểm tra bản quyền Windows và thu thập cấu hình phần cứng</Description>
-    <RepositoryUrl>https://github.com/tsudev-org/tsuswico</RepositoryUrl>
+    <RepositoryUrl>https://github.com/tsumind-org/tsuswico</RepositoryUrl>
     <!-- Khoa phien ban goi NuGet (ke ca goi bac cau) trong packages.lock.json. CI restore bang
          che do locked-mode: goi doi ma lock file khong doi => do (OpenSSF Scorecard Pinned-Dependencies, AN1). -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

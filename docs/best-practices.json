@@ -6,23 +6,23 @@
   "criteria": {
     "description_good": [
       "Met",
-      "README.en.md describes Tsu Swico: a Windows tool that checks Windows and Office licensing and collects a hardware inventory into HTML/XLSX/JSON reports, with data never leaving the machine: https://github.com/tsudev-org/tsuswico/blob/main/README.en.md"
+      "README.en.md describes Tsu Swico: a Windows tool that checks Windows and Office licensing and collects a hardware inventory into HTML/XLSX/JSON reports, with data never leaving the machine: https://github.com/tsumind-org/tsuswico/blob/main/README.en.md"
     ],
     "interact": [
       "Met",
-      "README.en.md and CONTRIBUTING.md explain how to get the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsudev-org/tsuswico/blob/main/CONTRIBUTING.md"
+      "README.en.md and CONTRIBUTING.md explain how to get the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsumind-org/tsuswico/blob/main/CONTRIBUTING.md"
     ],
     "contribution": [
       "Met",
-      "CONTRIBUTING.md explains the pull request process: https://github.com/tsudev-org/tsuswico/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md explains the pull request process: https://github.com/tsumind-org/tsuswico/blob/main/CONTRIBUTING.md"
     ],
     "contribution_requirements": [
       "Met",
-      "CONTRIBUTING.md lists the requirements: xUnit tests for every change, zero-warning build (TreatWarningsAsErrors, .NET analyzers latest-recommended), Conventional Commits: https://github.com/tsudev-org/tsuswico/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md lists the requirements: xUnit tests for every change, zero-warning build (TreatWarningsAsErrors, .NET analyzers latest-recommended), Conventional Commits: https://github.com/tsumind-org/tsuswico/blob/main/CONTRIBUTING.md"
     ],
     "floss_license": [
       "Met",
-      "Apache-2.0: https://github.com/tsudev-org/tsuswico/blob/main/LICENSE"
+      "Apache-2.0: https://github.com/tsumind-org/tsuswico/blob/main/LICENSE"
     ],
     "floss_license_osi": [
       "Met",
@@ -30,15 +30,15 @@
     ],
     "license_location": [
       "Met",
-      "https://github.com/tsudev-org/tsuswico/blob/main/LICENSE"
+      "https://github.com/tsumind-org/tsuswico/blob/main/LICENSE"
     ],
     "documentation_basics": [
       "Met",
-      "README.en.md covers installation (winget, Scoop, installer, portable), usage and report contents; docs/ holds architecture, updates and versioning: https://github.com/tsudev-org/tsuswico/blob/main/docs/ARCHITECTURE.md"
+      "README.en.md covers installation (winget, Scoop, installer, portable), usage and report contents; docs/ holds architecture, updates and versioning: https://github.com/tsumind-org/tsuswico/blob/main/docs/ARCHITECTURE.md"
     ],
     "documentation_interface": [
       "Met",
-      "The command-line options are documented in README.en.md and printed by --help (src/Tsudev.Audit.Core/Cli/CliOptions.cs): https://github.com/tsudev-org/tsuswico/blob/main/src/Tsudev.Audit.Core/Cli/CliOptions.cs"
+      "The command-line options are documented in README.en.md and printed by --help (src/Tsudev.Audit.Core/Cli/CliOptions.cs): https://github.com/tsumind-org/tsuswico/blob/main/src/Tsudev.Audit.Core/Cli/CliOptions.cs"
     ],
     "sites_https": [
       "Met",
@@ -46,19 +46,19 @@
     ],
     "discussion": [
       "Met",
-      "GitHub Issues are public and searchable: https://github.com/tsudev-org/tsuswico/issues"
+      "GitHub Issues are public and searchable: https://github.com/tsumind-org/tsuswico/issues"
     ],
     "english": [
       "Met",
-      "English documentation and bug reports are accepted: https://github.com/tsudev-org/tsuswico/blob/main/README.en.md"
+      "English documentation and bug reports are accepted: https://github.com/tsumind-org/tsuswico/blob/main/README.en.md"
     ],
     "maintained": [
       "Met",
-      "Actively maintained, regular commits in November 2026: https://github.com/tsudev-org/tsuswico/commits/main"
+      "Actively maintained, regular commits in November 2026: https://github.com/tsumind-org/tsuswico/commits/main"
     ],
     "repo_public": [
       "Met",
-      "https://github.com/tsudev-org/tsuswico"
+      "https://github.com/tsumind-org/tsuswico"
     ],
     "repo_track": [
       "Met",
@@ -74,19 +74,19 @@
     ],
     "version_unique": [
       "Met",
-      "Each release has a unique version and git tag: https://github.com/tsudev-org/tsuswico/tags"
+      "Each release has a unique version and git tag: https://github.com/tsumind-org/tsuswico/tags"
     ],
     "version_semver": [
       "Met",
-      "Calendar Versioning (YY.M.DD with a build counter), documented in docs/VERSIONING.md: https://github.com/tsudev-org/tsuswico/blob/main/docs/VERSIONING.md"
+      "Calendar Versioning (YY.M.DD with a build counter), documented in docs/VERSIONING.md: https://github.com/tsumind-org/tsuswico/blob/main/docs/VERSIONING.md"
     ],
     "version_tags": [
       "Met",
-      "Releases are tagged (v26.8.18, v26.8.18.2): https://github.com/tsudev-org/tsuswico/tags"
+      "Releases are tagged (v26.8.18, v26.8.18.2): https://github.com/tsumind-org/tsuswico/tags"
     ],
     "release_notes": [
       "Met",
-      "CHANGELOG.md summarises each release in human-readable form: https://github.com/tsudev-org/tsuswico/blob/main/CHANGELOG.md"
+      "CHANGELOG.md summarises each release in human-readable form: https://github.com/tsumind-org/tsuswico/blob/main/CHANGELOG.md"
     ],
     "release_notes_vulns": [
       "N/A",
@@ -94,11 +94,11 @@
     ],
     "report_process": [
       "Met",
-      "Bug reports use GitHub Issues with an issue form: https://github.com/tsudev-org/tsuswico/issues/new/choose"
+      "Bug reports use GitHub Issues with an issue form: https://github.com/tsumind-org/tsuswico/issues/new/choose"
     ],
     "report_tracker": [
       "Met",
-      "GitHub Issues: https://github.com/tsudev-org/tsuswico/issues"
+      "GitHub Issues: https://github.com/tsumind-org/tsuswico/issues"
     ],
     "report_responses": [
       "Met",
@@ -110,15 +110,15 @@
     ],
     "report_archive": [
       "Met",
-      "GitHub Issues are public and searchable: https://github.com/tsudev-org/tsuswico/issues?q=is%3Aissue"
+      "GitHub Issues are public and searchable: https://github.com/tsumind-org/tsuswico/issues?q=is%3Aissue"
     ],
     "vulnerability_report_process": [
       "Met",
-      "SECURITY.md explains how to report vulnerabilities: https://github.com/tsudev-org/tsuswico/blob/main/SECURITY.md"
+      "SECURITY.md explains how to report vulnerabilities: https://github.com/tsumind-org/tsuswico/blob/main/SECURITY.md"
     ],
     "vulnerability_report_private": [
       "Met",
-      "GitHub private vulnerability reporting is enabled: https://github.com/tsudev-org/tsuswico/security/advisories/new"
+      "GitHub private vulnerability reporting is enabled: https://github.com/tsumind-org/tsuswico/security/advisories/new"
     ],
     "vulnerability_report_response": [
       "Met",
@@ -126,7 +126,7 @@
     ],
     "build": [
       "Met",
-      "dotnet build builds the solution; build.ps1 and the release workflow produce the installer and portable package on GitHub Actions: https://github.com/tsudev-org/tsuswico/blob/main/.github/workflows/release.yml"
+      "dotnet build builds the solution; build.ps1 and the release workflow produce the installer and portable package on GitHub Actions: https://github.com/tsumind-org/tsuswico/blob/main/.github/workflows/release.yml"
     ],
     "build_common_tools": [
       "Met",
@@ -138,7 +138,7 @@
     ],
     "test": [
       "Met",
-      "An automated xUnit suite (188 tests: license verdicts, detection rules, parsers, risk scoring, HTML/XLSX rendering, update checks) is in tests/unittests: https://github.com/tsudev-org/tsuswico/tree/main/tests/unittests"
+      "An automated xUnit suite (188 tests: license verdicts, detection rules, parsers, risk scoring, HTML/XLSX rendering, update checks) is in tests/unittests: https://github.com/tsumind-org/tsuswico/tree/main/tests/unittests"
     ],
     "test_invocation": [
       "Met",
@@ -150,23 +150,23 @@
     ],
     "test_continuous_integration": [
       "Met",
-      "GitHub Actions builds and tests on Linux and Windows for every push and pull request: https://github.com/tsudev-org/tsuswico/blob/main/.github/workflows/ci.yml"
+      "GitHub Actions builds and tests on Linux and Windows for every push and pull request: https://github.com/tsumind-org/tsuswico/blob/main/.github/workflows/ci.yml"
     ],
     "test_policy": [
       "Met",
-      "CONTRIBUTING.md requires tests for every new feature or bug fix: https://github.com/tsudev-org/tsuswico/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md requires tests for every new feature or bug fix: https://github.com/tsumind-org/tsuswico/blob/main/CONTRIBUTING.md"
     ],
     "tests_are_added": [
       "Met",
-      "Recent changes added tests with the code, e.g. numeric column alignment came with Cot_so_can_phai_cot_dinh_danh_can_trai (PR #26): https://github.com/tsudev-org/tsuswico/pull/26"
+      "Recent changes added tests with the code, e.g. numeric column alignment came with Cot_so_can_phai_cot_dinh_danh_can_trai (PR #26): https://github.com/tsumind-org/tsuswico/pull/26"
     ],
     "tests_documented_added": [
       "Met",
-      "The test policy is written in CONTRIBUTING.md: https://github.com/tsudev-org/tsuswico/blob/main/CONTRIBUTING.md"
+      "The test policy is written in CONTRIBUTING.md: https://github.com/tsumind-org/tsuswico/blob/main/CONTRIBUTING.md"
     ],
     "warnings": [
       "Met",
-      "The .NET analyzers run at AnalysisLevel latest-recommended with nullable reference types: https://github.com/tsudev-org/tsuswico/blob/main/Directory.Build.props"
+      "The .NET analyzers run at AnalysisLevel latest-recommended with nullable reference types: https://github.com/tsumind-org/tsuswico/blob/main/Directory.Build.props"
     ],
     "warnings_fixed": [
       "Met",
@@ -178,11 +178,11 @@
     ],
     "know_secure_design": [
       "Met",
-      "Design rules keep all network code in one file (UpdateAdapters.cs), all JSON in one serializer, and HTML escaping as the single injection barrier; PRIVACY.md and docs/UPDATES.md document the data flows and the update verification: https://github.com/tsudev-org/tsuswico/blob/main/docs/UPDATES.md"
+      "Design rules keep all network code in one file (UpdateAdapters.cs), all JSON in one serializer, and HTML escaping as the single injection barrier; PRIVACY.md and docs/UPDATES.md document the data flows and the update verification: https://github.com/tsumind-org/tsuswico/blob/main/docs/UPDATES.md"
     ],
     "know_common_errors": [
       "Met",
-      "Mitigated errors are documented with code: HTML injection in reports (single escaping barrier + CSP in sample reports), running an unverified downloaded executable (SHA-256 check before launch), leaking machine data (no telemetry, only one network call): https://github.com/tsudev-org/tsuswico/blob/main/PRIVACY.md"
+      "Mitigated errors are documented with code: HTML injection in reports (single escaping barrier + CSP in sample reports), running an unverified downloaded executable (SHA-256 check before launch), leaking machine data (no telemetry, only one network call): https://github.com/tsumind-org/tsuswico/blob/main/PRIVACY.md"
     ],
     "crypto_published": [
       "Met",
@@ -242,7 +242,7 @@
     ],
     "static_analysis": [
       "Met",
-      "Roslyn .NET analyzers (latest-recommended, warnings as errors) on every build, and GitHub CodeQL code scanning: https://github.com/tsudev-org/tsuswico/security/code-scanning"
+      "Roslyn .NET analyzers (latest-recommended, warnings as errors) on every build, and GitHub CodeQL code scanning: https://github.com/tsumind-org/tsuswico/security/code-scanning"
     ],
     "static_analysis_common_vulnerabilities": [
       "Met",

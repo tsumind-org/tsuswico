@@ -3,6 +3,7 @@
 // không cần tải lại; data-theme có ngay từ khung hình đầu (không nháy màu); theme-color theo chế độ; localStorage bị
 // chặn không làm hỏng trang; radiogroup (ARIA, phím mũi tên) ở chân trang; không lỗi CSP/console.
 // Chạy sau `npm run build`: `npm run check:theme`.
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { moMayChu } from './may-chu-tinh.mjs';
 
@@ -10,8 +11,15 @@ const { base, dong } = await moMayChu();
 const browser = await chromium.launch();
 const loi = [];
 const ky = (dk, mo) => { if (!dk) loi.push(mo); };
-const NEN = { light: '#fafafa', dark: '#0a0a0a' };
-const NEN_RGB = { light: 'rgb(250, 250, 250)', dark: 'rgb(10, 10, 10)' };
+// Màu nền lấy từ token của bộ quy ước (không viết cứng - nâng bộ quy ước thì kiểm theo màu mới).
+const tok = JSON.parse(readFileSync(new URL('../../.standards/tokens/design-tokens.json', import.meta.url), 'utf8')).color;
+const NEN = { light: tok.light['bg-base'].toLowerCase(), dark: tok.dark['bg-base'].toLowerCase() };
+const rgb = (h) => `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ')})`;
+const NEN_RGB = { light: rgb(NEN.light), dark: rgb(NEN.dark) };
+// public/theme.js chạy trước stylesheet nên tự giữ bản sao màu nền - phải khớp token.
+const themeJs = readFileSync(new URL('../public/theme.js', import.meta.url), 'utf8');
+ky(themeJs.includes(`light: '${NEN.light}'`) && themeJs.includes(`dark: '${NEN.dark}'`),
+   `public/theme.js: NEN phải bằng bg-base của token (${NEN.light} / ${NEN.dark})`);
 const NUT = (c) => `#giao-dien [data-chon-giao-dien="${c}"]`;
 
 async function trang(context, theoDoi = true) {

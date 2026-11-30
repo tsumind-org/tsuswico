@@ -49,4 +49,4 @@ của Workers tự tạo bản ghi DNS và chứng chỉ với quyền `workers:
 trang 404 và đường dẫn có `/` cuối hoạt động như nhau. Dự án Pages tạm đã xóa.
 
 Lần đầu chỉ cần `npm run deploy` (khối `routes` trong `wrangler.jsonc` tự gắn `swico.tsudev.com`), rồi
-`gh repo edit tsudev-org/tsuswico --homepage https://swico.tsudev.com`.
+`gh repo edit tsumind-org/tsuswico --homepage https://swico.tsudev.com`.

@@ -4,7 +4,7 @@ _English summary below._
 
 ## Báo lỗi, đề xuất
 
-- **Lỗi**: mở [issue](https://github.com/tsudev-org/tsuswico/issues/new/choose) theo mẫu "Báo lỗi" - phiên bản,
+- **Lỗi**: mở [issue](https://github.com/tsumind-org/tsuswico/issues/new/choose) theo mẫu "Báo lỗi" - phiên bản,
   Windows, lệnh đã chạy, kết quả. Che thông tin nhận dạng máy (tên máy, serial, khoá sản phẩm) trước khi đính kèm báo cáo.
 - **Lỗ hổng bảo mật**: KHÔNG mở issue công khai - xem [SECURITY.md](SECURITY.md).
 

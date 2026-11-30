@@ -16,7 +16,7 @@
 [CmdletBinding()]
 param(
     [string]$Version,
-    [string]$Repo = 'tsudev-org/tsuswico',
+    [string]$Repo = 'tsumind-org/tsuswico',
     [switch]$ValidateOnly
 )
 $ErrorActionPreference = 'Stop'

@@ -240,7 +240,7 @@ jobs:
             } | Set-Content packaging/output/SHA256SUMS.txt -Encoding ascii
           Get-Content packaging/output/SHA256SUMS.txt
 
-      # Ky SHA256SUMS.txt bang Sigstore keyless (danh tinh = workflow nay tren repo tsudev-org/tsuswico, khong co khoa
+      # Ky SHA256SUMS.txt bang Sigstore keyless (danh tinh = workflow nay tren repo tsumind-org/tsuswico, khong co khoa
       # rieng nao de lo) va sinh chung thuc nguon goc build SLSA cho moi tep. Cach kiem: README muc "Xac minh tep tai ve".
       - name: Cai cosign
         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
@@ -283,7 +283,7 @@ jobs:
             không cần cài đặt, không đụng tới registry.
 
             Hoặc cài bằng lệnh: `winget install --id tsudev.SWICO -e` hoặc
-            `scoop install tsudev/tsuswico` (sau `scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket`).
+            `scoop install tsudev/tsuswico` (sau `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket`).
 
             ## Xác minh file tải về
 
@@ -297,9 +297,9 @@ jobs:
 
             ```bash
             cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
-              --certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@' \
+              --certificate-identity-regexp '^https://github.com/tsumind-org/tsuswico/\.github/workflows/release\.yml@' \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com
-            gh attestation verify tsuswico_${{ steps.ver.outputs.version }}_windows-x64-setup.exe -R tsudev-org/tsuswico
+            gh attestation verify tsuswico_${{ steps.ver.outputs.version }}_windows-x64-setup.exe -R tsumind-org/tsuswico
             ```
 
             ## Đang dùng bản 26.8.18 hoặc 26.8.18.2?
@@ -320,8 +320,8 @@ jobs:
     needs: release
     permissions:
       contents: write
-    # tsudev-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
-    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
+    # tsumind-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
     with:
       tag: ${{ needs.release.outputs.tag }}
       patterns: "tsuswico_*.exe tsuswico_*.zip"

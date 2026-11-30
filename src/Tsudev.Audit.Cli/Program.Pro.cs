@@ -213,11 +213,12 @@ public static partial class Program
     };
 
     /// <summary>
-    /// ProNoticePrompt o dau lan quet TUONG TAC (ADR-0002 muc 2.4). Ben goi da loai --silent/--json-only.
+    /// Nhac gia han / bao het ky Pro (PRODUCT_POLICY 7.6) o dau lan quet TUONG TAC. Ben goi da loai --silent/--json-only.
+    /// Thong bao "nhieu thiet bi" (7.3) da bo tu PRODUCT_POLICY v2.0.0 (phieu PRO3, bo Q3 dong bo dam may).
     /// Moi su co o day (mang, tep, DPAPI) KHONG duoc lam hong lan quet: nuot loi, ghi nhat ky, quet tiep.
     /// </summary>
     [SupportedOSPlatform("windows")]
-    private static void ShowProNotice(CliOptions opts)
+    private static void ShowProRenewal()
     {
         try
         {
@@ -226,22 +227,16 @@ public static partial class Program
             if (!account.IsSignedIn) return;   // hang C: khong mang, khong tep
             var source = account.ForRunAsync(interactive: true, CancellationToken.None).GetAwaiter().GetResult();
             var dir = ProContract.DefaultStateDirectory();
-            // Muc 7.6 truoc: nhac gia han / bao het ky. Da hien thi thoi thong bao 7.3 o lan chay nay - mot hop thoai la du.
             var renewal = new ProRenewalPrompt(source, new LocalStateStore(dir), ProContract.ClientId, Console.Out,
                                                Console.ReadLine, url => SystemBrowser.Open(new Uri(url)))
                 .Run(DateTimeOffset.UtcNow, interactive: true);
             Log.Info("pro.renewal", null, ("choice", renewal));
-            if (renewal != ProRenewalChoice.NotShown) return;
-            var choice = new ProNoticePrompt(source, new LocalStateStore(dir), ProContract.ClientId, Console.Out,
-                                             Console.ReadLine, url => SystemBrowser.Open(new Uri(url)))
-                .Run(DateTimeOffset.UtcNow, interactive: true, opts.OutputRoot ?? AppContext.BaseDirectory);
-            Log.Info("pro.notice", null, ("choice", choice));
         }
 #pragma warning disable CA1031 // thong bao Pro la phu - khong bao gio chan lan quet
         catch (Exception ex)
 #pragma warning restore CA1031
         {
-            Log.Warn("pro.notice.error", ex.Message, ("type", ex.GetType().FullName));
+            Log.Warn("pro.renewal.error", ex.Message, ("type", ex.GetType().FullName));
         }
     }
 }

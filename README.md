@@ -18,11 +18,11 @@ khoản; khi chưa đăng nhập, kết nối mạng duy nhất là kiểm tra p
 **Trang sản phẩm:** [swico.tsudev.com](https://swico.tsudev.com) - tải về, hướng
 dẫn, báo cáo mẫu xem trực tiếp trên trình duyệt.
 
-[![CI](https://github.com/tsudev-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsudev-org/tsuswico/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/tsudev-org/tsuswico)](https://github.com/tsudev-org/tsuswico/releases/latest)
+[![CI](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tsumind-org/tsuswico)](https://github.com/tsumind-org/tsuswico/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16837/badge)](https://www.bestpractices.dev/projects/16837)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsudev-org/tsuswico/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsuswico)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsuswico/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsuswico)
 
 <p>
   <img src="website/public/anh/bao-cao-ban-quyen-sang.png" alt="Báo cáo bản quyền mẫu: điểm rủi ro 47/100, 4 dấu hiệu kích hoạt trái phép" width="49%">
@@ -62,7 +62,7 @@ Quy ước gốc của hệ sinh thái: [`.standards/docs/DESIGN_SYSTEM.md`](.st
 
 ## Cài đặt
 
-Tải từ [Releases](https://github.com/tsudev-org/tsuswico/releases):
+Tải từ [Releases](https://github.com/tsumind-org/tsuswico/releases):
 
 | Cách | Tệp | Dùng khi |
 |---|---|---|
@@ -81,11 +81,16 @@ provenance) của GitHub:
 
 ```bash
 cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@' \
+  --certificate-identity-regexp '^https://github.com/tsumind-org/tsuswico/\.github/workflows/release\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 sha256sum -c SHA256SUMS.txt --ignore-missing          # PowerShell: Get-FileHash <tệp> -Algorithm SHA256
-gh attestation verify tsuswico_<phiên-bản>_windows-x64-setup.exe -R tsudev-org/tsuswico
+gh attestation verify tsuswico_<phiên-bản>_windows-x64-setup.exe -R tsumind-org/tsuswico
 ```
+
+Bản phát hành trước khi tổ chức GitHub đổi tên (`tsudev-org` → `tsumind-org`, 30/11/2026; `v26.11.2001`, `v26.11.2201`)
+mang danh tính ký cũ (TMNC-EXCEPTION): dùng `-R tsudev-org/tsuswico` và
+`--certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@refs/tags/v26\.11\.(2001|2201)$'`.
+
 
 Hai bản đã phát hành (26.8.18, 26.8.18.2) chỉ có `SHA256SUMS.txt`, chưa có chữ ký. Ký mã Authenticode cho tệp `.exe`
 đang chờ SignPath Foundation duyệt (`docs/SIGNING.md`).
@@ -119,7 +124,7 @@ nó tự nén bên trong, giờ thì không.
 
 ```powershell
 winget install --id tsudev.SWICO -e          # bộ cài, có sẵn trên Windows 10/11
-scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket
+scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsuswico                # bản portable
 ```
 
@@ -174,7 +179,7 @@ Công cụ in **từng bước một, ngay khi bước đó chạy xong**, kèm 
 chính nó - không dồn lại tới cuối:
 
 Dưới đây là đầu ra **thật**, chép từ log CI chạy trên runner Windows
-([run 32201733164](https://github.com/tsudev-org/tsuswico/actions/runs/32201733164)):
+([run 32201733164](https://github.com/tsumind-org/tsuswico/actions/runs/32201733164)):
 
 ```
 [2] Đang thu thập cấu hình phần cứng...

@@ -8,11 +8,11 @@ Check Windows and Office licensing status and collect a hardware inventory with 
 to install. A product of [TsuDEV](https://tsudev.com). Product page: [swico.tsudev.com](https://swico.tsudev.com)
 (downloads, guides, sample reports you can open in the browser). The user interface and reports are in Vietnamese.
 
-[![CI](https://github.com/tsudev-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsudev-org/tsuswico/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/tsudev-org/tsuswico)](https://github.com/tsudev-org/tsuswico/releases/latest)
+[![CI](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/tsumind-org/tsuswico)](https://github.com/tsumind-org/tsuswico/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16837/badge)](https://www.bestpractices.dev/projects/16837)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsudev-org/tsuswico/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsuswico)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsuswico/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsuswico)
 
 **Offline by design.** Every scan runs fully without Internet access or an account. While you are not signed in, the
 only network call is the check for a newer version, which can be turned off with `--no-update-check`. Signing in to a
@@ -33,11 +33,11 @@ TsuDEV account (`swico login`) is optional and only fetches TsuDEV Pro entitleme
 
 ```powershell
 winget install --id tsudev.SWICO -e          # installer, Windows 10/11
-scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket
+scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsuswico                # portable
 ```
 
-Or download from [Releases](https://github.com/tsudev-org/tsuswico/releases): the installer
+Or download from [Releases](https://github.com/tsumind-org/tsuswico/releases): the installer
 (`tsuswico_<version>_windows-x64-setup.exe`), the portable zip, or the bare `swico.exe`. All three contain the same program.
 The winget id `tsudev.SWICO` is kept after the rename to Tsu Swico so existing installs keep receiving updates.
 
@@ -48,11 +48,16 @@ carries GitHub **build provenance**:
 
 ```bash
 cosign verify-blob SHA256SUMS.txt --bundle SHA256SUMS.txt.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@' \
+  --certificate-identity-regexp '^https://github.com/tsumind-org/tsuswico/\.github/workflows/release\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 sha256sum -c SHA256SUMS.txt --ignore-missing
-gh attestation verify tsuswico_<version>_windows-x64-setup.exe -R tsudev-org/tsuswico
+gh attestation verify tsuswico_<version>_windows-x64-setup.exe -R tsumind-org/tsuswico
 ```
+
+Releases built before the GitHub organisation was renamed (`tsudev-org` → `tsumind-org`, 30/11/2026; `v26.11.2001`,
+`v26.11.2201`) carry the old signing identity (TMNC-EXCEPTION): use `-R tsudev-org/tsuswico` and
+`--certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@refs/tags/v26\.11\.(2001|2201)$'`.
+
 
 Authenticode signing of the `.exe` is pending approval by SignPath Foundation ([docs/SIGNING.md](docs/SIGNING.md)).
 
@@ -124,7 +129,7 @@ pwsh ./build.ps1          # Windows: build, test, publish/swico.exe, installer i
 
 ## Contributing and security
 
-Bug reports and suggestions: [issues](https://github.com/tsudev-org/tsuswico/issues). Report vulnerabilities privately
+Bug reports and suggestions: [issues](https://github.com/tsumind-org/tsuswico/issues). Report vulnerabilities privately
 as described in [`.well-known/security.txt`](website/public/.well-known/security.txt) on the product site.
 
 ## License

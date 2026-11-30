@@ -73,6 +73,10 @@ cần ADR riêng về hạn mức.
 
 ### 2.4. Thông báo "nhiều thiết bị chưa có Pro" (7.3) trong một CLI
 
+> **Đã thay (30/11/2026):** PRODUCT_POLICY v2.0.0 (bộ quy ước v10.7.0, phiếu PRO3) bỏ Q3 đồng bộ đám mây và bỏ thông
+> báo 7.3. `ProNotice` đã gỡ; CLI chỉ còn nhắc gia hạn / báo hết kỳ (7.6). Mốc `tsu.pro_notice.last_shown` cũ trong
+> `state.json` bị bỏ qua (không đọc, không ghi). Phần dưới giữ làm lịch sử.
+
 - Hiện ở **đầu lần chạy tương tác** (trước khi quét, cùng chỗ với hộp thoại cập nhật), nội dung vi/en nguyên văn 7.3,
   hai lựa chọn: **Xem gói Pro** (mở `tsudev.com/pro?app=<client_id>`) / **Để sau** (tiếp tục quét); liên kết miễn phí
   "Sao lưu ra tệp" trỏ tới thư mục báo cáo hiện có.
