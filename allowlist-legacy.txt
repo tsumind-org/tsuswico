@@ -1,0 +1,31 @@
+# allowlist-legacy.txt - dòng còn tên cũ "tsudev" được phép (TM7, .standards/scripts/check-naming.sh).
+# Mỗi dòng: biểu thức grep BRE (GNU: \| \( \) \+ ; ( ) | + là ký tự thường) khớp đầu "<tệp>:<số dòng>:<nội dung>".
+# Ngoại lệ một dòng: chú thích TMNC-EXCEPTION cùng dòng. Phiếu: logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md.
+
+# --- Lịch sử, giữ nguyên văn ---
+^logs/
+^CHANGELOG\.md:
+^docs/journal/
+^docs/adr/
+^docs/STATE\.md:
+^docs/DECISIONS\.md:
+# Kế hoạch Phase TM7/TM7b mô tả chính việc đổi tên cũ -> mới
+^docs/PLAN\.md:
+# Bản sao script của bộ quy ước (đồng bộ ghi đè, đổi ở trung tâm; biến TSUDEV_STANDARDS_REF giữ - phiếu mục 3)
+^scripts/\(sync\|check\)-standards\.sh:
+
+# --- Tên do bên thứ ba quy định / bất khả xâm phạm ---
+# Tài khoản GitHub của chủ dự án; repo cũ tsudev-tsudev/swico mà updater bản 26.8.18.x đã cài gọi tới
+^[^:]*:[0-9]*:.*tsudev-tsudev
+# Tên tệp phát hành / gói Scoop cũ tsudev-swico* (bản đã phát hành, ADR-0003; tên repo cũ bất khả xâm phạm)
+^[^:]*:[0-9]*:.*tsudev-swico
+# Bản ký trước khi đổi tên org (v26.11.2001/2201): kiểm chữ ký PHẢI dùng danh tính tsudev-org cũ + đối chiếu SHA256
+^[^:]*:[0-9]*:.*tsudev-org
+
+# --- TẠM - phần chờ của Phase TM7b (docs/PLAN.md); XOÁ dòng tương ứng khi mở khoá ---
+# B9 tên miền: *.tsudev.com còn là đích đang chạy (tsumind.com chưa trả 200); email @tsudev.com chờ TM10
+^[^:]*:[0-9]*:.*tsudev\.com
+# B10 gói: winget tsudev.SWICO (manifest + thư mục tsudev/SWICO trong winget-pkgs)
+^[^:]*:[0-9]*:.*tsudev[./\\]SWICO
+# B10 gói: Scoop bucket tên tsudev (scoop bucket add tsudev / scoop install tsudev/tsuswico)
+^[^:]*:[0-9]*:.*scoop \(install\|bucket add\) tsudev
