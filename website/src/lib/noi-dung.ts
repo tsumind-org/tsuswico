@@ -11,6 +11,9 @@ export const SITE = 'https://swico.tsudev.com';
 // Ủng hộ: một trang trung tâm của hệ sinh thái (phiếu 20261112-01/-02). Site này chỉ liên kết tới, KHÔNG chép số tài
 // khoản hay ảnh QR - sửa thông tin ủng hộ ở repo tsumind, mọi sản phẩm tự đúng theo.
 export const UNG_HO_URL = 'https://tsudev.com/ung-ho/';
+// TsuDEV Pro (PRODUCT_POLICY 3.7, phiếu PRO3): gói tự nguyện ủng hộ tác giả, CHỈ tsudev.com nhận thanh toán - site này
+// chỉ liên kết `pro?app=<client_id>`, không tự nhận tiền, không logo Bộ Công Thương (tên miền chưa được duyệt).
+export const PRO_URL = 'https://tsudev.com/pro?app=tsuswico';
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));

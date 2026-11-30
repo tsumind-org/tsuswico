@@ -7,6 +7,8 @@
 Check Windows and Office licensing status and collect a hardware inventory with **a single `.exe`** - no .NET Runtime
 to install. A product of [TsuMIND](https://tsudev.com). Product page: [swico.tsudev.com](https://swico.tsudev.com)
 (downloads, guides, sample reports you can open in the browser). The user interface and reports are in Vietnamese.
+**Free and open source; [TsuDEV Pro](https://tsudev.com/pro?app=tsuswico) is an optional way to support the
+author** - it unlocks no feature; the free edition has every scanning feature.
 
 [![CI](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tsumind-org/tsuswico)](https://github.com/tsumind-org/tsuswico/releases/latest)

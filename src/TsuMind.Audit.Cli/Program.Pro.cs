@@ -193,15 +193,45 @@ public static partial class Program
     }
 
     /// <summary>
-    /// ADR-0002 muc 2.5: dieu khoan NGUYEN VAN PRODUCT_POLICY 7.5 dung TRUOC lien ket mua (kenh tsudev.com - ban phat
-    /// hanh ngoai cua hang). Chi in khi chua co Pro. Khong qua Info: khong ghi dieu khoan vao --log-file.
+    /// Man mua Pro (PRODUCT_POLICY 3.7.3, phieu PRO3), theo dung thu tu TRUOC lien ket mua: (1) cau dinh vi NGUYEN VAN,
+    /// (2) chi quyen loi DANG CHAY THAT trong swico (Q1 huy hieu; Q2 giao dien Pro chua co o swico nen KHONG liet ke),
+    /// (3) dieu khoan NGUYEN VAN 7.5 + lien ket chinh sach thanh toan va Dieu khoan, (4) o xac nhan khong chon san - o
+    /// nay nam tren trang tsudev.com/pro (kenh ban ngoai cua hang, chi tsudev.com nhan tien - 3.7.5), CLI chi bao truoc
+    /// nguyen van. Lien ket mua chi in khi chua co Pro, tu `swico account` (loi vao Tai khoan - 3.7.2). Khong qua Info:
+    /// khong ghi man mua vao --log-file.
     /// </summary>
     private static void PrintPurchase(TextWriter output)
     {
         output.WriteLine();
+        output.WriteLine(PurchasePositioning);
+        output.WriteLine(Loc.T("Quyền lợi TsuDEV Pro đang có:", "TsuDEV Pro benefits available now:"));
+        output.WriteLine(Loc.T("  - Huy hiệu Pro cạnh tên tài khoản TsuDEV (ẩn/hiện được).",
+                               "  - A Pro badge next to your TsuDEV account name (can be shown or hidden)."));
+        output.WriteLine(Loc.T("Bản miễn phí của TsuSwico dùng đủ mọi chức năng quét và xuất báo cáo; Pro không mở khoá chức năng nào.",
+                               "The free edition of TsuSwico has every scanning and reporting feature; Pro does not unlock any feature."));
+        output.WriteLine();
         output.WriteLine(ProRenewal.PurchaseTerms);
-        output.WriteLine(Loc.T("Mua TsuDEV Pro: ", "Get TsuDEV Pro: ") + ProContract.ProUrl(ProContract.ClientId));
+        output.WriteLine(Loc.T("Chính sách thanh toán, hoàn tiền và khiếu nại: ", "Payment, refund and complaints policy: ")
+                         + PaymentPolicyUrl);
+        output.WriteLine(Loc.T("Điều khoản sử dụng: ", "Terms of use: ") + TermsUrl);
+        output.WriteLine(Loc.T("Trên trang mua, nút thanh toán chỉ bật sau khi bạn tự đánh dấu ô: ",
+                               "On the purchase page, the payment button only turns on after you tick the box: ")
+                         + PurchaseConfirmation);
+        output.WriteLine(Loc.T("TsuDEV Pro (không bắt buộc): ", "TsuDEV Pro (optional): ") + ProContract.ProUrl(ProContract.ClientId));
     }
+
+    /// <summary>PRODUCT_POLICY 3.7.3 buoc 1 - NGUYEN VAN (v1.4.1), khong sua chu.</summary>
+    internal static string PurchasePositioning => Loc.T(
+        "Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. TsuDEV Pro không bắt buộc: bạn chọn Pro để ủng hộ tác giả duy trì và phát triển dự án, đổi lại tài khoản nhận thêm các quyền lợi dưới đây.",
+        "TsuDEV apps are free; projects labelled OPEN publish their source code on GitHub. TsuDEV Pro is optional: choose Pro to support the author in maintaining and developing the project, and your account gets the extra benefits below.");
+
+    /// <summary>PRODUCT_POLICY 3.7.3 buoc 4 - NGUYEN VAN.</summary>
+    internal static string PurchaseConfirmation => Loc.T(
+        "Tôi hiểu TsuDEV Pro là gói dịch vụ trả phí không bắt buộc, có thời hạn 1 năm và không tự gia hạn.",
+        "I understand TsuDEV Pro is an optional paid plan that lasts 1 year and does not renew automatically.");
+
+    private const string PaymentPolicyUrl = "https://tsudev.com/chinh-sach-thanh-toan";
+    private const string TermsUrl = "https://tsudev.com/terms";
 
     /// <summary>ADR-0002 muc 2.6: nhan chu theo <c>badge</c> cua JWS; khong tu ve huy hieu.</summary>
     private static string? BadgeLabel(string badge) => badge switch

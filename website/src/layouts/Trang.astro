@@ -4,7 +4,7 @@ import '../styles/fonts.css';
 import '../../../.standards/tokens/tokens.css';
 import '../../../.standards/tokens/products.css';
 import '../styles/site.css';
-import { REPO_URL, SAN_PHAM, SITE, UNG_HO_URL } from '../lib/noi-dung';
+import { PRO_URL, REPO_URL, SAN_PHAM, SITE, UNG_HO_URL } from '../lib/noi-dung';
 
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
@@ -94,6 +94,8 @@ const dangO = (href: string) => duongDan.startsWith(href);
             <p>TsuSwico là phần mềm mã nguồn mở, phát hành theo
               <a href="/ban-quyen/">giấy phép Apache 2.0</a>. Báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết
               luận pháp lý.</p>
+            <p>Miễn phí, mã nguồn mở; <a href={PRO_URL} target="_blank" rel="noopener noreferrer">TsuDEV Pro</a> là tuỳ chọn
+              để ủng hộ tác giả, không mở khoá chức năng nào.</p>
             <p>Thuộc hệ sinh thái <a href="https://tsudev.com" target="_blank" rel="noopener noreferrer">TsuMIND</a>
               (trước đây là TsuDEV) - sản phẩm và công cụ phần mềm tại tsudev.com.</p> {/* TMNC-EXCEPTION: câu chuyển tiếp ECOSYSTEM_IDENTITY 4.4 */}
           </div>
