@@ -90,6 +90,8 @@ gh attestation verify tsuswico_<phiên-bản>_windows-x64-setup.exe -R tsumind-o
 Bản phát hành trước khi tổ chức GitHub đổi tên (`tsudev-org` → `tsumind-org`, 30/11/2026; `v26.11.2001`, `v26.11.2201`)
 mang danh tính ký cũ (TMNC-EXCEPTION): dùng `-R tsudev-org/tsuswico` và
 `--certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@refs/tags/v26\.11\.(2001|2201)$'`.
+Tên `tsudev-org` nay không còn thuộc dự án, nên chữ ký cũ một mình KHÔNG đủ: `MUST` đối chiếu SHA256 của tệp với
+`SHA256SUMS.txt` tải từ trang Release của `tsumind-org/tsuswico` (lệnh `sha256sum -c` ở trên) - lệch là bản giả.
 
 
 Hai bản đã phát hành (26.8.18, 26.8.18.2) chỉ có `SHA256SUMS.txt`, chưa có chữ ký. Ký mã Authenticode cho tệp `.exe`

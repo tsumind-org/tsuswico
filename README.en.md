@@ -57,6 +57,9 @@ gh attestation verify tsuswico_<version>_windows-x64-setup.exe -R tsumind-org/ts
 Releases built before the GitHub organisation was renamed (`tsudev-org` → `tsumind-org`, 30/11/2026; `v26.11.2001`,
 `v26.11.2201`) carry the old signing identity (TMNC-EXCEPTION): use `-R tsudev-org/tsuswico` and
 `--certificate-identity-regexp '^https://github.com/tsudev-org/tsuswico/\.github/workflows/release\.yml@refs/tags/v26\.11\.(2001|2201)$'`.
+The `tsudev-org` name no longer belongs to the project, so the old signature alone is NOT enough: you `MUST` check the
+file's SHA256 against `SHA256SUMS.txt` downloaded from the `tsumind-org/tsuswico` Release page (the `sha256sum -c` step
+above) - a mismatch means a fake.
 
 
 Authenticode signing of the `.exe` is pending approval by SignPath Foundation ([docs/SIGNING.md](docs/SIGNING.md)).
