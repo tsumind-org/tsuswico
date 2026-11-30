@@ -4,7 +4,7 @@ import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
 
 export const SAN_PHAM = 'Tsu Swico';
-export const REPO = 'tsudev-org/tsuswico';
+export const REPO = 'tsumind-org/tsuswico';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const SITE = 'https://swico.tsudev.com';

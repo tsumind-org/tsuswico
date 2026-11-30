@@ -55,4 +55,4 @@ làm") - bản đã sinh của dây chuyền repo `tsudev` (`packages/brand/`), 
 | Bản cho nền tối | Hai SVG trong suốt (Tối/Sáng), mỗi màu ≥ 3:1 với nền; ô nền đặc chỉ ở icon ứng dụng |
 | Icon khay hệ thống | Không có khay - không áp dụng |
 | Ảnh mở đầu bản cài | `app/wizard-*.bmp` |
-| Ảnh đại diện repo GitHub | Ảnh đại diện tổ chức `tsudev-org` |
+| Ảnh đại diện repo GitHub | Ảnh đại diện tổ chức `tsumind-org` |

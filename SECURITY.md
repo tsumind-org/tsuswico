@@ -2,7 +2,7 @@
 
 ## Báo lỗ hổng / Reporting a vulnerability
 
-**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsudev-org/tsuswico/security/advisories/new).
+**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsumind-org/tsuswico/security/advisories/new).
 
 Cam kết phản hồi trong **7 ngày**, bản sửa cho lỗi nghiêm trọng trong **30 ngày**; người báo được ghi công trong ghi chú
 phát hành nếu muốn.

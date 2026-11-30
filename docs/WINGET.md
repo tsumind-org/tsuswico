@@ -48,7 +48,7 @@ manifest sinh tự động, nên đường này chạy được ngay:
 
 ```powershell
 # PowerShell với quyền Administrator
-irm https://raw.githubusercontent.com/tsudev-org/tsuswico/main/packaging/tools/winget-local-install.ps1 -OutFile wg.ps1
+irm https://raw.githubusercontent.com/tsumind-org/tsuswico/main/packaging/tools/winget-local-install.ps1 -OutFile wg.ps1
 .\wg.ps1
 ```
 

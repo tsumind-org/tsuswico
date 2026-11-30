@@ -47,7 +47,7 @@ CI        : ✅ run 32360493509 XANH cả hai job (Linux + smoke test Windows) c
             `26.8.1901` chạy trên runner GitHub. Bước `Kiem tra quy uoc dat ten`
             của `release.yml` vẫn CHƯA từng chạy (chỉ kích hoạt khi gắn tag).
 Release   : ✅ v26.8.18.2 đã phát hành chính thức (Latest)
-Repo      : ✅ github.com/tsudev-org/tsuswico - PUBLIC (chuyển từ tsudev-tsudev/swico 09/11/2026, đổi tên
+Repo      : ✅ github.com/tsumind-org/tsuswico - PUBLIC (org đổi tên từ tsudev-org 30/11/2026) (chuyển từ tsudev-tsudev/swico 09/11/2026, đổi tên
             từ tsudev-org/tsudev-swico 16/11/2026 - ADR-0001; HAI TÊN CŨ BẤT KHẢ XÂM PHẠM - bản đã cài cập nhật
             nhờ chuyển hướng)
 Website   : ✅ https://swico.tsudev.com - Workers Static Assets, mã ở website/ (S007)

@@ -42,7 +42,7 @@ Không dữ liệu nào trong bảng này được dùng làm định danh thi�
 Khi khởi động, công cụ gọi **một** yêu cầu GET tới:
 
 ```
-https://api.github.com/repos/tsudev-org/tsuswico/releases/latest
+https://api.github.com/repos/tsumind-org/tsuswico/releases/latest
 ```
 
 **Được gửi đi** (không thể tránh với bất kỳ yêu cầu HTTP nào):

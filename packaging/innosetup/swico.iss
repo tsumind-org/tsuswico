@@ -15,7 +15,7 @@
 
 #define AppName        "Tsu Swico"
 #define AppPublisher   "TsuDEV"
-#define AppUrl         "https://github.com/tsudev-org/tsuswico"
+#define AppUrl         "https://github.com/tsumind-org/tsuswico"
 #define AppExeName     "swico.exe"
 #define SourceExe      "..\..\publish\" + AppExeName
 

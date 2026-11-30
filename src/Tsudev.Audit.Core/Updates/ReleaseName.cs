@@ -43,7 +43,7 @@ public static class ReleaseName
 {
     /// <summary>Ten ung dung trong ten file phat hanh.</summary>
     /// <remarks>Doi tu <c>tsudev-swico</c> sang <c>tsuswico</c> ngay 16/11/2026 (ten san pham
-    /// Tsu Swico, repo <c>tsudev-org/tsuswico</c>). Chua ban nao phat hanh theo dang
+    /// Tsu Swico, repo <c>tsumind-org/tsuswico</c>). Chua ban nao phat hanh theo dang
     /// <c>tsudev-swico_</c>, nen doi tien to dang moi khong lam gay duong cap nhat nao.</remarks>
     public const string AppName = "tsuswico";
 
