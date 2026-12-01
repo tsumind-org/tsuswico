@@ -1,9 +1,10 @@
-# Website swico.tsudev.com
+# Website swico.tsumind.com
 
 Trang sản phẩm của TsuSwico: [Astro](https://astro.build) dựng trang tĩnh; JavaScript phía trình duyệt chỉ có
 `public/theme.js` (bộ chọn giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Hệ thống, khóa `tsudev-theme` như tsudev.com;
 nạp chặn trong `<head>`, CSP `script-src 'self'`), host bằng Cloudflare Workers Static Assets (Worker `tsuswico`, chỉ phục vụ tệp tĩnh, không chạy mã; tên
-miền con `swico.tsudev.com` của hệ tsudev.com, cấu hình ở `wrangler.jsonc`). Khung dùng chung với `files.tsudev.com`.
+miền con `swico.tsumind.com`, host cũ `swico.tsudev.com` phục vụ song song tới TM11 (TMNC-EXCEPTION) - cả hai khai ở `routes`
+của `wrangler.jsonc`). Tên miền trong mã: MỘT chỗ `src/lib/ten-mien.mjs` (TM7 B9). Khung dùng chung với `files.tsumind.com`.
 
 * **Một nguồn tài liệu.** Nội dung lấy trực tiếp từ tệp của repo lúc build - sửa ở đó, không sửa trong `website/`:
 
@@ -48,5 +49,8 @@ miền riêng của Pages cần thêm bản ghi CNAME, mà phiên đăng nhập 
 của Workers tự tạo bản ghi DNS và chứng chỉ với quyền `workers:write` sẵn có. Cả hai đều miễn phí; `_headers`,
 trang 404 và đường dẫn có `/` cuối hoạt động như nhau. Dự án Pages tạm đã xóa.
 
-Lần đầu chỉ cần `npm run deploy` (khối `routes` trong `wrangler.jsonc` tự gắn `swico.tsudev.com`), rồi
-`gh repo edit tsumind-org/tsuswico --homepage https://swico.tsudev.com`.
+Triển khai: `../scripts/deploy-website.sh --kiem` (chỉ đọc: token dự án đúng tài khoản ghim, báo host sẽ THÊM/GỠ) rồi
+`../scripts/deploy-website.sh` (build + `wrangler deploy` + đo mọi host = 200). Token theo dự án
+(`~/.config/tsumind/tsuswico-cloudflare.env`, dự phòng `cloudflare.env`), KHÔNG dùng `wrangler login` chung.
+**Bẫy:** `wrangler deploy` đồng bộ ĐÈ custom domain theo `routes` - host không khai ở đó bị GỠ; luôn khai đủ host cũ + mới,
+không gắn tên miền qua dashboard/API. Trang chủ repo: `gh repo edit tsumind-org/tsuswico --homepage https://swico.tsumind.com`.

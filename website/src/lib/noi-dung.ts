@@ -7,13 +7,15 @@ export const SAN_PHAM = 'TsuSwico';
 export const REPO = 'tsumind-org/tsuswico';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
-export const SITE = 'https://swico.tsudev.com';
+import { HE_SINH_THAI, SITE, SITE_CU, TAI_KHOAN } from './ten-mien.mjs';
+
+export { HE_SINH_THAI, SITE };
 // Ủng hộ: một trang trung tâm của hệ sinh thái (phiếu 20261112-01/-02). Site này chỉ liên kết tới, KHÔNG chép số tài
 // khoản hay ảnh QR - sửa thông tin ủng hộ ở repo tsumind, mọi sản phẩm tự đúng theo.
-export const UNG_HO_URL = 'https://tsudev.com/ung-ho/';
+export const UNG_HO_URL = `${TAI_KHOAN}/ung-ho/`;
 // TsuDEV Pro (PRODUCT_POLICY 3.7, phiếu PRO3): gói tự nguyện ủng hộ tác giả, CHỈ tsudev.com nhận thanh toán - site này
 // chỉ liên kết `pro?app=<client_id>`, không tự nhận tiền, không logo Bộ Công Thương (tên miền chưa được duyệt).
-export const PRO_URL = 'https://tsudev.com/pro?app=tsuswico';
+export const PRO_URL = `${TAI_KHOAN}/pro?app=tsuswico`;
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));
@@ -55,11 +57,12 @@ function viTriLienKet(href: string, tepMd: string): string {
   return `${REPO_URL}/${loai}/main/${encodeURI(tuyetDoi)}${neo ? '#' + neo : ''}`;
 }
 
-/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "swico.tsudev.com.evil.example" là ngoài). */
+/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "swico.tsumind.com.evil.example" là ngoài). */
 export function laNgoai(href: string): boolean {
   if (!/^https?:/i.test(href)) return false;
   try {
-    return new URL(href).hostname.toLowerCase() !== new URL(SITE).hostname;
+    const host = new URL(href).hostname.toLowerCase();
+    return host !== new URL(SITE).hostname && host !== new URL(SITE_CU).hostname;
   } catch {
     return true;   // URL hỏng: coi là ngoài (thêm rel="noopener noreferrer")
   }

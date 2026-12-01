@@ -16,21 +16,21 @@ namespace TsuMind.Audit.Core.Rendering;
 /// </summary>
 public sealed class HtmlReportRenderer
 {
-    public const string BrandUrl = "https://tsudev.com";
+    public const string BrandUrl = Domains.Ecosystem;
     public const string BrandName = "TsuMIND";
 
     /// <summary>Ten san pham day du, hien o chan trang va the &lt;meta generator&gt;.</summary>
     public const string ProductName = "TsuSwico";
 
     /// <summary>Trang san pham - dau trang bao cao dan ve day, nhu logo o header website.</summary>
-    public const string ProductUrl = "https://swico.tsudev.com";
+    public const string ProductUrl = Domains.ProductSite;
 
     /// <summary>Mau nen chu dao - theme xanh nhat, dung THONG NHAT ca bao cao lan dashboard.</summary>
     public const string ThemeBackground = "#eaf2fc";
 
     /// <summary>
     /// Anh thuong hieu NHUNG THANG vao trang duoi dang data URI - CUNG anh voi website
-    /// swico.tsudev.com, sinh boi <c>website/scripts/brand-assets.mjs</c> vao
+    /// swico.tsumind.com, sinh boi <c>website/scripts/brand-assets.mjs</c> vao
     /// <c>assets/brand/report/</c> (CI <c>--check</c>) va nhung vao assembly (csproj).
     ///
     /// Vi sao khong tro toi file anh ben ngoai: bao cao thuong duoc mo tu file tren dia
@@ -119,7 +119,7 @@ public sealed class HtmlReportRenderer
 
     /// <summary>
     /// Dau trang: logo SAN PHAM + ten "TsuSwico", mot lien ket toi trang san pham -
-    /// giong header swico.tsudev.com.
+    /// giong header swico.tsumind.com.
     /// </summary>
     private static void AppendProductBrand(StringBuilder sb)
     {
@@ -457,7 +457,7 @@ public sealed class HtmlReportRenderer
                   gap:var(--sp-4);margin-bottom:var(--sp-4)}
 
         /* Thuong hieu - giong website: dau trang = logo san pham + "TsuSwico" (lien ket
-           swico.tsudev.com); chan trang = logo tsudev + "TsuMIND" (lien ket tsudev.com). */
+           swico.tsumind.com); chan trang = logo tsudev + "TsuMIND" (lien ket tsudev.com). */
         .brand{display:inline-flex;align-items:center;gap:var(--sp-3);text-decoration:none;line-height:1}
         .brand-logo{display:block;width:36px;height:36px;flex:none;background:no-repeat center/contain}
         .brand-name{font-size:var(--fs-h3);font-weight:var(--fw-bold);letter-spacing:var(--ls-heading)}

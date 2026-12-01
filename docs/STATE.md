@@ -50,7 +50,8 @@ Release   : ✅ v26.8.18.2 đã phát hành chính thức (Latest)
 Repo      : ✅ github.com/tsumind-org/tsuswico - PUBLIC (org đổi tên từ tsudev-org 30/11/2026) (chuyển từ tsudev-tsudev/swico 09/11/2026, đổi tên
             từ tsudev-org/tsudev-swico 16/11/2026 - ADR-0001; HAI TÊN CŨ BẤT KHẢ XÂM PHẠM - bản đã cài cập nhật
             nhờ chuyển hướng)
-Website   : ✅ https://swico.tsudev.com - Workers Static Assets, mã ở website/ (S007)
+Website   : ✅ https://swico.tsumind.com (+ host cũ swico.tsudev.com tới TM11) - Workers Static Assets, mã ở website/ (S007);
+            deploy: scripts/deploy-website.sh (token dự án, 01/12/2026)
 SDK       : ✅ ghim 10.0.404 qua global.json (trước 22/11/2026: 8.0.x) (dev và CI dùng CÙNG một SDK)
 Windows   : ✅ đã chạy thật, cài thật, dữ liệu đúng, đối chiếu với bản PowerShell cũ xong
 Terminal  : 🔄 streaming tiến trình quét ĐÃ VIẾT XONG, phần "dáng vẻ" chờ kiểm bằng mắt
@@ -66,8 +67,8 @@ Git       : ✅ ngang bằng origin/main (đếm bằng `git log --oneline origi
 | Winget ID | `tsudev.SWICO` - **đã lên winget** (PR #419878 merge), giữ nguyên mã sau khi đổi tên |
 | Phiên bản | trong repo: **26.8.1901** · đã phát hành: **26.8.18.2** (dạng cũ) |
 | Đặt tên phát hành | `tsuswico_YY.M.DDNN_x64-setup.exe` - `docs/VERSIONING.md`, có 33 test |
-| Namespace | `Tsudev.Audit.*` - **giữ nguyên**, chi tiết nội bộ |
-| Tên miền | `https://tsudev.com` (bộ test khẳng định điều này); trang sản phẩm `https://swico.tsudev.com` |
+| Namespace | `TsuMind.Audit.*` (đổi ở TM7 #94) |
+| Tên miền | MỘT chỗ: `src/TsuMind.Audit.Core/Domains.cs` + `website/src/lib/ten-mien.mjs`. Trang sản phẩm `https://swico.tsumind.com`; hệ sinh thái + tài khoản/OIDC/Pro vẫn `https://tsudev.com` (ECOSYSTEM_IDENTITY 4.4 chờ TM10, PRODUCT_POLICY 7.4 chờ TM5; bộ test khẳng định) |
 | Hạng sản phẩm | **C - Ngoại tuyến** (`.standards/docs/AUTH_AND_ACCOUNT.md` mục 1) |
 | Giấy phép | Apache-2.0 |
 | Ký số | SignPath Foundation - **đang chờ duyệt** |
@@ -308,7 +309,7 @@ Kế hoạch (một PR, làm được không cần người dùng; phát hành s
 ### S007 ✅ (09/11/2026) - website, nhận diện, ba nợ quy ước, hai lỗi báo cáo
 
 - **Website `swico.tsudev.com`** (`website/`, README ở đó): tài liệu lấy từ tệp repo lúc
-  build, báo cáo mẫu từ `tools/demo-report` (máy GIẢ LẬP). Deploy: `cd website && npm run deploy`.
+  build, báo cáo mẫu từ `tools/demo-report` (máy GIẢ LẬP). Deploy: `scripts/deploy-website.sh` (từ 01/12/2026).
   Chạy lại sau mỗi bản phát hành để trang Tải về lấy SHA-256 mới.
 - **QU-STD-1 xong:** Core nhúng `.standards/tokens/design-tokens.json`; `tokens/` cục bộ đã xóa.
   Nâng bộ quy ước là báo cáo đổi theo.

@@ -6,7 +6,7 @@ Publisher: tsudev
 PublisherUrl: https://tsudev.com
 PublisherSupportUrl: https://github.com/tsumind-org/tsuswico/issues
 PackageName: Tsu Swico
-PackageUrl: https://swico.tsudev.com
+PackageUrl: https://swico.tsumind.com
 License: Apache-2.0
 LicenseUrl: https://github.com/tsumind-org/tsuswico/blob/main/LICENSE
 Copyright: Copyright (c) 2026 tsudev
@@ -34,7 +34,7 @@ Tags:
 ReleaseNotesUrl: https://github.com/tsumind-org/tsuswico/releases/tag/v{{VERSION}}
 Documentations:
   - DocumentLabel: Hướng dẫn sử dụng
-    DocumentUrl: https://swico.tsudev.com/huong-dan/
+    DocumentUrl: https://swico.tsumind.com/huong-dan/
   - DocumentLabel: Tuyên bố quyền riêng tư
     DocumentUrl: https://github.com/tsumind-org/tsuswico/blob/main/PRIVACY.md
 ManifestType: defaultLocale

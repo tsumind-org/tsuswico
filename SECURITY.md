@@ -12,7 +12,7 @@ within 7 days and fix critical issues within 30 days._
 
 ## Phạm vi / Scope
 
-- Mã trong repo này (CLI, thư viện lõi, bộ cài, website `swico.tsudev.com`).
+- Mã trong repo này (CLI, thư viện lõi, bộ cài, website `swico.tsumind.com`).
 - Kết nối mạng DUY NHẤT của phần mềm là kiểm tra bản mới trên GitHub (`src/TsuMind.Audit.Windows/UpdateAdapters.cs`,
   xem [PRIVACY.md](PRIVACY.md)); tệp cập nhật được đối chiếu SHA-256 với `SHA256SUMS.txt` của cùng bản phát hành trước khi
   chạy ([docs/UPDATES.md](docs/UPDATES.md)).

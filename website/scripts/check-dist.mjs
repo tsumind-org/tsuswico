@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITE } from '../src/lib/ten-mien.mjs';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const loi = [];
@@ -24,7 +25,7 @@ function kiemTra(tep, html) {
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   if (!/^(.+ - )?TsuSwico \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
-  if (!/<link rel="canonical" href="https:\/\/swico\.tsudev\.com\//.test(html)) loi.push(`${ten}: thiếu canonical`); // TMNC-EXCEPTION: tên miền đang chạy, B9 (TM7b)
+  if (!html.includes(`<link rel="canonical" href="${SITE}/`)) loi.push(`${ten}: thiếu canonical ${SITE}`);
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -93,6 +94,13 @@ for (const [ten, duong] of lienKet) {
   const dich = join(dist, decodeURI(duong));
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
 }
+// robots.txt + security.txt là tệp tĩnh: phải trỏ đúng tên miền trong src/lib/ten-mien.mjs (một chỗ cấu hình, TM7 B9).
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) loi.push(`/robots.txt: Sitemap phải là ${SITE}/sitemap.xml`);
+const secTxt = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
+// RFC 9116: được khai nhiều Canonical (host cũ còn phục vụ tới TM11); phải có bản trên SITE, Policy trỏ SITE.
+if (!secTxt.includes(`Canonical: ${SITE}/.well-known/security.txt`)) loi.push(`/.well-known/security.txt: thiếu Canonical trên ${SITE}`);
+if (!secTxt.includes(`Policy: ${SITE}/`)) loi.push(`/.well-known/security.txt: Policy phải trỏ ${SITE}`);
 for (const l of loi) console.error('[check-dist] LỖI', l);
 console.log(`[check-dist] ${loi.length} lỗi`);
 process.exit(loi.length ? 1 : 0);

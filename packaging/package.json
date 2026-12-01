@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "tsuswico",
   "winget": "tsudev.SWICO",
-  "homepage": "https://swico.tsudev.com",
+  "homepage": "https://swico.tsumind.com",
   "license": "Apache-2.0",
   "description": {
     "vi": "Kiểm tra bản quyền Windows, Office và thu thập cấu hình phần cứng",

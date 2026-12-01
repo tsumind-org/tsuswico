@@ -14,9 +14,9 @@ namespace TsuMind.Audit.Core.Pro;
 public sealed record ProEndpoints(Uri Authorization, Uri Token, Uri Revocation, Uri Jwks, Uri Entitlements)
 {
     public static ProEndpoints Production { get; } = new(
-        new Uri("https://tsudev.com/oidc/auth"),
-        new Uri("https://tsudev.com/oidc/token"),
-        new Uri("https://tsudev.com/oidc/token/revocation"),
+        new Uri(ProContract.Issuer + "/auth"),
+        new Uri(ProContract.Issuer + "/token"),
+        new Uri(ProContract.Issuer + "/token/revocation"),
         new Uri(ProContract.JwksUrl),
         new Uri(ProContract.EntitlementsUrl));
 }

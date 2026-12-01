@@ -34,7 +34,7 @@ tự đổi theo hệ thống); favicon.ico/PNG dự phòng, icon ứng dụng, 
 | `app/icon-{16..512}.png` | Nguồn cho tài liệu, danh bạ tsudev.com/apps |
 | `app/wizard-large-WxH.bmp` (5 cỡ) | `WizardImageFile` - trang chào/kết thúc của bộ cài |
 | `app/wizard-small-NxN.bmp` (4 cỡ) | `WizardSmallImageFile` - góc trên các trang bộ cài |
-| `website/public/` (favicon, PWA, apple-touch, og-image, logo `<picture>`) | swico.tsudev.com |
+| `website/public/` (favicon, PWA, apple-touch, og-image, logo `<picture>`) | swico.tsumind.com |
 | `report/favicon-32.png` (trùng byte `website/public/favicon-32x32.png`), `report/logo-swico-72.png`, `report/logo-tsumind-56.png` | Nhúng vào assembly (`TsuMind.Audit.Core.csproj`) ⇒ data URI trong báo cáo HTML: favicon tab, logo đầu trang (ô 36px), biểu tượng TsuMIND ở khối hệ sinh thái chân trang (ô 28px) - giống header/footer website |
 
 Ảnh trình thuật sĩ là BMP 24-bit trộn sẵn nền trắng (mọi bản Inno 6.x đọc được); dãy cỡ phủ bảng cỡ của Inno trước

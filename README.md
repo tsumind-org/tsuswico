@@ -16,7 +16,7 @@ khoản; khi chưa đăng nhập, kết nối mạng duy nhất là kiểm tra p
 
 [English](README.en.md) · **Tiếng Việt**
 
-**Trang sản phẩm:** [swico.tsudev.com](https://swico.tsudev.com) - tải về, hướng
+**Trang sản phẩm:** [swico.tsumind.com](https://swico.tsumind.com) - tải về, hướng
 dẫn, báo cáo mẫu xem trực tiếp trên trình duyệt.
 
 [![CI](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsuswico/actions/workflows/ci.yml)
@@ -31,7 +31,7 @@ dẫn, báo cáo mẫu xem trực tiếp trên trình duyệt.
 </p>
 
 *Ảnh chụp báo cáo do chương trình sinh ra trên hai máy giả lập (`tools/demo-report`) - không có dữ liệu máy thật.
-[Xem báo cáo mẫu trực tiếp](https://swico.tsudev.com/bao-cao-mau/).*
+[Xem báo cáo mẫu trực tiếp](https://swico.tsumind.com/bao-cao-mau/).*
 
 > **Báo cáo do công cụ tạo ra là dữ liệu kỹ thuật để tham khảo, không phải kết
 > luận pháp lý.** Xem [`EULA.txt`](EULA.txt) mục 3 trước khi dùng kết quả vào

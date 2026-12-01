@@ -4,7 +4,7 @@ namespace TsuMind.Audit.Tests;
 
 /// <summary>
 /// Muc 9c cua bo test cu: thuong hieu trong bao cao HTML. Tu 20/11/2026 bao cao dung CUNG
-/// anh voi website swico.tsudev.com (assets/brand/report/, sinh boi brand-assets.mjs):
+/// anh voi website swico.tsumind.com (assets/brand/report/, sinh boi brand-assets.mjs):
 /// favicon san pham, dau trang = logo san pham, chan trang = bieu tuong TsuMIND (khoi he sinh thai).
 /// </summary>
 public class BrandingTests
@@ -54,7 +54,7 @@ public class BrandingTests
     public void Dau_trang_la_logo_san_pham_lien_ket_trang_san_pham()
     {
         var hero = Html[Html.IndexOf("<header class=\"hero\">", StringComparison.Ordinal)..Html.IndexOf("</header>", StringComparison.Ordinal)];
-        Assert.Contains("href=\"https://swico.tsudev.com\"", hero, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://swico.tsumind.com\"", hero, StringComparison.Ordinal);
         Assert.Contains("<span class=\"brand-logo logo-sp\" aria-hidden=\"true\">", hero, StringComparison.Ordinal);
         Assert.Contains(".logo-sp{background-image:url(\"" + HtmlReportRenderer.ProductLogoDataUri + "\")}", Html, StringComparison.Ordinal);
         Assert.Contains(">Tsu<span class=\"brand-sp\">Swico</span>", hero, StringComparison.Ordinal);

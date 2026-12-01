@@ -10,15 +10,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KHO_GOI, SITE } from '../src/lib/ten-mien.mjs';
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GOC = join(WEB, '..');
 const OUT = join(WEB, 'src', 'data', 'cai-bang-lenh.json');
-const SITE = 'https://swico.tsudev.com';
 // Khớp FINGERPRINT trong tsumind/scripts/pkg-catalog-sync.js - không tin vân tay tải về.
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
-  pkg: 'https://pkg.tsudev.com/catalog.json',
+  pkg: `${KHO_GOI}/catalog.json`,
   scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
   brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
@@ -85,7 +85,7 @@ for (const p of pkg.goi) {
     linux.push({
       kenh: k === 'apt' ? 'APT (Debian, Ubuntu)' : 'DNF (Fedora, RHEL)',
       lenh: [...(pkg.cat.setup?.[k] || []), p.install[k]],
-      nguon: 'https://pkg.tsudev.com',
+      nguon: KHO_GOI,
     });
   }
 }
