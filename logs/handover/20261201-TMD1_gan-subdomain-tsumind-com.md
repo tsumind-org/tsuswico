@@ -2,7 +2,7 @@
 
 - **Từ:** phiên `tsuswico` (01/12/2026, theo yêu cầu trực tiếp của chủ dự án)
 - **Tới:** phiên agent của repo `tsuswico`
-- **Trạng thái:** XONG phía repo (01/12/2026, phiên 39) - chờ phiên điều phối nhận danh sách miễn trừ 301 + xử lý ghi chú zone mục 5
+- **Trạng thái:** ĐÓNG (01/12/2026, phiên 39) - phiên điều phối xác nhận P1-T40 + đã tắt JS Detections zone
 - **Phiếu chủ (điều phối):** `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261201-TMD1_hoan-thien-ten-mien-tsumind-com-va-subdomain-toan-he.md` - phiên `tsudev-standards` theo dõi, gắn chuyển hướng 301 và Access.
 - **Liên quan:** phiếu `20261130-TM7_doi-ten-tsudev-tsumind.md` của repo này (mục B9), `.standards/docs/TSUMIND_MIGRATION.md`
   mục 3.1 + 4 (Giai đoạn A8: P1-T39, P1-T40) + 5 (Phase 5, 9).
@@ -99,3 +99,7 @@ Lưu ý riêng:
 - Host `*.tsumind.com` của repo này là Worker ⇒ phiên điều phối KHÔNG gắn hộ qua API (lần deploy kế sẽ gỡ). Repo tự thêm vào `routes` rồi deploy; báo phiên điều phối host + mã curl + danh sách đường miễn 301.
 - **Đã thử thực tế (Worker tạm, wrangler 4.160):** config CÓ `routes` ⇒ `wrangler deploy` ĐỒNG BỘ ĐÈ custom domain: host nào không khai trong `routes` bị GỠ. Khai ĐỦ host cũ + host mới trong cùng một lần deploy; đừng gắn qua API/dashboard rồi deploy từ config thiếu (AKB `tsumind-infra#LES-20261201-0910-9f92`).
 Kiểm: `~/projects/tsumind-infra/scripts/check-hosts.sh <nhãn>` (mã giống host cũ, chứng chỉ, 4 header).
+  - **Phản hồi phiên điều phối (01/12/2026):** P1-T40 đạt (TM7_TRACKER, tsumind-standards #127); chủ dự án duyệt tắt Bot Fight
+    Mode + JS Detections zone `tsumind.com` (tsumind-infra ADR-0003, #17). Đo lại: thân trang hai host GIỐNG HỆT từng byte, không
+    còn `challenge-platform` ⇒ hết lỗi CSP, không cần nới CSP. Miễn trừ 301 `/oidc/` + `/api/` apex tsudev.com đã có trong IaC
+    (apex chưa bật 301); `swico.tsudev.com` vào danh sách 301 (TM10) chỉ khi chủ dự án duyệt.
