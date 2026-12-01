@@ -1,5 +1,7 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> **Phiên 40 (01/12):** TM7b **B10 XONG phần trong repo** (ADR-0004): kênh cập nhật giữ GitHub Releases `tsumind-org/tsuswico` (KHÔNG feed `*.tsumind.com` khi SHA256SUMS chưa ký), không bản cầu nối riêng (AppId giữ); mẫu winget `tsumind.TsuSwico` (Publisher TsuMIND, Moniker `tsuswico`); README/WINGET.md cập nhật, lệnh công khai giữ `tsudev.SWICO` tới khi ID mới được gộp. Scoop: slug đúng, URL `tsumind-org` cả bucket ⇒ phiếu `scoop-bucket/logs/handover/20261201-B10S_*`. **Bước kế:** bản phát hành kế (👤 duyệt) ⇒ nộp `tsumind.TsuSwico` lên winget-pkgs; TM7b chỉ còn `id.tsumind.com` (chờ TM5).
+
 > **Phiên 39 (01/12):** TMD1 + TM7b B9 + email XONG. Worker `tsuswico` nhận `swico.tsumind.com` + `swico.tsudev.com` (script mới `scripts/deploy-website.sh`, `--kiem` chỉ đọc; token dự phòng `cloudflare.env` vì CHƯA có `tsuswico-cloudflare.env` - 👤 nên tạo token riêng: Workers Scripts:Edit + Workers Routes:Edit trên zone `tsumind.com`/`tsudev.com`). P1-T40 đạt. B9: một chỗ `Domains.cs` + `website/src/lib/ten-mien.mjs`; tên miền gốc `tsudev.com` còn lại có chủ đích (IdP/Pro chờ TM5, hệ sinh thái chờ TM10). Phiếu TMD1 ĐÓNG: điều phối xác nhận P1-T40, đã tắt JS Detections zone (đo lại: hai host giống hệt), miễn trừ 301 /oidc/ + /api/ đã có trong IaC. #106 gộp (`ccf1824`, CI 10/10), deploy từ `main` (version `8c20fa9a`, canonical `swico.tsumind.com`), homepage repo đổi. TM7b còn: B10 (updater/winget/Scoop), `id.tsumind.com` (TM5).
 
 > **Phiên 38 (01/12):** QU-2 ✅ (Inno nhận `26.12.0101.0`, CI run 46551643263). TM7b vẫn khoá: `swico.tsumind.com`, `tsumind.com`, `id.tsumind.com` chưa có DNS. Chủ dự án yêu cầu: đã phát phiếu TMD1 (tên miền `*.tsumind.com`) - phiếu chủ + TMD1b ở `tsudev-standards`, phiếu con ở 28 repo; phiếu của repo này `logs/handover/20261201-TMD1_gan-subdomain-tsumind-com.md` (gắn `swico.tsumind.com`, phiên điều phối có thể gắn hộ theo 6b - khi đó thêm route vào `website/wrangler.jsonc` TRƯỚC lần deploy kế, rồi làm B9). Token `tsumind-infra` đủ quyền (hạn 01/03/2027). **XK3 ĐÓNG** (chủ dự án xoá khoá Resend cũ; 2 khoá giữ lại kiểm 422 = còn hiệu lực). Thư `@tsumind.com` XONG (hạ tầng): Resend `tsumind.com` verified, khoá gửi `tsumind-sending`, Render `tsudev-backend` gửi từ `TsuMIND <no-reply@tsumind.com>` (chủ dự án thử Quên mật khẩu đạt), khoá cũ + token tạm đã thu hồi; mã tsudev đồng bộ qua phiếu `tsudev/logs/handover/20261201-TM10M_*`. **Bước kế (mở khoá TM7b):** phiên điều phối KHÔNG gắn hộ host Worker ⇒ repo này tự thêm `swico.tsumind.com` vào `routes` của `website/wrangler.jsonc` (khai ĐỦ host cũ + mới), deploy, báo phiên điều phối - xem ghi chú cuối phiếu TMD1; rồi B9.
@@ -26,7 +28,7 @@
 > **`docs/STATE.md` thắng**. File này chỉ trỏ tới đó, không chép lại nội dung
 > (`AGENTS.md` mục 1: mỗi tri thức ghi một lần duy nhất).
 
-- **Phiên gần nhất:** tsuswico-39 - 01/12/2026 (TMD1 + B9)
+- **Phiên gần nhất:** tsuswico-40 - 01/12/2026 (TM7b B10, ADR-0004)
 - **Bàn giao gần nhất:** `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (mục 7; việc kế: Phase TM7b khi mở khoá)
 
 ## Hàng đợi task (làm từ trên xuống)

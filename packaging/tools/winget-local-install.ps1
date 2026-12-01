@@ -2,7 +2,7 @@
     winget-local-install.ps1
     Cai TsuSwico bang winget NGAY BAY GIO, khong can cho Microsoft duyet.
 
-    Vi sao can script nay: "winget install tsudev.SWICO" chi chay duoc sau khi
+    Vi sao can script nay: "winget install tsumind.TsuSwico" chi chay duoc sau khi
     manifest duoc hop nhat vao kho cong dong microsoft/winget-pkgs - viec do can
     kiem thu tu dong va nguoi duyet, mat vai gio toi vai ngay.
 

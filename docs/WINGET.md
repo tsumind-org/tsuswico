@@ -1,6 +1,16 @@
 # Đưa TsuSwico lên winget
 
-## Vì sao `winget install tsudev.SWICO` chưa chạy được
+## ID gói: `tsumind.TsuSwico` (từ bản sau 26.11.2201) - ADR-0004
+
+| ID | Trạng thái |
+| --- | --- |
+| `tsumind.TsuSwico` | ID mới (D-16). Mẫu `packaging/winget/template/tsumind.TsuSwico.*`, thư mục kho `manifests/t/tsumind/TsuSwico/`. Nộp lần đầu ở bản phát hành kế |
+| `tsudev.SWICO` | ID cũ, dừng ở bản cuối được gộp (#486462 / #484563 / 26.8.18.2). Sau TM11 mở PR gỡ |
+
+Lệnh công khai (README, website, ghi chú Release) giữ `winget install --id tsudev.SWICO -e` **cho tới khi**
+`tsumind.TsuSwico` được gộp; gộp xong thì đổi cả ba nơi trong cùng một PR.
+
+## Vì sao `winget install tsumind.TsuSwico` chưa chạy được
 
 `winget` tìm gói trong **kho cộng đồng của Microsoft**
 (`microsoft/winget-pkgs`), **không** tìm trong repo của bạn.
@@ -16,7 +26,7 @@ Kiểm tra nhanh xem gói đã lên kho chưa:
 
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" \
-  https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tsudev/SWICO
+  https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tsumind/TsuSwico
 # 404 = chưa có · 200 = đã có
 ```
 
@@ -63,12 +73,12 @@ Hoặc làm tay:
 ```powershell
 winget settings --enable LocalManifestFiles
 # giải nén winget-manifest-<phiên-bản>.zip từ Releases
-winget validate --manifest .\manifests\t\tsudev\SWICO\<phiên-bản>
-winget install  --manifest .\manifests\t\tsudev\SWICO\<phiên-bản>
+winget validate --manifest .\manifests\t\tsumind\TsuSwico\<phiên-bản>
+winget install  --manifest .\manifests\t\tsumind\TsuSwico\<phiên-bản>
 ```
 
 > Khác biệt duy nhất so với kho công khai: người dùng phải bật một thiết lập và
-> chỉ ra thư mục manifest. Sau khi PR được hợp nhất, `winget install tsudev.SWICO`
+> chỉ ra thư mục manifest. Sau khi PR được hợp nhất, `winget install tsumind.TsuSwico`
 > sẽ chạy mà không cần gì thêm.
 
 ## Điều kiện trước khi nộp
@@ -93,7 +103,7 @@ winget install Microsoft.WingetCreate
 
 wingetcreate submit `
   --token <GitHub personal access token> `
-  packaging\winget-out\manifests\t\tsudev\SWICO\26.8.1901
+  packaging\winget-out\manifests\t\tsumind\TsuSwico\26.8.1901
 ```
 
 Công cụ tự fork `microsoft/winget-pkgs`, tạo nhánh và mở pull request.
@@ -102,15 +112,15 @@ Công cụ tự fork `microsoft/winget-pkgs`, tạo nhánh và mở pull request
 
 1. Fork `microsoft/winget-pkgs`.
 2. Chép thư mục manifest vào đúng đường dẫn
-   `manifests/t/tsudev/SWICO/<phiên-bản>/`.
+   `manifests/t/tsumind/TsuSwico/<phiên-bản>/`.
    Đường dẫn này **suy ra từ `PackageIdentifier`**, không được đặt tuỳ ý.
 3. Mở pull request.
 
 ### Kiểm tra trước khi nộp
 
 ```powershell
-winget validate --manifest packaging\winget-out\manifests\t\tsudev\SWICO\26.8.1901
-winget install --manifest packaging\winget-out\manifests\t\tsudev\SWICO\26.8.1901
+winget validate --manifest packaging\winget-out\manifests\t\tsumind\TsuSwico\26.8.1901
+winget install --manifest packaging\winget-out\manifests\t\tsumind\TsuSwico\26.8.1901
 ```
 
 Lệnh thứ hai cài **từ manifest cục bộ** - cách duy nhất kiểm chứng manifest đúng
@@ -135,7 +145,7 @@ curl.exe -sSL -o setup.exe <InstallerUrl>
 (Get-FileHash setup.exe -Algorithm SHA256).Hash
 ```
 
-### ⚠️ Thư mục phải là `tsudev/SWICO`, KHÔNG theo tên hiển thị
+### ⚠️ Thư mục suy từ `PackageIdentifier`, KHÔNG theo tên hiển thị (bài học từ ID cũ `tsudev/SWICO`)
 
 `winget-manifest-26.11.2001.zip` mang thư mục `manifests/t/tsudev/Tsu Swico/` (lần đổi tên ADR-0001 thay nhầm chuỗi
 trong `make-winget-manifest.py`). PR microsoft/winget-pkgs#484563 đã nộp vào đúng `manifests/t/tsudev/SWICO/`; từ bản
@@ -169,7 +179,7 @@ hoạt bản quyền), bot hiểu mã khác 0 là "ứng dụng chạy lỗi". K
 Bot của winget chạy kiểm thử tự động, thường mất vài giờ tới vài ngày. Khi xong:
 
 ```powershell
-winget install tsudev.SWICO
+winget install tsumind.TsuSwico
 ```
 
 Lúc đó **mới** cập nhật README và nội dung bản phát hành để giới thiệu lệnh này.
@@ -177,5 +187,5 @@ Lúc đó **mới** cập nhật README và nội dung bản phát hành để g
 ## Mỗi lần phát hành phiên bản mới
 
 Phải nộp manifest mới cho **từng phiên bản** - winget lưu lịch sử theo phiên bản,
-không tự cập nhật. `wingetcreate update tsudev.SWICO --version <mới> --urls <url>`
+không tự cập nhật. `wingetcreate update tsumind.TsuSwico --version <mới> --urls <url>`
 làm việc này gọn hơn là nộp lại từ đầu.

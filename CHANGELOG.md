@@ -13,6 +13,9 @@
   báo cáo HTML. Gói "TsuDEV Pro" và "tài khoản TsuDEV" giữ tên tới khi chuẩn sản phẩm đổi.
 - Thư mục/tệp kết quả quét mới: `tsumind-bao-cao-ra-quet-*`, `tsumind-ket-qua-ra-quet-*`, `tsumind-tong-hop.html`.
   Trang tổng hợp đọc đệ quy mọi `*.json`, nên thư mục kết quả tên cũ `tsudev-ket-qua-ra-quet-*` chép vào vẫn được gom.
+- Manifest winget sinh ra từ bản này mang mã gói mới **`tsumind.TsuSwico`** (ADR-0004). Mã cũ `tsudev.SWICO` dừng ở bản
+  cuối được kho winget gộp; cùng một bộ cài nên bản đã cài bằng mã nào cũng cập nhật được. Ứng dụng vẫn kiểm tra cập
+  nhật từ GitHub Releases `tsumind-org/tsuswico` như trước.
 - Trường `tool` trong JSON (`--json-only`, nhật ký `--log-file`) đổi thành `"TsuSwico"`. Kịch bản so khớp chuỗi cũ
   `"Tsu Swico"` cần cập nhật.
 - Bộ cài: cài đè xoá lối tắt tên cũ "Tsu Swico" (thư mục cài, AppId không đổi).

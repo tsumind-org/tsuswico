@@ -18,7 +18,7 @@ TEMPLATE_DIR = pathlib.Path("packaging/winget/template")
 
 
 def manifest_subdir(template_dir: pathlib.Path) -> pathlib.Path:
-    """`tsudev.SWICO` => `t/tsudev/SWICO` (quy tac cua microsoft/winget-pkgs)."""
+    """`tsumind.TsuSwico` => `t/tsumind/TsuSwico` (quy tac cua microsoft/winget-pkgs)."""
     ids = set()
     for tpl in template_dir.glob("*.yaml"):
         for line in tpl.read_text(encoding="utf-8").splitlines():
@@ -50,7 +50,7 @@ def main() -> int:
     # duoc dat tuy y: manifests/<chu-cai-dau>/<NhaPhatHanh>/<Goi>/<PhienBan>/
     # Doc PackageIdentifier tu template - KHONG viet cung ten san pham: ban
     # 26.11.2001 tung sinh "tsudev/Tsu Swico/" vi lan doi ten (ADR-0001) thay
-    # nham chuoi o day, trong khi dung phai la "tsudev/SWICO/".
+    # nham chuoi o day, trong khi dung phai la "tsudev/SWICO/" (ID cu, ADR-0004).
     out = pathlib.Path(a.out) / "manifests" / manifest_subdir(TEMPLATE_DIR) / a.version
     if out.exists():
         shutil.rmtree(out)
