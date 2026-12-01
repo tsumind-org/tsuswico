@@ -1,5 +1,7 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> **Phiên 38 (01/12):** QU-2 ✅ (Inno nhận `26.12.0101.0`, CI run 46551643263). TM7b vẫn khoá: `swico.tsumind.com`, `tsumind.com`, `id.tsumind.com` chưa có DNS. ⚠ XK3 còn MỞ.
+
 > **Phiên 37 (01/12):** PLAN đồng bộ thực tế - Phase 3b ✅ (repo đã PUBLIC), Phase 5b ✅ (mọi mục đã xong theo 3.5). Phase còn mở: TM7b (khoá: `swico.tsumind.com` vẫn không phản hồi lúc đo), Phase 7 ⛔ SignPath. ⚠ XK3 còn MỞ.
 
 > **Phiên 36 (01/12):** #93 PRO3 ĐÃ GỘP; Dependabot #88 (website) + #89 (actions) gộp sau rebase, CI xanh; phiếu D-19 `20261201-ACC1R` 2/3 (#99 allowlist; updater đã chỉ gọi `tsumind-org/tsuswico`) - mục 2.3 đo SAU bản phát hành kế. Phase TM7b vẫn khoá (`swico.tsumind.com` chưa phản hồi). ⚠ XK3 còn MỞ.
@@ -22,7 +24,7 @@
 > **`docs/STATE.md` thắng**. File này chỉ trỏ tới đó, không chép lại nội dung
 > (`AGENTS.md` mục 1: mỗi tri thức ghi một lần duy nhất).
 
-- **Phiên gần nhất:** tsuswico-37 - 01/12/2026 (đồng bộ PLAN 3b/5b)
+- **Phiên gần nhất:** tsuswico-38 - 01/12/2026 (QU-2 đạt)
 - **Bàn giao gần nhất:** `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (mục 7; việc kế: Phase TM7b khi mở khoá)
 
 ## Hàng đợi task (làm từ trên xuống)
@@ -32,7 +34,7 @@ Nguồn: `docs/STATE.md` mục 3. Ở đây chỉ ghi mã việc + trạng thái
 > **Việc làm được ngay, không cần ai** (thứ tự: phiếu `20261110-01` mục 1c): ~~`QU-7`~~ ✅, ~~`QU-STD-TABLE`~~ ✅, ~~`3.5`~~ ✅, ~~`QU-STD-BRAND`~~ ✅. Mọi việc
 > còn lại đều chặn ở người dùng hoặc bên ngoài - xem cột lý do.
 
-- [ ] **QU-2** 🔶 20/11/2026: release.yml (runner Windows) biên dịch Inno với `VersionInfoVersion=26.11.2001.0` THÀNH CÔNG. Còn ca ngày một chữ số (`26.12.0101.0`) - tự kiểm ở bản đầu tháng 12. Dòng cũ: Nhờ người dùng kiểm **Inno Setup** biên dịch được với
+- [x] **QU-2** ✅ 01/12/2026 (phiên 38): ca ngày một chữ số ĐẠT - nhánh tạm `VersionPrefix=26.12.0101`, CI run 46551643263 Smoke Windows: ISCC `Successful compile`, `tsuswico_26.12.0101_windows-x64-setup.exe` (VersionInfoVersion `26.12.0101.0`); nhánh tạm đã xoá. Dòng cũ: 🔶 20/11/2026: release.yml (runner Windows) biên dịch Inno với `VersionInfoVersion=26.11.2001.0` THÀNH CÔNG. Còn ca ngày một chữ số (`26.12.0101.0`) - tự kiểm ở bản đầu tháng 12. Dòng cũ: Nhờ người dùng kiểm **Inno Setup** biên dịch được với
       `VersionInfoVersion=26.9.0901` (ngày một chữ số) - mục **F7/F8** trong
       `docs/WINDOWS-VERIFICATION.md`. **Rủi ro kỹ thuật còn lại duy nhất** của
       việc đổi quy ước; phía .NET đã đo xong, phía Inno Setup thì chưa.
