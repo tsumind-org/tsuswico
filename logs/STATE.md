@@ -1,6 +1,8 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> **Phiên kế tiếp (01/12, phiên 36):** #93 PRO3 ĐÃ GỘP; Dependabot #88 (website) + #89 (actions) gộp sau rebase, CI xanh; phiếu D-19 `20261201-ACC1R` 2/3 (#99 allowlist; updater đã chỉ gọi `tsumind-org/tsuswico`) - mục 2.3 đo SAU bản phát hành kế. Phase TM7b vẫn khoá (`swico.tsumind.com` chưa phản hồi). ⚠ XK3 còn MỞ.
+> **Phiên 37 (01/12):** PLAN đồng bộ thực tế - Phase 3b ✅ (repo đã PUBLIC), Phase 5b ✅ (mọi mục đã xong theo 3.5). Phase còn mở: TM7b (khoá: `swico.tsumind.com` vẫn không phản hồi lúc đo), Phase 7 ⛔ SignPath. ⚠ XK3 còn MỞ.
+
+> **Phiên 36 (01/12):** #93 PRO3 ĐÃ GỘP; Dependabot #88 (website) + #89 (actions) gộp sau rebase, CI xanh; phiếu D-19 `20261201-ACC1R` 2/3 (#99 allowlist; updater đã chỉ gọi `tsumind-org/tsuswico`) - mục 2.3 đo SAU bản phát hành kế. Phase TM7b vẫn khoá (`swico.tsumind.com` chưa phản hồi). ⚠ XK3 còn MỞ.
 > (cần rebase lên main sau B8 nếu đỏ); Phase TM7b chờ điều kiện mở khoá. ⚠ XK3 còn MỞ.
 
 > **Trước đó:** đọc `logs/handover/20261123-01_av1-resend-chan.md` mục 2-3 (`v26.11.2201` đã phát hành; winget #484563 + #486462 chờ; AV1: thư DeepInstinct ĐÃ GỬI 23/11 (Resend team B); APEX 👤 tự nộp; đo lại VT sau 3-7 ngày).
@@ -20,7 +22,7 @@
 > **`docs/STATE.md` thắng**. File này chỉ trỏ tới đó, không chép lại nội dung
 > (`AGENTS.md` mục 1: mỗi tri thức ghi một lần duy nhất).
 
-- **Phiên gần nhất:** tsuswico-36 - 01/12/2026 (gộp #88 #89 #99; ACC1R 2/3)
+- **Phiên gần nhất:** tsuswico-37 - 01/12/2026 (đồng bộ PLAN 3b/5b)
 - **Bàn giao gần nhất:** `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (mục 7; việc kế: Phase TM7b khi mở khoá)
 
 ## Hàng đợi task (làm từ trên xuống)
