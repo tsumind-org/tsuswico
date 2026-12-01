@@ -1,6 +1,6 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> **Phiên 38 (01/12):** QU-2 ✅ (Inno nhận `26.12.0101.0`, CI run 46551643263). TM7b vẫn khoá: `swico.tsumind.com`, `tsumind.com`, `id.tsumind.com` chưa có DNS. ⚠ XK3 còn MỞ.
+> **Phiên 38 (01/12):** QU-2 ✅ (Inno nhận `26.12.0101.0`, CI run 46551643263). TM7b vẫn khoá: `swico.tsumind.com`, `tsumind.com`, `id.tsumind.com` chưa có DNS. Chủ dự án yêu cầu: đã phát phiếu TMD1 (tên miền `*.tsumind.com`) - phiếu chủ + TMD1b ở `tsudev-standards`, phiếu con ở 28 repo; phiếu của repo này `logs/handover/20261201-TMD1_gan-subdomain-tsumind-com.md` (gắn `swico.tsumind.com`, phiên điều phối có thể gắn hộ theo 6b - khi đó thêm route vào `website/wrangler.jsonc` TRƯỚC lần deploy kế, rồi làm B9). Token `tsumind-infra` đủ quyền (hạn 01/03/2027). ⚠ XK3 còn MỞ.
 
 > **Phiên 37 (01/12):** PLAN đồng bộ thực tế - Phase 3b ✅ (repo đã PUBLIC), Phase 5b ✅ (mọi mục đã xong theo 3.5). Phase còn mở: TM7b (khoá: `swico.tsumind.com` vẫn không phản hồi lúc đo), Phase 7 ⛔ SignPath. ⚠ XK3 còn MỞ.
 
