@@ -67,16 +67,19 @@ cd website
 npm run deploy
 cd ..
 
-# Đo sau deploy: mọi host phải trả 200 (chứng chỉ mới có thể cần vài phút).
+# Đo sau deploy (chứng chỉ mới có thể cần vài phút). Host chính (routes đầu tiên) phải trả 200; host cũ được phép
+# 301/308 về đúng host chính (quy tắc chuyển hướng ở zone cũ, TSUMIND_MIGRATION A9: tên miền cũ chỉ còn 301).
+CHINH=${HOSTS[0]}
 LOI=0
 for h in "${HOSTS[@]}"; do
-  ma=000
+  ma=000; dich=""
   for _ in $(seq 1 20); do
-    ma=$(curl -s -o /dev/null -w '%{http_code}' "https://$h/") || ma=000
+    read -r ma dich < <(curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "https://$h/") || ma=000
     [[ "$ma" == 200 ]] && break
+    [[ "$h" != "$CHINH" && ( "$ma" == 301 || "$ma" == 308 ) && "$dich" == "https://$CHINH/" ]] && break
     sleep 15
   done
-  echo "  $h -> $ma"
-  [[ "$ma" == 200 ]] || LOI=1
+  echo "  $h -> $ma${dich:+ -> $dich}"
+  [[ "$ma" == 200 || ( "$h" != "$CHINH" && "$dich" == "https://$CHINH/" ) ]] || LOI=1
 done
 exit "$LOI"
