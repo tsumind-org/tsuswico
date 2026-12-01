@@ -60,7 +60,7 @@
 - ✅ Repo `github.com/tsudev-tsudev/swico` - **private**, 9 commit
 - ✅ Trỏ toàn bộ URL điền tạm về kho thật (19 lần, 8 file)
 - ✅ **CI xanh cả hai job**, gồm smoke test trên Windows runner
-- ⬜ Chuyển sang **public** - chờ sẵn sàng nộp SignPath
+- ✅ Chuyển sang **public** - đo 01/12/2026: `tsumind-org/tsuswico` visibility PUBLIC
 
 ## Phase 5a - Tách luật phát hiện ✅
 
@@ -96,18 +96,18 @@ và tự chạy thử được. Kịch bản đầy đủ: `docs/WINDOWS-VERIFIC
 - ⛔ F: kiểm tra installer (cài, gỡ, cài đè, `/VERYSILENT`)
 - ⛔ G: kiểm tra phần mềm diệt virus + nộp VirusTotal
 
-## Phase 5b - Chuẩn hoá chất lượng mã còn lại 🔄
+## Phase 5b - Chuẩn hoá chất lượng mã còn lại ✅
 
 Làm khi đã có kết quả từ Phase 4 - sửa theo dữ liệu thật, không theo phỏng đoán.
 
 - ✅ Dọn sạch 27 cảnh báo CA - trong đó CA1305 ở `FileNaming` là **lỗi thật**
 - ✅ `.editorconfig` + bật `TreatWarningsAsErrors`
-- ⬜ Chuyển bộ test tự chế sang **xUnit** - báo lỗi tử tế, chạy song song
+- ✅ Chuyển bộ test tự chế sang **xUnit** (S006, `docs/STATE.md` mục 3.5-1) - báo lỗi tử tế, chạy song song
       (nay đã 197 ca trong MỘT file top-level statements - quá nhiều)
-- ⬜ Tách file gộp nhiều class thành file riêng
-- ⬜ Logging có cấu trúc thay `Console.WriteLine` rải rác
+- ✅ Tách file gộp nhiều class thành file riêng (16/11/2026: 2 tệp gộp → 12 tệp, mỗi tệp một kiểu)
+- ✅ Logging có cấu trúc (#45, `--log-file` JSON Lines)
 - ✅ Thêm `--version` và `--rules`; sửa `--help` còn sót tên cũ
-- ⬜ Cân nhắc `--json-only`
+- ✅ `--json-only` (#37, 20/11/2026)
 - ⚠️ **NativeAOT - cân nhắc lại, rủi ro cao.** Cắt tỉa đã được thử và **PHẢI BỎ**
       vì làm mất dữ liệu WMI âm thầm; NativeAOT gần như chắc chắn hỏng cùng lý do
       (WMI qua COM + phản chiếu). Nếu thử, **bắt buộc** dùng cách đối chiếu hai
@@ -209,7 +209,7 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 
 - ⛔ **Nộp hồ sơ SignPath Foundation** - duyệt mất vài ngày tới vài tuần,
       **nộp càng sớm càng tốt**, làm việc khác trong lúc chờ
-- ⛔ Đưa repo lên GitHub công khai (điều kiện bắt buộc của SignPath)
+- ✅ Đưa repo lên GitHub công khai (điều kiện bắt buộc của SignPath) - đã PUBLIC, đo 01/12/2026
 - ⛔ Bật xác thực đa yếu tố cho GitHub và SignPath (điều kiện bắt buộc)
 - ⬜ Cấu hình secret `SIGNPATH_API_TOKEN` + variable `SIGNPATH_ORGANIZATION_ID`
 - ⬜ Phát hành thử `v3.0.0-rc1`, kiểm tra toàn bộ pipeline
