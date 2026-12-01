@@ -1,4 +1,4 @@
-/* Giao diện swico.tsudev.com - lớp nền chung `.standards/tokens/tokens.css` + bản sắc TsuSwico `.standards/tokens/products.css`
+/* Giao diện swico.tsumind.com - lớp nền chung `.standards/tokens/tokens.css` + bản sắc TsuSwico `.standards/tokens/products.css`
    (`<html data-product="swico">`: hổ phách hue 68, bo góc `sac`, tiêu đề Space Grotesk - tsumind-standards v5.0.0
    DESIGN_SYSTEM mục 1.2). Repo này KHÔNG tự khai mã màu hay bán kính bo góc. Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), xanh chỉ ở điểm nhấn, không chuyển động nền.
@@ -238,7 +238,7 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
   .dau-trang nav { order: 3; flex-basis: 100%; margin-left: 0; padding-bottom: 0.5rem; }
 }
 
-/* Riêng swico.tsudev.com */
+/* Riêng swico.tsumind.com */
 .thuong-hieu__sp { color: var(--text-link); }
 .dem { color: var(--text-muted); font-weight: 400; font-size: 0.9em; }
 .the-chu { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.5rem 0 1rem; }

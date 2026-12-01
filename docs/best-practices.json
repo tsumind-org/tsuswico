@@ -1,7 +1,7 @@
 {
   "fields": {
     "name": "TsuSwico",
-    "homepage_url": "https://swico.tsudev.com"
+    "homepage_url": "https://swico.tsumind.com"
   },
   "criteria": {
     "description_good": [
@@ -42,7 +42,7 @@
     ],
     "sites_https": [
       "Met",
-      "Project site https://swico.tsudev.com and the GitHub repository/releases are HTTPS only."
+      "Project site https://swico.tsumind.com and the GitHub repository/releases are HTTPS only."
     ],
     "discussion": [
       "Met",

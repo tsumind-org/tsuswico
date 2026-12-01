@@ -1,9 +1,11 @@
-// swico.tsudev.com: Cloudflare Workers Static Assets (gói miễn phí), chỉ phục vụ tệp tĩnh trong dist/ - không có mã
+// swico.tsumind.com (+ swico.tsudev.com cũ, TMNC-EXCEPTION): Cloudflare Workers Static Assets (gói miễn phí), chỉ phục vụ tệp tĩnh trong dist/ - không có mã
 // Worker nào chạy. Chọn Workers thay vì Pages vì Custom Domain của Workers tự tạo bản ghi DNS + chứng chỉ trong zone
 // tsudev.com cùng tài khoản (Pages cần thêm CNAME bằng tay). public/_headers vẫn áp dụng như trên Pages.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tsuswico",
+  // Ghim tài khoản: token của tài khoản khác thì wrangler báo lỗi thay vì ghi nhầm (scripts/deploy-website.sh kiểm thêm).
+  "account_id": "9541f44e84433a32b013ec31bae14848",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
@@ -12,5 +14,10 @@
   },
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "swico.tsudev.com", "custom_domain": true }]
+  // `wrangler deploy` ĐỒNG BỘ ĐÈ custom domain: host nào không khai ở đây bị GỠ ⇒ luôn khai ĐỦ host cũ + mới
+  // (phiếu TMD1). Host cũ giữ song song tới TM11.
+  "routes": [
+    { "pattern": "swico.tsumind.com", "custom_domain": true },
+    { "pattern": "swico.tsudev.com", "custom_domain": true } // TMNC-EXCEPTION: host cũ giữ tới TM11
+  ]
 }

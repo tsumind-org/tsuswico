@@ -153,6 +153,12 @@ Phân loại repo: **sản phẩm**.
   - Ngoại lệ TẠM chờ `.standards` đổi: `TsuDEV Pro` (PRODUCT_POLICY 7.5/7.6), `tài khoản TsuDEV` (AUTH_AND_ACCOUNT), câu định vị
     3.7.3 "Ứng dụng TsuDEV miễn phí" (PRO3 #93), `tsudev-theme` (ECOSYSTEM_IDENTITY).
   - Phần chờ (Phase TM7b `docs/PLAN.md`): B9 `*.tsumind.com`, B10 updater/winget `tsumind.TsuSwico`/Scoop, email, `id.tsumind.com`.
+- 01/12/2026 - tsuswico-39: **B9 XONG + email XONG** (phiếu TMD1 mục 5). `swico.tsumind.com` 200 (Worker custom domain, host cũ
+  giữ song song), một chỗ cấu hình: `src/TsuMind.Audit.Core/Domains.cs` + `website/src/lib/ten-mien.mjs`; canonical/og:url/
+  sitemap/robots/security.txt, link báo cáo/README/bộ cài/winget template/brand sang host mới. Giữ có chủ đích (TMNC-EXCEPTION):
+  tên miền gốc `tsudev.com` cho IdP/Pro (PRODUCT_POLICY 7.4, chờ TM5) và hệ sinh thái (ECOSYSTEM_IDENTITY 4.4, chờ TM10);
+  `pkg.tsudev.com` (chưa có `pkg.tsumind.com`). Allowlist siết: chỉ cho qua tên miền gốc. Email: không còn địa chỉ `@tsudev.com`
+  trong mã/tài liệu hiện hành. Còn chờ: B10, `id.tsumind.com` (TM5).
 
 ---
 

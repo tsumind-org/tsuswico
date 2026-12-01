@@ -200,9 +200,12 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 
 ## Phase TM7b - Phần chờ của TM7
 
-- [ ] B9 URL `*.tsumind.com` một chỗ cấu hình - bật khi `curl -sI https://swico.tsumind.com` = 200 (TM4 + TM6)
+- [x] B9 URL `*.tsumind.com` một chỗ cấu hình ✅ 01/12/2026 (phiên 39): Worker nhận `swico.tsumind.com` + `swico.tsudev.com`
+      (`scripts/deploy-website.sh`, token dự án, P1-T40 đạt); một chỗ: `Domains.cs` + `website/src/lib/ten-mien.mjs`. Tên
+      miền gốc `tsudev.com` còn lại có chủ đích: IdP/Pro (PRODUCT_POLICY 7.4, chờ TM5), hệ sinh thái (ECOSYSTEM_IDENTITY 4.4, chờ TM10)
 - [ ] B10 updater/kênh mới + winget `tsumind.TsuSwico` + Scoop rename - sau B8 + B9
-- [ ] Email `@tsumind.com` - khi TM10 xong
+- [x] Email `@tsumind.com` ✅ 01/12/2026: mã/tài liệu hiện hành không có địa chỉ `@tsudev.com` (chỉ nhật ký lịch sử); thư
+      hệ thống gửi từ `no-reply@tsumind.com` ở backend tsudev (phiên 38)
 - [ ] Đăng nhập `id.tsumind.com` - khi TM5 xong
 
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**

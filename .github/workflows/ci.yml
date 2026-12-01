@@ -58,7 +58,7 @@ jobs:
           echo "VersionPrefix = $v"
           dotnet run --project tests/unittests -c Release --no-build -- --validate-release-name "$v"
 
-  # Trang swico.tsudev.com doc README, PRIVACY, bo luat... luc build: sua cac tep
+  # Trang swico.tsumind.com doc README, PRIVACY, bo luat... luc build: sua cac tep
   # do ma lam gay trang (mat muc README, lien ket noi bo gay, mo ta sai do dai)
   # thi bat o day, khong doi toi luc deploy.
   website:

@@ -6,9 +6,9 @@ namespace TsuMind.Audit.Core.Pro;
 /// </summary>
 public static class ProContract
 {
-    public const string Issuer = "https://tsudev.com/oidc";
-    public const string JwksUrl = "https://tsudev.com/oidc/jwks";
-    public const string EntitlementsUrl = "https://tsudev.com/api/me/entitlements";
+    public const string Issuer = Domains.Account + "/oidc";
+    public const string JwksUrl = Issuer + "/jwks";
+    public const string EntitlementsUrl = Domains.Account + "/api/me/entitlements";
 
     /// <summary>
     /// Client OIDC native cua TsuSwico tren tsudev.com (tsudev#339, OWNER chen 20/11/2026). Cung la
@@ -49,5 +49,5 @@ public static class ProContract
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "tsudev", "tsuswico"); // TMNC-EXCEPTION: cho cu, doc de chuyen (TM11 go)
 
     /// <summary>Trang Pro cho ban ngoai cua hang (muc 7.3 "Kenh").</summary>
-    public static string ProUrl(string clientId) => "https://tsudev.com/pro?app=" + Uri.EscapeDataString(clientId);
+    public static string ProUrl(string clientId) => Domains.Account + "/pro?app=" + Uri.EscapeDataString(clientId);
 }

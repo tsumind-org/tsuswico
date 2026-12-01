@@ -1,4 +1,5 @@
 using System.Runtime.Versioning;
+using TsuMind.Audit.Core;
 using TsuMind.Audit.Core.Cli;
 using TsuMind.Audit.Core.Localization;
 using TsuMind.Audit.Core.Pro;
@@ -235,8 +236,8 @@ public static partial class Program
         "Tôi hiểu TsuDEV Pro là gói dịch vụ trả phí không bắt buộc, có thời hạn 1 năm và không tự gia hạn.",
         "I understand TsuDEV Pro is an optional paid plan that lasts 1 year and does not renew automatically.");
 
-    private const string PaymentPolicyUrl = "https://tsudev.com/chinh-sach-thanh-toan";
-    private const string TermsUrl = "https://tsudev.com/terms";
+    private const string PaymentPolicyUrl = Domains.Account + "/chinh-sach-thanh-toan";
+    private const string TermsUrl = Domains.Account + "/terms";
 
     /// <summary>ADR-0002 muc 2.6: nhan chu theo <c>badge</c> cua JWS; khong tu ve huy hieu.</summary>
     private static string? BadgeLabel(string badge) => badge switch
