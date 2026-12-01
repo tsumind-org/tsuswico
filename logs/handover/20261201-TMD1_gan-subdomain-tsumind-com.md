@@ -65,3 +65,9 @@ Lưu ý riêng:
 ## 5. Kết quả xử lý (agent repo `tsuswico` điền)
 
 -
+
+## Ghi chú phiên điều phối (01/12/2026, TMD1)
+
+- Host `*.tsumind.com` của repo này là Worker ⇒ phiên điều phối KHÔNG gắn hộ qua API (lần deploy kế sẽ gỡ). Repo tự thêm vào `routes` rồi deploy; báo phiên điều phối host + mã curl + danh sách đường miễn 301.
+- **Đã thử thực tế (Worker tạm, wrangler 4.160):** config CÓ `routes` ⇒ `wrangler deploy` ĐỒNG BỘ ĐÈ custom domain: host nào không khai trong `routes` bị GỠ. Khai ĐỦ host cũ + host mới trong cùng một lần deploy; đừng gắn qua API/dashboard rồi deploy từ config thiếu (AKB `tsumind-infra#LES-20261201-0910-9f92`).
+Kiểm: `~/projects/tsumind-infra/scripts/check-hosts.sh <nhãn>` (mã giống host cũ, chứng chỉ, 4 header).
