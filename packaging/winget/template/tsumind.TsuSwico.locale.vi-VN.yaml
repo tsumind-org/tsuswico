@@ -1,19 +1,19 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
-PackageIdentifier: tsudev.SWICO
+PackageIdentifier: tsumind.TsuSwico
 PackageVersion: {{VERSION}}
 PackageLocale: vi-VN
-Publisher: tsudev
-PublisherUrl: https://tsudev.com
+Publisher: TsuMIND
+PublisherUrl: https://tsumind.com
 PublisherSupportUrl: https://github.com/tsumind-org/tsuswico/issues
-PackageName: Tsu Swico
+PackageName: TsuSwico
 PackageUrl: https://swico.tsumind.com
 License: Apache-2.0
 LicenseUrl: https://github.com/tsumind-org/tsuswico/blob/main/LICENSE
-Copyright: Copyright (c) 2026 tsudev
+Copyright: Copyright (c) 2026 TsuMIND
 CopyrightUrl: https://github.com/tsumind-org/tsuswico/blob/main/NOTICE
 ShortDescription: Kiểm tra bản quyền Windows và thu thập cấu hình phần cứng
 Description: |-
-  Tsu Swico kiểm tra tình trạng kích hoạt bản quyền Windows và Office, thu
+  TsuSwico kiểm tra tình trạng kích hoạt bản quyền Windows và Office, thu
   thập cấu hình phần cứng, và rà soát các dấu hiệu kích hoạt bất thường trên máy.
 
   Kết quả xuất ra bốn định dạng cùng lúc: HTML để đọc, JSON để tích hợp, XLSX và
@@ -24,7 +24,7 @@ Description: |-
   duy nhất là kiểm tra phiên bản mới, tắt được bằng --no-update-check.
 
   Lưu ý: báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết luận pháp lý.
-Moniker: swico
+Moniker: tsuswico
 Tags:
   - audit
   - hardware

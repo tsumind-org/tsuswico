@@ -131,8 +131,9 @@ scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsuswico                # bản portable
 ```
 
-Mã gói winget `tsudev.SWICO` giữ nguyên sau khi đổi tên sản phẩm thành TsuSwico (đổi mã là tạo gói mới, người đã
-cài sẽ không nhận bản cập nhật). Trình quản lý gói tự kiểm SHA-256 trước khi cài.
+Mã gói winget đang chuyển sang `tsumind.TsuSwico` (ADR-0004): lệnh trên dùng mã cũ `tsudev.SWICO` cho tới khi mã mới
+được kho winget duyệt; bản đã cài bằng mã nào cũng cùng một bộ cài nên không hỏng. Trình quản lý gói tự kiểm SHA-256
+trước khi cài.
 
 ## Cách dùng
 

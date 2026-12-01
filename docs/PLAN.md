@@ -203,7 +203,12 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [x] B9 URL `*.tsumind.com` một chỗ cấu hình ✅ 01/12/2026 (phiên 39): Worker nhận `swico.tsumind.com` + `swico.tsudev.com`
       (`scripts/deploy-website.sh`, token dự án, P1-T40 đạt); một chỗ: `Domains.cs` + `website/src/lib/ten-mien.mjs`. Tên
       miền gốc `tsudev.com` còn lại có chủ đích: IdP/Pro (PRODUCT_POLICY 7.4, chờ TM5), hệ sinh thái (ECOSYSTEM_IDENTITY 4.4, chờ TM10)
-- [ ] B10 updater/kênh mới + winget `tsumind.TsuSwico` + Scoop rename - sau B8 + B9
+- [x] B10 updater/kênh mới + winget `tsumind.TsuSwico` + Scoop rename ✅ 01/12/2026 (phiên 40, ADR-0004): kênh cập nhật
+      GIỮ GitHub Releases `tsumind-org/tsuswico` (không thêm feed `*.tsumind.com` khi SHA256SUMS chưa ký - thêm điểm tin
+      cậy không thêm xác minh), không cần bản cầu nối riêng (AppId giữ, chuyển hướng GitHub); mẫu winget sang
+      `tsumind.TsuSwico` (`manifests/t/tsumind/TsuSwico/`); Scoop slug `tsuswico` đã đúng - URL `tsumind-org` trong bucket
+      giao phiếu `scoop-bucket/logs/handover/20261201-B10S_*`. Ngoài repo, gắn với bản phát hành kế (👤 duyệt): nộp
+      `tsumind.TsuSwico` lên winget-pkgs; gộp xong thì đổi lệnh `tsudev.SWICO` ở README/website/release.yml
 - [x] Email `@tsumind.com` ✅ 01/12/2026: mã/tài liệu hiện hành không có địa chỉ `@tsudev.com` (chỉ nhật ký lịch sử); thư
       hệ thống gửi từ `no-reply@tsumind.com` ở backend tsudev (phiên 38)
 - [ ] Đăng nhập `id.tsumind.com` - khi TM5 xong

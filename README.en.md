@@ -41,7 +41,8 @@ scoop install tsudev/tsuswico                # portable
 
 Or download from [Releases](https://github.com/tsumind-org/tsuswico/releases): the installer
 (`tsuswico_<version>_windows-x64-setup.exe`), the portable zip, or the bare `swico.exe`. All three contain the same program.
-The winget id `tsudev.SWICO` is kept after the rename to TsuSwico so existing installs keep receiving updates.
+The winget id is moving to `tsumind.TsuSwico` (ADR-0004): the command above uses the old id `tsudev.SWICO` until the new
+id is accepted by the winget repository; both ids install the same installer, so existing installs keep working.
 
 ### Verify downloads
 

@@ -50,7 +50,5 @@
 ^website/public/\.well-known/security\.txt:[0-9]*:Canonical: https://swico\.tsudev\.com/
 # B10 gói: winget tsudev.SWICO (manifest + thư mục tsudev/SWICO trong winget-pkgs)
 ^[^:]*:[0-9]*:.*tsudev[./\\]SWICO
-# B10 gói: mẫu manifest winget của ID cũ tsudev.SWICO (Publisher, PackageName) - đổi cùng ID mới tsumind.TsuSwico
-^packaging/winget/template/tsudev\.SWICO\.
 # B10 gói: Scoop bucket tên tsudev (scoop bucket add tsudev / scoop install tsudev/tsuswico)
 ^[^:]*:[0-9]*:.*scoop \(install\|bucket add\) tsudev
