@@ -260,7 +260,7 @@ jobs:
             packaging/output/SHA256SUMS.txt
 
       - name: Tao GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           # Phai chi RO tag. Khi chay bang workflow_dispatch, github.ref la
           # "refs/heads/main" chu khong phai mot tag, va action se di tim release
