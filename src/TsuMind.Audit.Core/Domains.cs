@@ -14,10 +14,4 @@ public static class Domains
     /// khi TM10 bat chuyen huong.
     /// </summary>
     public const string Ecosystem = "https://tsudev.com"; // TMNC-EXCEPTION: ECOSYSTEM_IDENTITY 4.4, cho TM10
-
-    /// <summary>
-    /// Tai khoan / OIDC / Pro / thanh toan: PRODUCT_POLICY 7.4 + AUTH_AND_ACCOUNT 14.3 (v10.7.0) ghi cung tsudev.com -
-    /// doi cung issuer o TM5 (id.tsumind.com), KHONG doi rieng (token cu se khong con khop issuer).
-    /// </summary>
-    public const string Account = "https://tsudev.com"; // TMNC-EXCEPTION: issuer OIDC, cho TM5
 }

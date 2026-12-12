@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0099
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/tsuswico`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XONG (12/12/2026, Phase GP1, PR feat/gp1-go-pro)
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 
@@ -54,6 +54,10 @@ app khác) qua modal xác nhận + danh sách trắng URL ghim trong mã. Không
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: đồng bộ bộ quy ước 13.87.0 (SQ1, #121); gỡ `Core/Pro/*`, `Program.Pro.cs`, `ProAdapters.cs` (DPAPI), lệnh `login|logout|account`,
+  nhắc gia hạn, test Pro; tách `SystemBrowser` (chỉ mở tệp cục bộ, bỏ hàm mở URL); `PRIVACY`/`README` vi+en, `THREAT_MODEL` viết lại, ADR-0002 thay thế,
+  website (chỉ liên kết `tsumind.com/ung-ho?app=tsuswico`), CI bỏ bước tài khoản; test `LoiRaNgoaiAppTests` (mục 3.9: CLI không có lối mở URL ⇒ modal
+  + danh sách trắng `na`, nút Ủng hộ `na`). Phiếu `WEB-0033` gửi website chính. `git grep` tiêu chí mục 6 sạch (trừ ADR lịch sử/PLAN/CHANGELOG).
+- **Ngày**: 12/12/2026
+- **Ghi chú cho phiên gửi**: KHÔNG xoá dữ liệu Pro cục bộ ở lần chạy đầu (`MAY` bỏ: lệnh đăng nhập chỉ chạy tương tác, tệp cũ không còn được đọc/gửi;
+  `PRIVACY.md` hướng dẫn xoá tay). Tờ khai cửa hàng/Play: repo chưa lên cửa hàng.

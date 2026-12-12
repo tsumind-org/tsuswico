@@ -7,15 +7,12 @@ export const SAN_PHAM = 'TsuSwico';
 export const REPO = 'tsumind-org/tsuswico';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
-import { HE_SINH_THAI, SITE, SITE_CU, TAI_KHOAN } from './ten-mien.mjs';
+import { HE_SINH_THAI, SITE, SITE_CU, UNG_HO } from './ten-mien.mjs';
 
 export { HE_SINH_THAI, SITE };
-// Ủng hộ: một trang trung tâm của hệ sinh thái (phiếu 20261112-01/-02). Site này chỉ liên kết tới, KHÔNG chép số tài
-// khoản hay ảnh QR - sửa thông tin ủng hộ ở repo tsumind, mọi sản phẩm tự đúng theo.
-export const UNG_HO_URL = `${TAI_KHOAN}/ung-ho/`;
-// TsuDEV Pro (PRODUCT_POLICY 3.7, phiếu PRO3): gói tự nguyện ủng hộ tác giả, CHỈ tsudev.com nhận thanh toán - site này
-// chỉ liên kết `pro?app=<client_id>`, không tự nhận tiền, không logo Bộ Công Thương (tên miền chưa được duyệt).
-export const PRO_URL = `${TAI_KHOAN}/pro?app=tsuswico`;
+// Ủng hộ (PRODUCT_POLICY 3.7, GP1): chỉ liên kết tới trang trung tâm của hệ sinh thái, KHÔNG chép số tài khoản/ảnh QR,
+// không bán gì, không quyền lợi/huy hiệu đổi lấy tiền.
+export const UNG_HO_URL = UNG_HO;
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));

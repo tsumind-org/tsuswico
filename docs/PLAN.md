@@ -240,14 +240,14 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Kế hoạch huy hiệu` - phiếu riêng, KHÔNG làm trong SQ1.
 - Nghiệm thu: `.standards-version` = 13.87.0; CI xanh; `check-logo-nen.py` 0 vi phạm trong CI.
 
-## Phase GP1 - Gỡ TsuMIND Pro + modal trước khi ra ngoài app (HD-0099, ADR-0030)
+## Phase GP1 - Gỡ TsuMIND Pro + modal trước khi ra ngoài app (HD-0099, ADR-0030) ✅ (chờ PR gộp)
 
-- [ ] Gỡ `src/TsuMind.Audit.Core/Pro/*`, `Program.Pro.cs`, `ProAdapters.cs`, lệnh `login|logout|account`, nhắc gia hạn, test Pro
+- [x] Gỡ `src/TsuMind.Audit.Core/Pro/*`, `Program.Pro.cs`, `ProAdapters.cs`, lệnh `login|logout|account`, nhắc gia hạn, test Pro
       (giữ phần dùng chung còn cần: di trú thư mục trạng thái, mã cài đặt nếu updater dùng - kiểm trước khi xoá)
-- [ ] Lần chạy đầu bản mới xoá dữ liệu Pro cục bộ (DPAPI token) - `MAY`, quyết khi làm
-- [ ] Mục 3.9: mọi lối mở trình duyệt/URL qua xác nhận + danh sách trắng ghim trong mã; đủ ca test mẫu; nút Ủng hộ: CLI ⇒ `na` kèm lý do
-- [ ] Tài liệu: PRIVACY vi/en, README vi/en, THREAT_MODEL (bỏ giả mạo biên nhận, thêm URL ngoài danh sách trắng), ADR-0002 → thay thế
-- [ ] Website: bỏ khối Pro; Ủng hộ chỉ liên kết `tsumind.com/ung-ho?app=tsuswico`; phiếu `WEB`
+- [x] Lần chạy đầu bản mới xoá dữ liệu Pro cục bộ (DPAPI token) - `MAY`: BỎ (tệp cũ không còn được đọc; PRIVACY hướng dẫn xoá tay)
+- [x] Mục 3.9: mọi lối mở trình duyệt/URL qua xác nhận + danh sách trắng ghim trong mã; đủ ca test mẫu; nút Ủng hộ: CLI ⇒ `na` kèm lý do (CLI không có lối mở URL; test `LoiRaNgoaiAppTests`)
+- [x] Tài liệu: PRIVACY vi/en, README vi/en, THREAT_MODEL (bỏ giả mạo biên nhận, thêm URL ngoài danh sách trắng), ADR-0002 → thay thế
+- [x] Website: bỏ khối Pro; Ủng hộ chỉ liên kết `tsumind.com/ung-ho?app=tsuswico`; phiếu `WEB`
 - Nghiệm thu: tiêu chí mục 6 phiếu HD-0099 (`git grep` sạch), test modal/danh sách trắng xanh trong CI.
 
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**
