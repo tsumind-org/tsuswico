@@ -55,3 +55,13 @@ tách ra dùng chung, tên theo chuẩn ngôn ngữ (C# = `PascalCase`).
 ## 5. Bản đồ tài liệu đầy đủ
 
 [`docs/STATE.md`](STATE.md) mục 5.
+
+## Vị trí cài đặt và dữ liệu (INSTALL_LOCATIONS.md) - NGOẠI LỆ ĐANG XIN
+
+| Loại | Vị trí thật | Ghi chú |
+| --- | --- | --- |
+| Chương trình | `%ProgramFiles%\TsuSwico` (Inno Setup `PrivilegesRequired=admin`, theo máy) | **Cố ý KHÁC chuẩn** (luật 1 "cài theo người dùng"): `swico.exe` có `app.manifest` `requireAdministrator` (đọc bản quyền/Defender/DISM) và nạp bộ luật từ thư mục cạnh tệp chạy. Đặt tệp tự xin quyền quản trị vào thư mục người dùng ghi được = mã độc quyền thường thay tệp rồi chờ UAC (leo thang quyền). Giữ Program Files (chỉ quản trị viên ghi). Rà độc lập 12/12/2026; phiếu `XD` xin ngoại lệ gửi bộ quy ước |
+| Dữ liệu người dùng | Không có: báo cáo ghi vào thư mục người dùng tự chọn (`--output`, mặc định cạnh tệp chạy) | Gỡ cài đặt không đụng tới báo cáo |
+| Bộ đệm / nhật ký | Không có; nhật ký chỉ khi `--log-file` ở chỗ người dùng chỉ | - |
+
+Công cụ đóng gói: Inno Setup 6. Cổng `check-install-update.sh` sẽ TRƯỢT từ 23/12/2026 cho tới khi bộ quy ước chấp nhận ngoại lệ hoặc chủ dự án duyệt phương án khác.

@@ -1,6 +1,8 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> **Phiên 42b (12/12):** Phase **GP1 xong, chờ PR gộp** (HD-0099): gỡ Pro + lệnh tài khoản, `LoiRaNgoaiAppTests`, tài liệu/website/CI cập nhật; phiếu `WEB-0033` gửi website chính. **Bước kế:** hạn **23/12/2026** (`swico.iss` cài theo người dùng, `app-integrity.json`, `network-egress.json`, `check-install-update.sh`, `## Kế hoạch huy hiệu`) - mở Phase mới; PWA/`allowlist` đã gọn.
+> **Phiên 42c (12/12):** Phase **RI1 ⏸** - rà độc lập chặn bộ cài theo người dùng (exe `requireAdministrator` trong thư mục người dùng ghi được = leo thang quyền, 12.4) ⇒ GIỮ cài theo máy; đã làm `network-egress.json` + huy hiệu; phiếu `XD-0059` gửi bộ quy ước xin ngoại lệ (cổng cài đặt TRƯỢT từ 23/12/2026). **Bước kế:** RI2 cập nhật một chạm - 👤 chờ chủ dự án tạo khoá updater Ed25519; `version_raise` trước 31/12/2026 (👤 Environment `versions` + `TSU_VERSIONS_TOKEN`).
+
+> **Phiên 42b (12/12):** Phase **GP1 xong, #123 đã gộp** (HD-0099): gỡ Pro + lệnh tài khoản, `LoiRaNgoaiAppTests`, tài liệu/website/CI cập nhật; phiếu `WEB-0033` gửi website chính. **Bước kế:** hạn **23/12/2026** (`swico.iss` cài theo người dùng, `app-integrity.json`, `network-egress.json`, `check-install-update.sh`, `## Kế hoạch huy hiệu`) - mở Phase mới; PWA/`allowlist` đã gọn.
 
 > **Phiên 42 (12/12):** Phase **SQ1 xong, PR #121 đã gộp**: bộ quy ước 10.7.0 → **13.87.0** (cổng `check-standards.sh` đạt, 350 test, website build/a11y/theme đạt), bước CI `check-logo-nen` (LG5 ✅ trọn). **Bước kế:** Phase **GP1** (gỡ Pro, HD-0099) - làm trong ngữ cảnh mới; sau đó các lưu ý hạn **23/12/2026** (`swico.iss` cài theo người dùng, `app-integrity.json`, `network-egress.json`, huy hiệu).
 

@@ -8,6 +8,9 @@
 
 ### Thay đổi
 
+- **Gỡ TsuMIND Pro (GP1)**: bỏ tài khoản và các lệnh `swico login|logout|account`, nhắc gia hạn, DPAPI, mọi kết nối tới
+  `tsudev.com`. Kết nối mạng duy nhất còn lại là kiểm tra phiên bản mới. Dữ liệu cũ (`%LOCALAPPDATA%\TsuMIND\TsuSwico\`)
+  không còn được đọc/gửi, có thể xoá tay. Không có lối mở URL ra ngoài ứng dụng (có test canh).
 - **Đổi tên TsuDEV → TsuMIND (TM7)**: tên sản phẩm hiển thị viết liền **TsuSwico** (bộ cài, `--help`, báo cáo, trang
   web), nhà phát hành/bản quyền `TsuMIND`; khối "Thuộc hệ sinh thái TsuMIND" với logo TsuMIND ở chân trang website và
   báo cáo HTML. Gói "TsuDEV Pro" và "tài khoản TsuDEV" giữ tên tới khi chuẩn sản phẩm đổi.
