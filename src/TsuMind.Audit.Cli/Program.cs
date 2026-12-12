@@ -88,9 +88,6 @@ public static partial class Program
             return ExitFatal;
         }
 
-        // login/logout/account: khong quet, khong kiem tra cap nhat (ADR-0002 muc 2.3).
-        if (opts.Command != CliCommand.Scan) return RunAccountCommand(opts);
-
         // --json-only: stdout danh rieng cho tai lieu JSON. Moi dong thong bao,
         // tien trinh, canh bao di sang stderr - nho vay `swico --json-only > a.json`
         // luon ra mot tep JSON hop le, con nguoi van thay tien trinh tren man hinh.
@@ -105,11 +102,6 @@ public static partial class Program
         // day la mot cong doan rieng va de doc lai khi ra soat bao mat.
         var gate = CheckForUpdate(opts);
         if (gate is not null) return gate.Value;
-
-        // Nhac gia han Pro (PRODUCT_POLICY 7.6) - cung cho voi hop thoai cap nhat, TRUOC khi quet.
-        // --silent/--json-only (RMM/GPO, khong ai xem) MUST NOT hien; chua dang nhap
-        // thi ShowProRenewal tra ve ngay, khong mang, khong tep.
-        if (!opts.Silent && !opts.JsonOnly) ShowProRenewal();
 
         using var cancel = new CancellationTokenSource();
         using var progress = new ConsoleProgressReporter();
