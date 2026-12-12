@@ -233,7 +233,9 @@ nào đỏ - chỉ có người ngồi trước màn hình mới thấy.
 
 ---
 
-## P. Tài khoản TsuDEV - `swico login` / `account` / `logout` (PRO1 P3)
+## P. (Lịch sử) Tài khoản - `swico login` / `account` / `logout` (PRO1 P3)
+
+> **LỊCH SỬ - đã gỡ ở GP1 (12/12/2026, HD-0099):** các lệnh này không còn; mục P giữ làm bằng chứng đo ở bản `26.11.2201`, KHÔNG chạy lại.
 
 **Vì sao cần người:** luồng đăng nhập đã có test trên IdP giả (loopback thật, PKCE, refresh xoay vòng), nhưng ba thứ
 chỉ đo được trên Windows thật với tsudev.com production: DPAPI, trình duyệt có bị mở ở quyền quản trị không, và client

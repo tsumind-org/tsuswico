@@ -1,6 +1,10 @@
-# ADR-0002: Lưu cục bộ mặc định, TsuDEV Pro = đồng bộ/sao lưu báo cáo qua TsuDEV Sync
+# ADR-0002: Lưu cục bộ mặc định, TsuDEV Pro = đồng bộ/sao lưu báo cáo qua TsuDEV Sync - ĐÃ BỊ THAY THẾ (GP1)
 
-- **Trạng thái**: Đã chấp nhận (20/11/2026, phiên tsuswico-68) - trong phạm vi chủ dự án đã chốt ở phiếu
+> **Trạng thái hiện hành: Thay thế (12/12/2026).** Chủ dự án quyết 10/12/2026 gỡ hẳn TsuMIND Pro (bộ quy ước ADR-0030, HD-0099): không
+> tài khoản, không quyền lợi trả phí, không đồng bộ đám mây; dữ liệu chỉ ở thiết bị (ADR-0008). Mã `Core/Pro/`, lệnh
+> `login|logout|account` đã xoá ở Phase GP1. Phần còn lại giữ làm lịch sử quyết định.
+
+- **Trạng thái**: ~~Đã chấp nhận~~ → Thay thế bởi GP1 (đã chấp nhận 20/11/2026, phiên tsuswico-68) - trong phạm vi chủ dự án đã chốt ở phiếu
   `20261119-PRO1` mục 5 và `PRODUCT_POLICY.md` mục 7 (bộ quy ước v3.9.1). ADR này KHÔNG thêm tính năng Pro nào ngoài
   đồng bộ/sao lưu đám mây, nên không cần duyệt riêng theo mục 7.2.
 - **Phiếu**: `logs/handover/20261119-PRO1_luu-cuc-bo-pro-dong-bo.md`; phiếu gốc

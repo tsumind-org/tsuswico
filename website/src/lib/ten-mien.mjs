@@ -11,10 +11,7 @@ export const SITE_CU = 'https://swico.tsudev.com'; // TMNC-EXCEPTION: host cũ g
  * 4.4 (v10.7.0) giữ https://tsudev.com tới khi TM10 bật chuyển hướng - lúc đó đổi thành https://tsumind.com.
  */
 export const HE_SINH_THAI = 'https://tsudev.com'; // TMNC-EXCEPTION: ECOSYSTEM_IDENTITY 4.4, chờ TM10
-/**
- * Tài khoản / Pro / ủng hộ: PRODUCT_POLICY 3.7 + 7.4 (bộ quy ước v10.7.0) còn ghi cứng tsudev.com cho pro?app=, ung-ho
- * và OIDC - đổi cùng bộ quy ước khi TM5 (id.tsumind.com) xong.
- */
-export const TAI_KHOAN = 'https://tsudev.com'; // TMNC-EXCEPTION: PRODUCT_POLICY 7.4, chờ TM5
+/** Trang Ủng hộ của hệ sinh thái (PRODUCT_POLICY 3.7, v7): `tsumind.com/ung-ho?app=<slug>`. Không còn Pro/tài khoản (GP1). */
+export const UNG_HO = 'https://tsumind.com/ung-ho?app=tsuswico';
 /** Kho gói APT/RPM của hệ sinh thái (pkg.tsumind.com chưa có DNS lúc đo 01/12/2026). */
 export const KHO_GOI = 'https://pkg.tsudev.com'; // TMNC-EXCEPTION: chờ pkg.tsumind.com
