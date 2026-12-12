@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "product": "tsuswico",
+  "channels": ["github", "winget", "scoop"],
+  "platforms": ["windows"],
+  "update_gate": {
+    "since": "26.8.18",
+    "test": "tests/unittests/UpdateCheckerTests.cs",
+    "badge": { "na": "CLI không có giao diện đồ hoạ, không có biểu tượng ứng dụng đang chạy để ghép huy hiệu (mục 2.6); bản cũ bị chặn bằng thông báo dòng lệnh" }
+  },
+  "legacy_mechanism": "https://api.github.com/repos/tsumind-org/tsuswico/releases/latest",
+  "install_scope": "per-user",
+  "silent_update": { "na": "Chưa có khoá updater ký riêng của sản phẩm (mục 2.7.1, chủ dự án tạo) nên chưa cài ngầm được; hiện bản mới chạy bộ cài theo người dùng (không UAC) sau khi đối chiếu SHA-256. Làm ở Phase RI2 khi có khoá" }
+}

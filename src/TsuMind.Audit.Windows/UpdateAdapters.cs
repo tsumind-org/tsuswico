@@ -200,8 +200,7 @@ public static class UpdateInstaller
             using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
             {
                 FileName = installerPath,
-                UseShellExecute = true,     // can thiet de Windows hien hop UAC
-                Verb = "runas"
+                UseShellExecute = true      // bo cai theo nguoi dung (INSTALL_LOCATIONS 1): KHONG yeu cau UAC
             });
             return p is not null;
         }

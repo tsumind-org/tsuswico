@@ -237,10 +237,24 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [x] Cổng `scripts/check-standards.sh` + các cổng mới của bộ quy ước chạy cục bộ; sửa hoặc ghi miễn trừ có lý do
 - [x] Thêm bước CI `check-logo-nen.py` (mục còn lại của LG5; HD-0120, HD-0156)
 - [x] Build + toàn bộ test PASS (350; gỡ 1 test đối chiếu điều khoản 7.5 vì PRODUCT_POLICY v7 đã bỏ mục này); PR, CI xanh, gộp theo ADR-0005
-- Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Kế hoạch huy hiệu` - phiếu riêng, KHÔNG làm trong SQ1.
+- Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Phase RI1 - Bộ cài theo người dùng + khai báo toàn vẹn/đường mạng (hạn 23/12/2026) ✅ (chờ PR gộp)
+
+- [x] `swico.iss`: `PrivilegesRequired=lowest`, `{userpf}\TsuMIND\TsuSwico`, nhóm `TsuMIND`, PATH `HKCU`, hỏi gỡ bản cũ theo máy; updater bỏ `runas`
+- [x] winget mẫu `Scope: user`; `app-integrity.json` (silent_update `na` tạm, badge `na` vì CLI); `network-egress.json`; `docs/ARCHITECTURE.md` bảng vị trí
+- [x] `release.yml` chạy `check-install-update.sh` trước khi tạo Release; mục `## Kế hoạch huy hiệu`
+- Nghiệm thu: `check-standards.sh` đạt, 0 lưu ý hạn 23/12; Smoke test Windows biên dịch Inno đạt.
+
+## Phase RI2 - Cập nhật một chạm có chữ ký (APP_INTEGRITY 2.7 + 2.7.1) - 👤 chờ khoá updater
+
+- [ ] 👤 Chủ dự án tạo khoá updater Ed25519 riêng sản phẩm (Environment `release` của repo), đưa khoá công khai để ghim; agent KHÔNG tạo/xoay khoá ký
+- [ ] Mô tả gói `.json` + `.sig` do release.yml sinh/ký; app kiểm theo mục 2.7.1 (fail-closed khi khoá ghim rỗng); cài ngầm `/VERYSILENT` không UAC, tự mở lại
+- [ ] Test 6 ca (a-f) `update_gate.silent_test`; đổi `silent_update` thành `true`
+- Hạn liên quan: `version_raise` (Environment `versions`, `TSU_VERSIONS_TOKEN`) trước **31/12/2026**, sau đó TRƯỢT từ 01/01/2027.
+
+## Kế hoạch huy hiệu` - phiếu riêng, KHÔNG làm trong SQ1.
 - Nghiệm thu: `.standards-version` = 13.87.0; CI xanh; `check-logo-nen.py` 0 vi phạm trong CI.
 
-## Phase GP1 - Gỡ TsuMIND Pro + modal trước khi ra ngoài app (HD-0099, ADR-0030) ✅ (chờ PR gộp)
+## Phase GP1 - Gỡ TsuMIND Pro + modal trước khi ra ngoài app (HD-0099, ADR-0030) ✅ (#123)
 
 - [x] Gỡ `src/TsuMind.Audit.Core/Pro/*`, `Program.Pro.cs`, `ProAdapters.cs`, lệnh `login|logout|account`, nhắc gia hạn, test Pro
       (giữ phần dùng chung còn cần: di trú thư mục trạng thái, mã cài đặt nếu updater dùng - kiểm trước khi xoá)
@@ -249,6 +263,16 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [x] Tài liệu: PRIVACY vi/en, README vi/en, THREAT_MODEL (bỏ giả mạo biên nhận, thêm URL ngoài danh sách trắng), ADR-0002 → thay thế
 - [x] Website: bỏ khối Pro; Ủng hộ chỉ liên kết `tsumind.com/ung-ho?app=tsuswico`; phiếu `WEB`
 - Nghiệm thu: tiêu chí mục 6 phiếu HD-0099 (`git grep` sạch), test modal/danh sách trắng xanh trong CI.
+
+## Kế hoạch huy hiệu
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | đạt passing (id 16837) | `docs/best-practices.json` | - | agent |
+| C4 | Microsoft Store | chưa (chỉ đường miễn phí) | - | sau bản 1.0 | 👤 + agent |
+| C9 | Search Console + Bing (Domain `tsumind.com`) | website đã lên `swico.tsumind.com`; chưa nộp sitemap | `website/public/robots.txt` | sau khi site ổn định | phiên điều phối + agent |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
 
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**
 

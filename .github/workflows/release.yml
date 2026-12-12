@@ -259,6 +259,10 @@ jobs:
             packaging/output/*.zip
             packaging/output/SHA256SUMS.txt
 
+      - name: Cong cai dat + cap nhat mot cham (APP_INTEGRITY.md 8.1)
+        shell: bash
+        run: .standards/scripts/check-install-update.sh
+
       - name: Tao GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:

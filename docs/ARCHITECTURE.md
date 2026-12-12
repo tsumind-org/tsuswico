@@ -55,3 +55,15 @@ tách ra dùng chung, tên theo chuẩn ngôn ngữ (C# = `PascalCase`).
 ## 5. Bản đồ tài liệu đầy đủ
 
 [`docs/STATE.md`](STATE.md) mục 5.
+
+## Vị trí cài đặt và dữ liệu (INSTALL_LOCATIONS.md, RI1)
+
+| Loại | Vị trí thật | Ghi chú |
+| --- | --- | --- |
+| Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\TsuSwico` (Inno Setup `PrivilegesRequired=lowest`, `{userpf}`) | Cài và cập nhật không UAC. `swico.exe` tự đòi quyền quản trị khi CHẠY (`app.manifest`) vì đọc bản quyền/Defender/DISM - yêu cầu của công cụ, không phải của bộ cài |
+| Dữ liệu người dùng | Không có: báo cáo ghi vào thư mục người dùng tự chọn (`--output`, mặc định cạnh tệp chạy) | Gỡ cài đặt không đụng tới báo cáo |
+| Bộ đệm / nhật ký | Không có; nhật ký chỉ khi `--log-file` ở chỗ người dùng chỉ | - |
+| Lối tắt | Start Menu `TsuMIND\TsuSwico` (`DefaultGroupName=TsuMIND`) | Bản cũ theo máy: bộ cài mới hỏi gỡ trước (`InitializeSetup`) |
+| PATH | `HKCU\Environment` (tác vụ `addtopath`) | Trước RI1 ghi `HKLM`; gỡ cài đặt rút khỏi `HKCU` |
+
+Công cụ đóng gói: Inno Setup 6 (bộ cài tự viết ⇒ cổng `check-install-update.sh` kiểm từng dòng). winget `Scope: user`.

@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "product": "tsuswico",
+  "update_hosts": [
+    "api.github.com",
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "store": [],
+  "local_network": false,
+  "allow_open_in_browser": [
+    "swico.tsumind.com",
+    "tsumind.com",
+    "tsudev.com"
+  ],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": [
+    "website/**"
+  ]
+}
