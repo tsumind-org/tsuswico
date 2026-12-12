@@ -1,19 +1,12 @@
 {
-  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (website/scripts/brand-assets.mjs). Đổi logo: thay ảnh ở source/, sửa tệp này nếu cần, chạy `node website/scripts/brand-assets.mjs`. CI chạy với --check.",
+  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (website/scripts/brand-assets.mjs). Đổi logo: đặt ảnh thô vào source/raw/, chạy tools/brand/prepare_source.py (sinh source/logo-tsuswico.png trong suốt), rồi `node website/scripts/brand-assets.mjs`. CI chạy với --check. Xem assets/brand/README.md.",
   "id": "swico",
   "name": "TsuSwico",
-  "source": "source/logo-swico.png",
-  "mode": "tile",
-  "vector": {
-    "_ghi_chu": "Logo vector xoá nền 24/11/2026 (phiếu 20261124-LG2): sinh bởi repo tsumind packages/brand/build-vector-marks.js từ source/logo-swico.png (SHA-256 cb2f58a2...7bb8). SHA-256: mark.svg 966c2e43..., mark-light.svg 11648024..., mark-adaptive.svg 4c8d74b0.... Đổi logo: thay PNG gốc ⇒ chạy lại dây chuyền repo tsumind ⇒ chép 3 tệp về đây.",
-    "dark": "source/mark.svg",
-    "light": "source/mark-light.svg",
-    "adaptive": "source/mark-adaptive.svg",
-    "tileScale": 0.84
-  },
-  "tileRadius": 0.22,
-  "solidBg": "#2C3942",
-  "ogGlow": "#24323b",
+  "source": "source/logo-tsuswico.png",
+  "raw": "source/raw/logo-tsuswico-raw.png",
+  "solidBg": "#FFFFFF",
+  "_ghi_chu_solidBg": "Nền đặc của icon có mặt nạ (PWA maskable, apple-touch): trắng như lòng ô icon trong ảnh thô - chú cú xanh đạt tương phản, mắt trắng có viền xanh nên không chìm.",
+  "ogGlow": "#0d2a4f",
   "domain": "swico.tsumind.com",
   "ogLines": [
     "Kiểm tra bản quyền Windows, Office",
@@ -22,33 +15,13 @@
   "installer": {
     "_ghi_chu": "Ảnh trình thuật sĩ Inno Setup (assets/brand/app/wizard-*.bmp), khai trong packaging/innosetup/swico.iss.",
     "large": [
-      [
-        164,
-        314
-      ],
-      [
-        202,
-        386
-      ],
-      [
-        269,
-        515
-      ],
-      [
-        336,
-        643
-      ],
-      [
-        430,
-        824
-      ]
+      [164, 314],
+      [202, 386],
+      [269, 515],
+      [336, 643],
+      [430, 824]
     ],
-    "small": [
-      58,
-      77,
-      97,
-      124
-    ]
+    "small": [58, 77, 97, 124]
   },
   "_ghi_chu_og": "og-image: hoạ tiết mach-in + màu tên miền lấy từ .standards/tokens/products/<id>.json (bảng tối), không khai màu ở đây."
 }

@@ -211,7 +211,22 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
       `tsumind.TsuSwico` lên winget-pkgs; gộp xong thì đổi lệnh `tsudev.SWICO` ở README/website/release.yml
 - [x] Email `@tsumind.com` ✅ 01/12/2026: mã/tài liệu hiện hành không có địa chỉ `@tsudev.com` (chỉ nhật ký lịch sử); thư
       hệ thống gửi từ `no-reply@tsumind.com` ở backend tsudev (phiên 38)
-- [ ] Đăng nhập `id.tsumind.com` - khi TM5 xong
+- [x] ~~Đăng nhập `id.tsumind.com` - khi TM5 xong~~ ❌ BỎ 12/12/2026: lỗi thời - không còn tài khoản/đăng nhập (ADR-0008
+      bộ quy ước "dữ liệu tuyệt đối ở thiết bị") và Pro đã gỡ (ADR-0030, phiếu `HD-0099`); gỡ `swico login|logout|account`
+      thuộc việc của phiếu HD-0099
+
+## Phase LG5 - Logo chú cú TsuSwico (chủ dự án giao 12/12/2026) ✅
+
+- [x] Ảnh thô `logo-tsuswico.png` → `assets/brand/source/raw/` (bất biến, SHA-256 ghim)
+- [x] `tools/brand/prepare_source.py`: Real-ESRGAN x4 (trọng số kiểm SHA-256) + tách chú cú khỏi ô nền/khung/sóng/✦ +
+      khử pha trộn ⇒ master `source/logo-tsuswico.png` 1024 trong suốt, lề 6% (BRAND_ASSETS 15.1)
+- [x] `website/scripts/brand-assets.mjs`: bỏ 3 chế độ cũ (ô nền/vector/xoá nền trắng), một nguồn trong suốt; logo web
+      AVIF/WebP/PNG 36-512; `.ico`/favicon trong suốt; maskable/apple-touch thu vừa vùng an toàn ĐO BẰNG MÁY (15.2 điểm 3)
+- [x] Header website `<picture>` 1x/2x/3x; bỏ `favicon.svg` + SVG logo cũ
+- [x] Nghiệm thu: `check-logo-nen.py` (bản bộ quy ước 13.88) 0 vi phạm; `brand-assets --check` khớp 47 tệp; 351 test PASS;
+      ảnh chụp `docs/brand/anh-chup/` (đầu trang 390/1280 Sáng/Tối, bảng icon 16-256, maskable, apple-touch, og-image)
+- [ ] 👤 Ảnh chụp icon `swico.exe` + bộ cài trên Windows thật (cần bản dựng Windows - kèm lần phát hành kế)
+- [ ] Bước CI `check-logo-nen.py` - khi đồng bộ bộ quy ước >= 13.78 (phiếu HD-0120, HD-0156)
 
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**
 

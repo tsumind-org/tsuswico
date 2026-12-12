@@ -6,23 +6,21 @@
  *   node website/scripts/brand-assets.mjs           # sinh lại, ghi tệp
  *   node website/scripts/brand-assets.mjs --check   # CI: báo lỗi nếu tệp đã commit lệch nguồn
  *
- * Cấu hình: `assets/brand/brand.json` (đường dẫn ảnh gốc, chế độ xử lý nền, màu nền đặc,
- * chữ trên ảnh OG). Cần `sharp` (Astro đã kéo sẵn trong website/node_modules).
+ * Cấu hình: `assets/brand/brand.json` (đường dẫn ảnh gốc, màu nền đặc, chữ trên ảnh OG). Cần `sharp`
+ * (Astro đã kéo sẵn trong website/node_modules).
  *
- * Chế độ xử lý ảnh gốc (`mode`):
- *   - "tile"    : logo vẽ sẵn trên NỀN ĐẶC (ô biểu tượng ứng dụng). Cắt vuông chính giữa, bo
- *                 góc theo `tileRadius`. KHÔNG xoá nền - nét trắng trên nền tối sẽ biến mất
- *                 trên nền Sáng nếu xoá.
- *   - "no-white": logo trên nền TRẮNG. Xoá vùng trắng NỐI LIỀN mép ảnh bằng flood fill (lòng
- *                 logo khép kín giữ nguyên), làm mềm biên + khử nhân với trắng (không quầng xám
- *                 trên nền tối), cắt sát, chừa lề `padding`.
+ * Ảnh gốc (`source`): PNG vuông >= 512 px, NỀN TRONG SUỐT, chỉ dấu hiệu - không ô nền, không chữ (BRAND_ASSETS
+ * 15.1). Dựng MỘT lần từ ảnh thô chủ dự án giao bằng `tools/brand/prepare_source.py` (siêu phân giải + tách nền).
+ * Mọi đầu ra chỉ THU NHỎ từ ảnh gốc, không cắt vào hình (15.2 điểm 1).
  *
  * Định dạng đầu ra (website/public/ và assets/brand/app/):
- *   - brand/logo-<id>-{48,96,144,192}.{avif,webp} + brand/logo-<id>.png (512): <picture> ở
- *     header - AVIF/WebP nhỏ hơn PNG 5-20 lần, PNG chỉ là đường lui.
- *   - favicon.ico 7 lớp THẬT (16-256), favicon-{16,32,96}.png, android-chrome-{192,512}.png,
- *     maskable riêng (nền đặc, vùng an toàn 80%), apple-touch-icon 180 nền đặc, og-image 1200x630.
- *   - assets/brand/app/: icon-{16..1024}.png + app.ico 7 lớp cho ứng dụng desktop (exe + bộ cài), và
+ *   - brand/logo-<id>-{36,72,108,256,512}.{avif,webp,png} + brand/logo-<id>.png (512): logo TRONG SUỐT cho
+ *     <picture> ở header (1x/2x/3x của ô 36 px) và cho thẻ app ở tsumind.com - AVIF/WebP nhỏ hơn PNG nhiều lần,
+ *     PNG là đường lui.
+ *   - favicon.ico 7 lớp THẬT (16-256) + favicon-{16,32,96}.png + android-chrome-{192,512}.png: trong suốt.
+ *   - Icon có mặt nạ / nền đặc (ngoại lệ 15.1 điểm 1): android-chrome-maskable-{192,512} (vùng an toàn bán kính
+ *     40%, đo bằng máy - 15.2 điểm 3), apple-touch-icon 180, og-image 1200x630.
+ *   - assets/brand/app/: icon-{16..512}.png + app.ico 7 lớp (trong suốt) cho exe + bộ cài, và
  *     wizard-{large,small}-WxH.bmp cho trình thuật sĩ Inno Setup khi brand.json có `installer`.
  *   - assets/brand/report/: favicon + logo sản phẩm + biểu tượng TsuMIND NHÚNG vào báo cáo HTML.
  */
@@ -56,115 +54,26 @@ const hex = (h) => ({
 });
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
-/** Ô biểu tượng: cắt vuông chính giữa, bo góc (mặt nạ SVG). */
-async function tile(buf) {
-  const m = await sharp(buf).metadata();
-  const side = Math.min(m.width, m.height);
-  const big = 1024;
-  const sq = await sharp(buf)
-    .extract({
-      left: Math.floor((m.width - side) / 2),
-      top: Math.floor((m.height - side) / 2),
-      width: side,
-      height: side,
-    })
-    .resize(big, big, { kernel: 'lanczos3' })
-    .png()
-    .toBuffer();
-  const r = Math.round(big * (CFG.tileRadius ?? 0.22));
-  const mask = Buffer.from(
-    `<svg width="${big}" height="${big}"><rect width="${big}" height="${big}" rx="${r}" ry="${r}"/></svg>`
-  );
-  return { rounded: await sharp(sq).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer(), square: sq };
-}
-
 /**
- * Logo VECTOR xoá nền (BRAND_ASSETS 15.4, 24/11/2026): `vector.dark` (nền Tối), `vector.light` (nền Sáng),
- * `vector.adaptive` (theo prefers-color-scheme) sinh bởi repo tsumind `packages/brand/build-vector-marks.js` từ ảnh gốc
- * PNG ở trên. Ô nền đặc (favicon.ico dự phòng, icon ứng dụng, apple-touch, maskable) dựng từ SVG nên sắc ở mọi cỡ;
- * `mark` là logo trong suốt cho og-image.
+ * Nạp ảnh gốc trong suốt và đo bằng máy (15.2 điểm 3) bán kính xa nhất của điểm có nội dung tính từ tâm, theo tỉ lệ
+ * cạnh - dùng để thu hình vừa vùng an toàn của icon có mặt nạ (không ước bằng mắt, không hằng số đoán).
  */
-async function vectorTile(v) {
-  const big = 1024;
-  const read = (f) => fs.readFileSync(path.join(ROOT, 'assets/brand', f));
-  const svg = { dark: read(v.dark), light: read(v.light), adaptive: read(v.adaptive) };
-  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg.dark.toString())
-    .slice(1)
-    .map(Number);
-  const render = (side) =>
-    sharp(svg.dark, { density: Math.min(2400, (72 * side * 2) / Math.max(...vb)) })
-      .resize(side, side, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' })
-      .png()
-      .toBuffer();
-  const solid = hex(CFG.solidBg);
-  const inner = Math.round(big * (v.tileScale ?? 0.84));
-  const onTile = async () =>
-    sharp({ create: { width: big, height: big, channels: 4, background: solid } })
-      .composite([{ input: await render(inner), gravity: 'center' }])
-      .png()
-      .toBuffer();
-  const square = await onTile();
-  const r = Math.round(big * (CFG.tileRadius ?? 0.22));
-  const mask = Buffer.from(
-    `<svg width="${big}" height="${big}"><rect width="${big}" height="${big}" rx="${r}" ry="${r}"/></svg>`
-  );
-  const rounded = await sharp(square).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
-  return { rounded, square, mark: await render(big), svg };
-}
-
-/** Xoá nền trắng nối liền mép; giữ mọi mảng trắng nằm TRONG logo. */
-async function noWhite(buf, { inner = 12, outer = 40 } = {}) {
+async function loadSource() {
+  const buf = fs.readFileSync(path.join(ROOT, 'assets/brand', CFG.source));
   const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width: W, height: H } = info;
-  const C = 4;
-  const dev = (p) => 255 - Math.min(data[p * C], data[p * C + 1], data[p * C + 2]);
-  const bg = new Uint8Array(W * H);
-  const st = [];
-  const push = (x, y) => {
-    if (x < 0 || y < 0 || x >= W || y >= H) return;
-    const p = y * W + x;
-    if (bg[p] || dev(p) > outer) return;
-    bg[p] = 1;
-    st.push(x, y);
-  };
-  for (let x = 0; x < W; x++) {
-    push(x, 0);
-    push(x, H - 1);
-  }
-  for (let y = 0; y < H; y++) {
-    push(0, y);
-    push(W - 1, y);
-  }
-  while (st.length) {
-    const y = st.pop();
-    const x = st.pop();
-    push(x + 1, y);
-    push(x - 1, y);
-    push(x, y + 1);
-    push(x, y - 1);
-  }
-  for (let p = 0; p < W * H; p++) {
-    if (!bg[p]) continue;
-    const d = dev(p);
-    const a = d <= inner ? 0 : Math.round(((d - inner) / (outer - inner)) * 255);
-    if (a > 0 && a < 255) {
-      const k = a / 255;
-      for (let c = 0; c < 3; c++) {
-        const v = (data[p * C + c] - (1 - k) * 255) / k;
-        data[p * C + c] = Math.max(0, Math.min(255, Math.round(v)));
-      }
+  const n = info.width;
+  if (n !== info.height || n < 512) throw new Error(`ảnh gốc phải vuông, >= 512 px (đang ${n}x${info.height})`);
+  const corners = [0, n - 1, n * (n - 1), n * n - 1].map((p) => data[p * 4 + 3]);
+  if (corners.some((a) => a !== 0)) throw new Error('ảnh gốc còn nền ở góc - cần nền trong suốt (BRAND_ASSETS 15.1)');
+  const c = (n - 1) / 2;
+  let r2 = 0;
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (data[(y * n + x) * 4 + 3] < 8) continue;
+      r2 = Math.max(r2, (x - c) ** 2 + (y - c) ** 2);
     }
-    data[p * C + 3] = a;
   }
-  const png = await sharp(data, { raw: { width: W, height: H, channels: C } }).png().toBuffer();
-  const trimmed = await sharp(png).trim({ threshold: 1 }).png().toBuffer();
-  const m = await sharp(trimmed).metadata();
-  const side = Math.round(Math.max(m.width, m.height) * (1 + 2 * (CFG.padding ?? 0.06)));
-  const sq = await sharp({ create: { width: side, height: side, channels: 4, background: CLEAR } })
-    .composite([{ input: trimmed, left: Math.round((side - m.width) / 2), top: Math.round((side - m.height) / 2) }])
-    .png()
-    .toBuffer();
-  return { rounded: sq, square: sq };
+  return { buf, reach: (Math.sqrt(r2) + 1) / n };
 }
 
 /** ICO thật nhiều lớp (PNG bên trong mỗi lớp). */
@@ -219,14 +128,14 @@ function encodeBmp24(w, h, rgb) {
 const esc = (s) => String(s).replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 async function main() {
-  const raw = fs.readFileSync(path.join(ROOT, 'assets/brand', CFG.source));
-  const V = CFG.vector ? await vectorTile(CFG.vector) : null;
-  const { rounded, square } = V ?? (CFG.mode === 'tile' ? await tile(raw) : await noWhite(raw));
+  const { buf: LOGO, reach } = await loadSource();
+  // Tỉ lệ thu để mọi điểm có nội dung nằm trong vòng tròn bán kính `r` (tỉ lệ cạnh) của icon có mặt nạ.
+  const fit = (r) => Math.min(1, r / reach);
   const SOLID = hex(CFG.solidBg);
-  const at = (size, src = rounded) =>
+  const at = (size, src = LOGO) =>
     sharp(src).resize(size, size, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
   const png = async (size, src) => sharp(await at(size, src)).png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 }).toBuffer();
-  const onSolid = async (size, scale, src = rounded) => {
+  const onSolid = async (size, scale, src = LOGO) => {
     const inner = Math.round(size * scale);
     const pad = Math.round((size - inner) / 2);
     return sharp({ create: { width: size, height: size, channels: 4, background: SOLID } })
@@ -242,29 +151,24 @@ async function main() {
     return buildIco(entries);
   };
 
-  // --- Logo cho giao diện website: SVG trong suốt hai bản (đổi theo data-theme) + favicon.svg tự đổi theo hệ thống.
-  if (V) {
-    emit(pub(`brand/logo-${CFG.id}.svg`), V.svg.dark);
-    emit(pub(`brand/logo-${CFG.id}-light.svg`), V.svg.light);
-    emit(pub('favicon.svg'), V.svg.adaptive);
-  } else {
-    for (const s of [48, 96, 144, 192]) {
-      const base = sharp(await at(s));
-      emit(pub(`brand/logo-${CFG.id}-${s}.avif`), await base.clone().avif({ quality: 70, effort: 9 }).toBuffer());
-      emit(pub(`brand/logo-${CFG.id}-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
-    }
+  // --- Logo cho giao diện website (trong suốt, một bản cho cả nền Sáng và Tối - mỗi màu viền đạt >= 3:1 trên cả hai).
+  for (const sz of CFG.logoSizes ?? [36, 72, 108, 256, 512]) {
+    const base = sharp(await at(sz));
+    emit(pub(`brand/logo-${CFG.id}-${sz}.avif`), await base.clone().avif({ quality: 72, effort: 9 }).toBuffer());
+    emit(pub(`brand/logo-${CFG.id}-${sz}.webp`), await base.clone().webp({ quality: 92, alphaQuality: 100, effort: 6 }).toBuffer());
+    emit(pub(`brand/logo-${CFG.id}-${sz}.png`), await png(sz));
   }
   emit(pub(`brand/logo-${CFG.id}.png`), await png(512));
 
   // --- Favicon + PWA.
-  emit(pub('favicon.ico'), await ico(rounded));
+  emit(pub('favicon.ico'), await ico(LOGO));
   for (const s of [16, 32, 96]) emit(pub(`favicon-${s}x${s}.png`), await png(s));
   for (const s of [192, 512]) {
     emit(pub(`android-chrome-${s}x${s}.png`), await png(s));
-    emit(pub(`android-chrome-maskable-${s}x${s}.png`), await onSolid(s, 0.8, square));
+    emit(pub(`android-chrome-maskable-${s}x${s}.png`), await onSolid(s, fit(0.38)));
   }
-  // iOS tô đen chỗ trong suốt và tự bo góc: nền đặc, ô vuông đầy (tile) hoặc logo 86% (no-white).
-  emit(pub('apple-touch-icon.png'), await onSolid(180, CFG.mode === 'tile' ? 1 : 0.86, square));
+  // iOS tô đen chỗ trong suốt và tự bo góc (~22%): nền đặc, hình trong vòng tròn bán kính 42% để không chạm góc bo.
+  emit(pub('apple-touch-icon.png'), await onSolid(180, fit(0.42)));
 
   // --- Ảnh chia sẻ 1200x630 (nền tối là hằng thương hiệu, không theo chế độ người xem).
   const W = 1200;
@@ -281,7 +185,7 @@ async function main() {
   emit(
     pub('og-image.png'),
     await sharp(back)
-      .composite([{ input: await at(L, V ? V.mark : rounded), left: 140, top: Math.round((H - L) / 2) }])
+      .composite([{ input: await at(L), left: 140, top: Math.round((H - L) / 2) }])
       .png({ palette: true, quality: 92, effort: 10, compressionLevel: 9 })
       .toBuffer()
   );
@@ -289,7 +193,7 @@ async function main() {
   // --- Icon ứng dụng desktop (exe, bộ cài, lối tắt).
   // Cỡ theo `appSizes` (mặc định tới 512; Tauri cần thêm 1024 làm đầu vào `tauri icon`).
   for (const s of CFG.appSizes ?? [16, 24, 32, 48, 64, 128, 256, 512]) emit(app(`icon-${s}.png`), await at(s));
-  emit(app('app.ico'), await ico(rounded));
+  emit(app('app.ico'), await ico(LOGO));
 
   // --- Ảnh NHÚNG vào báo cáo HTML của app (data URI, mở file:// không mạng) - cùng ảnh với website:
   //     favicon-32 trùng byte với website/public/favicon-32x32.png; logo sản phẩm 72px = bản 2x cho ô 36px
