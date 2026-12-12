@@ -1,5 +1,7 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> **Phiên 42 (12/12):** Phase **SQ1 xong, chờ PR gộp**: bộ quy ước 10.7.0 → **13.87.0** (cổng `check-standards.sh` đạt, 350 test, website build/a11y/theme đạt), bước CI `check-logo-nen` (LG5 ✅ trọn). **Bước kế:** Phase **GP1** (gỡ Pro, HD-0099) - làm trong ngữ cảnh mới; sau đó các lưu ý hạn **23/12/2026** (`swico.iss` cài theo người dùng, `app-integrity.json`, `network-egress.json`, huy hiệu).
+
 > **Phiên 41 (12/12):** Phase **LG5 XONG** (chủ dự án giao logo chú cú `logo-tsuswico.png`): master trong suốt `assets/brand/source/logo-tsuswico.png` (Real-ESRGAN x4 + tách khỏi ô nền, `tools/brand/prepare_source.py`), dây chuyền `brand-assets.mjs` một nguồn, web AVIF/WebP/PNG, icon/favicon/bộ cài/báo cáo sinh lại; ảnh chụp `docs/brand/anh-chup/`. TM7b: mục `id.tsumind.com` BỎ (ADR-0008 + HD-0099 gỡ Pro) ⇒ TM7b ✅. Phiếu gửi: `WEB` → repo website chính (logo mới cho thẻ app), `XD` → bộ quy ước (bảng màu `tokens/products/swico.json` vẫn hổ phách theo logo cũ - cần gieo lại từ xanh của cú). **Bước kế:** 42 phiếu MỞ chưa commit trong `logs/handover/` - lớn nhất HD-0099 (gỡ Pro + modal ra ngoài app) cần đồng bộ bộ quy ước 10.7.0 → >= 13.78 trước; nên làm Phase "Đồng bộ bộ quy ước + gỡ Pro".
 
 > **Phiên 40b (01/12):** Token Cloudflare RIÊNG của dự án ĐÃ CÓ: `~/.config/tsumind/tsuswico-cloudflare.env` (chủ dự án tạo; KEY=VALUE, 600/700; Workers Scripts:Edit + Zone `tsumind.com`/`tsudev.com` Workers Routes:Edit + Zone:Read; **hết hạn 01/03/2027** - tạo token mới trước ~22/02/2027). `deploy-website.sh --kiem` đạt; deploy thật từ `main` đạt (version `9dd732d9`) ⇒ 👤 token riêng (phiên 39) XONG, `cloudflare.env` chung chỉ còn dự phòng. `swico.tsudev.com` nay 301 → `swico.tsumind.com` (giữ đường dẫn; quy tắc ở zone cũ) ⇒ bước đo của script chấp nhận 301/308 về host chính. MH1 ĐÓNG (#110).
@@ -32,7 +34,7 @@
 > **`docs/STATE.md` thắng**. File này chỉ trỏ tới đó, không chép lại nội dung
 > (`AGENTS.md` mục 1: mỗi tri thức ghi một lần duy nhất).
 
-- **Phiên gần nhất:** tsuswico-41 - 12/12/2026 (LG5 logo chú cú)
+- **Phiên gần nhất:** tsuswico-42 - 12/12/2026 (SQ1 đồng bộ bộ quy ước 13.87.0)
 - **Bàn giao gần nhất:** `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` (mục 7; việc kế: Phase TM7b khi mở khoá)
 
 ## Hàng đợi task (làm từ trên xuống)
