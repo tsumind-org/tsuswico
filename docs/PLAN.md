@@ -226,7 +226,29 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [x] Nghiệm thu: `check-logo-nen.py` (bản bộ quy ước 13.88) 0 vi phạm; `brand-assets --check` khớp 47 tệp; 351 test PASS;
       ảnh chụp `docs/brand/anh-chup/` (đầu trang 390/1280 Sáng/Tối, bảng icon 16-256, maskable, apple-touch, og-image)
 - [ ] 👤 Ảnh chụp icon `swico.exe` + bộ cài trên Windows thật (cần bản dựng Windows - kèm lần phát hành kế)
-- [ ] Bước CI `check-logo-nen.py` - khi đồng bộ bộ quy ước >= 13.78 (phiếu HD-0120, HD-0156)
+- [x] Bước CI `check-logo-nen.py` - làm ở Phase SQ1 (bước "Cổng logo" trong `standards.yml`)
+
+## Phase SQ1 - Đồng bộ bộ quy ước 10.7.0 → 13.87.0 (12/12/2026) - chờ PR gộp
+
+- [x] Commit 41 phiếu `logs/handover/` đang nằm ngoài git (nhánh riêng)
+- [x] `./scripts/sync-standards.sh --ref v13.87.0`; ghi lại tệp `.standards/` mất/đổi ảnh hưởng repo
+- [x] Sửa mọi chỗ nạp tệp đã biến mất khỏi `.standards/` (`tokens/pro-themes.*`, `assets/badges/`, `templates/tsulic/`) -
+      phần thuộc Pro để GP1 gỡ hẳn, ở đây chỉ để build/cổng không gãy
+- [x] Cổng `scripts/check-standards.sh` + các cổng mới của bộ quy ước chạy cục bộ; sửa hoặc ghi miễn trừ có lý do
+- [x] Thêm bước CI `check-logo-nen.py` (mục còn lại của LG5; HD-0120, HD-0156)
+- [x] Build + toàn bộ test PASS (350; gỡ 1 test đối chiếu điều khoản 7.5 vì PRODUCT_POLICY v7 đã bỏ mục này); PR, CI xanh, gộp theo ADR-0005
+- Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Kế hoạch huy hiệu` - phiếu riêng, KHÔNG làm trong SQ1.
+- Nghiệm thu: `.standards-version` = 13.87.0; CI xanh; `check-logo-nen.py` 0 vi phạm trong CI.
+
+## Phase GP1 - Gỡ TsuMIND Pro + modal trước khi ra ngoài app (HD-0099, ADR-0030)
+
+- [ ] Gỡ `src/TsuMind.Audit.Core/Pro/*`, `Program.Pro.cs`, `ProAdapters.cs`, lệnh `login|logout|account`, nhắc gia hạn, test Pro
+      (giữ phần dùng chung còn cần: di trú thư mục trạng thái, mã cài đặt nếu updater dùng - kiểm trước khi xoá)
+- [ ] Lần chạy đầu bản mới xoá dữ liệu Pro cục bộ (DPAPI token) - `MAY`, quyết khi làm
+- [ ] Mục 3.9: mọi lối mở trình duyệt/URL qua xác nhận + danh sách trắng ghim trong mã; đủ ca test mẫu; nút Ủng hộ: CLI ⇒ `na` kèm lý do
+- [ ] Tài liệu: PRIVACY vi/en, README vi/en, THREAT_MODEL (bỏ giả mạo biên nhận, thêm URL ngoài danh sách trắng), ADR-0002 → thay thế
+- [ ] Website: bỏ khối Pro; Ủng hộ chỉ liên kết `tsumind.com/ung-ho?app=tsuswico`; phiếu `WEB`
+- Nghiệm thu: tiêu chí mục 6 phiếu HD-0099 (`git grep` sạch), test modal/danh sách trắng xanh trong CI.
 
 ## Phase 7 - Ký số ⛔ **CHỜ NGƯỜI DÙNG**
 

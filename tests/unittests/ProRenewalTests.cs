@@ -199,24 +199,4 @@ public class ProRenewalTests
         Assert.Equal("TsuDEV Pro 490,000 ₫ for 1 year, does NOT renew automatically. Renewing early adds 1 year to your remaining time. If it expires without renewal, your account returns to the free version: the Pro badge and Pro themes are turned off; all features and data on your devices stay intact.",
                      ProRenewal.PurchaseTerms);
     }
-
-    [Fact]
-    public void Dieu_khoan_7_5_khop_nguyen_van_ban_quy_uoc_dong_bo()
-    {
-        var policy = File.ReadAllText(Path.Combine(RepoRoot(), ".standards", "docs", "PRODUCT_POLICY.md"))
-            // Runner Windows checkout voi CRLF (core.autocrlf) - chuan hoa truoc khi noi dong, neu khong test chi dat tren Linux.
-            .Replace("\r\n", "\n", StringComparison.Ordinal)
-            .Replace("\n  - (en): ", " ", StringComparison.Ordinal).Replace("\n  ", " ", StringComparison.Ordinal);
-        using (Loc.Use(AppLanguage.Vi))
-            Assert.Contains(ProRenewal.PurchaseTerms.Replace("490.000 ₫", "{giá}", StringComparison.Ordinal), policy, StringComparison.Ordinal);
-        using (Loc.Use(AppLanguage.En))
-            Assert.Contains(ProRenewal.PurchaseTerms.Replace("490,000 ₫", "{price}", StringComparison.Ordinal), policy, StringComparison.Ordinal);
-    }
-
-    private static string RepoRoot()
-    {
-        var d = new DirectoryInfo(AppContext.BaseDirectory);
-        while (d is not null && !Directory.Exists(Path.Combine(d.FullName, ".standards"))) d = d.Parent;
-        return d?.FullName ?? throw new DirectoryNotFoundException(".standards");
-    }
 }

@@ -41,8 +41,8 @@ python3 -I .standards/scripts/check-logo-nen.py assets/brand/source --bo-qua 'as
 cục (không phải hình xanh trong ô) thì cần sửa bước tìm hình trong script.
 
 **Ngoại lệ cổng kiểm** (`--bo-qua`): `source/raw/*` - ảnh thô bất biến chủ dự án giao, cố ý còn nền; không phải logo giao diện.
-Cổng `check-logo-nen.py` có trong `.standards/` từ bộ quy ước 13.75.0 - repo đang ở 10.7.0 nên bước CI thêm khi đồng bộ bộ quy
-ước (phiếu `HD-0120`, `HD-0156`); trước đó chạy tay bằng bản ở repo bộ quy ước.
+Cổng `check-logo-nen.py` chạy trong CI (workflow `standards.yml`, bước "Cổng logo") từ Phase SQ1 (bộ quy ước 13.87.0); cần
+Pillow để đọc AVIF/WebP - CI cài bản ghim hash `tools/brand/requirements-ci.txt`. Chạy tay: tạo venv, cài tệp đó, rồi hai lệnh trên.
 
 ## Đầu ra và nơi dùng
 
