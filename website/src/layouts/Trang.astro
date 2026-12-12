@@ -54,7 +54,8 @@ const dangO = (href: string) => duongDan.startsWith(href);
     <meta property="og:url" content={url}>
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -64,7 +65,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
     <header class="dau-trang">
       <div class="khung dau-trang__trong">
         <a class="thuong-hieu" href="/" aria-label="TsuSwico - Trang chủ">
-          <img class="logo-toi" src="/brand/logo-swico.svg" alt="" width="36" height="36"><img class="logo-sang" src="/brand/logo-swico-light.svg" alt="" width="36" height="36">
+          <picture><source type="image/avif" srcset="/brand/logo-swico-36.avif 1x, /brand/logo-swico-72.avif 2x, /brand/logo-swico-108.avif 3x"><source type="image/webp" srcset="/brand/logo-swico-36.webp 1x, /brand/logo-swico-72.webp 2x, /brand/logo-swico-108.webp 3x"><img src="/brand/logo-swico-36.png" srcset="/brand/logo-swico-72.png 2x, /brand/logo-swico-108.png 3x" alt="" width="36" height="36"></picture>
           <span>Tsu<span class="thuong-hieu__sp">Swico</span></span>
         </a>
         <nav aria-label="Chính">
