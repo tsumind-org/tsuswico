@@ -237,12 +237,12 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [x] Cổng `scripts/check-standards.sh` + các cổng mới của bộ quy ước chạy cục bộ; sửa hoặc ghi miễn trừ có lý do
 - [x] Thêm bước CI `check-logo-nen.py` (mục còn lại của LG5; HD-0120, HD-0156)
 - [x] Build + toàn bộ test PASS (350; gỡ 1 test đối chiếu điều khoản 7.5 vì PRODUCT_POLICY v7 đã bỏ mục này); PR, CI xanh, gộp theo ADR-0005
-- Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Phase RI1 - Bộ cài theo người dùng + khai báo toàn vẹn/đường mạng (hạn 23/12/2026) ✅ (chờ PR gộp)
+- Ghi chú: `check-standards.sh` đạt (0 vi phạm, 14 lưu ý). Lưu ý có hạn 23/12/2026: `swico.iss` (cài theo người dùng `{userpf}\TsuMIND`, lowest), `app-integrity.json`, `network-egress.json`, `check-install-update.sh` trong release.yml, mục `## Phase RI1 - Khai báo đường mạng + chặn ở ngoại lệ cài đặt (hạn 23/12/2026) - ⏸ chờ ngoại lệ
 
-- [x] `swico.iss`: `PrivilegesRequired=lowest`, `{userpf}\TsuMIND\TsuSwico`, nhóm `TsuMIND`, PATH `HKCU`, hỏi gỡ bản cũ theo máy; updater bỏ `runas`
-- [x] winget mẫu `Scope: user`; `app-integrity.json` (silent_update `na` tạm, badge `na` vì CLI); `network-egress.json`; `docs/ARCHITECTURE.md` bảng vị trí
-- [x] `release.yml` chạy `check-install-update.sh` trước khi tạo Release; mục `## Kế hoạch huy hiệu`
-- Nghiệm thu: `check-standards.sh` đạt, 0 lưu ý hạn 23/12; Smoke test Windows biên dịch Inno đạt.
+- [x] `network-egress.json` (cổng `check-network-egress.sh` đạt); mục `## Kế hoạch huy hiệu`; `docs/ARCHITECTURE.md` ghi ngoại lệ cài đặt
+- [x] Rà độc lập opus: cài theo người dùng + `requireAdministrator` = leo thang quyền ⇒ KHÔNG làm (12.4); giữ cài theo máy
+- [ ] 👤/điều phối: phiếu `XD` xin ngoại lệ INSTALL_LOCATIONS cho công cụ bắt buộc quyền quản trị (phiếu `XD-0059`); có ngoại lệ ⇒ thêm `app-integrity.json` (`install_scope` theo ngoại lệ) + bước `check-install-update.sh` trong release.yml
+- Phương án dự phòng nếu bị từ chối: tách lõi quét thành tiến trình quản trị riêng ký/đặt ở Program Files, lớp ngoài theo người dùng - cần ADR + chủ dự án duyệt.
 
 ## Phase RI2 - Cập nhật một chạm có chữ ký (APP_INTEGRITY 2.7 + 2.7.1) - 👤 chờ khoá updater
 

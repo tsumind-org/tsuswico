@@ -36,16 +36,15 @@ VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Setup
 VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 
-; Cai THEO NGUOI DUNG vao nhom TsuMIND (INSTALL_LOCATIONS.md muc 1 + 3, GP/RI1): khong UAC khi cai/cap nhat.
-; {userpf} = %LOCALAPPDATA%\Programs khi PrivilegesRequired=lowest.
-DefaultDirName={userpf}\TsuMIND\{#AppName}
-DefaultGroupName=TsuMIND
+DefaultDirName={autopf}\{#AppName}
+DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 AllowNoIcons=yes
 
-; Bo cai KHONG can quyen Administrator (INSTALL_LOCATIONS.md muc 1). swico.exe tu doi quyen khi CHAY (app.manifest:
-; requireAdministrator) de doc ban quyen/Defender/DISM - do la yeu cau cua cong cu, khong phai cua viec cai dat.
-PrivilegesRequired=lowest
+; Cong cu can quyen Administrator de doc ban quyen/Defender/DISM, nen cai dat
+; cho TOAN MAY. Dat o day de Inno hien hop UAC ngay tu dau thay vi de nguoi
+; dung cai xong roi moi phat hien khong chay duoc.
+PrivilegesRequired=admin
 ; "x64compatible" chi co tu Inno Setup 6.3 tro len; ban cu hon dung "x64".
 ; Runner cua GitHub co the mang bat ky ban 6.x nao, nen phai do phien ban thay
 ; vi gia dinh - viet cung mot trong hai gia tri se lam ISCC bao loi o ban kia.
@@ -116,9 +115,7 @@ vi.DesktopIconTask=Tạo lối tắt ngoài Màn hình nền
 en.DesktopIconTask=Create a desktop shortcut
 vi.LaunchAfterInstall=Chạy thử %1 ngay bây giờ
 en.LaunchAfterInstall=Run %1 now
-vi.OldMachineWideInstall=Phát hiện bản TsuSwico cũ cài cho cả máy (Program Files). Bản mới cài theo người dùng, không cần quyền quản trị.%n%nGỡ bản cũ ngay bây giờ? (Báo cáo đã quét không bị xoá.)
 vi.ViewReadme=Xem hướng dẫn sử dụng
-en.OldMachineWideInstall=An older machine-wide TsuSwico (Program Files) was found. The new version installs per user and needs no administrator rights.%n%nUninstall the old one now? (Scan reports are not deleted.)
 en.ViewReadme=View the user guide
 
 [Tasks]
@@ -150,9 +147,9 @@ Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}";           Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Registry]
-; Them {app} vao PATH cua NGUOI DUNG (HKCU). Kiem tra truoc bang NeedsAddPath() de
+; Them {app} vao PATH cua toan may. Kiem tra truoc bang NeedsAddPath() de
 ; khong noi trung duong dan khi nguoi dung cai de len ban cu.
-Root: HKCU; Subkey: "Environment"; \
+Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Session Manager\Environment"; \
     ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}"; \
     Tasks: addtopath; Check: NeedsAddPath(ExpandConstant('{app}'))
 
@@ -173,7 +170,9 @@ function NeedsAddPath(Param: string): Boolean;
 var
   OrigPath: string;
 begin
-  if not RegQueryStringValue(HKEY_CURRENT_USER, 'Environment', 'Path', OrigPath)
+  if not RegQueryStringValue(HKEY_LOCAL_MACHINE,
+    'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
+    'Path', OrigPath)
   then begin
     Result := True;
     Exit;
@@ -187,7 +186,9 @@ var
   OrigPath, NewPath: string;
   P: Integer;
 begin
-  if not RegQueryStringValue(HKEY_CURRENT_USER, 'Environment', 'Path', OrigPath)
+  if not RegQueryStringValue(HKEY_LOCAL_MACHINE,
+    'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
+    'Path', OrigPath)
   then Exit;
 
   NewPath := ';' + OrigPath + ';';
@@ -197,32 +198,13 @@ begin
   Delete(NewPath, P, Length(Param) + 1);
   NewPath := Copy(NewPath, 2, Length(NewPath) - 2);
 
-  RegWriteExpandStringValue(HKEY_CURRENT_USER, 'Environment', 'Path', NewPath);
+  RegWriteExpandStringValue(HKEY_LOCAL_MACHINE,
+    'SYSTEM\CurrentControlSet\Control\Session Manager\Environment',
+    'Path', NewPath);
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
     RemoveFromPath(ExpandConstant('{app}'));
-end;
-
-{ Ban cu (truoc RI1) cai THEO MAY vao Program Files + HKLM. Bo cai theo nguoi dung KHONG nang cap duoc no (khong co quyen
-  ghi), nen neu thay thi yeu cau go ban cu truoc - mot lan, roi cai ban moi theo nguoi dung. Du lieu bao cao nam o thu muc
-  nguoi dung chon nen KHONG bi dong toi. Khong tim thay/khong go duoc thi van cai ban moi (hai ban song song vo hai, ban moi
-  nam truoc trong PATH nguoi dung). }
-function InitializeSetup(): Boolean;
-var
-  Key, Uninst: string;
-  Code: Integer;
-begin
-  Result := True;
-  Key := 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{7C4E9B2A-5D31-4F86-9A0C-3E8B1D6F2A47}_is1';
-  if IsWin64 then
-    if not RegQueryStringValue(HKLM64, Key, 'UninstallString', Uninst) then Uninst := '';
-  if (Uninst = '') and not RegQueryStringValue(HKLM32, Key, 'UninstallString', Uninst) then Uninst := '';
-  if (Uninst <> '') and not WizardSilent then
-  begin
-    if MsgBox(CustomMessage('OldMachineWideInstall'), mbConfirmation, MB_YESNO) = IDYES then
-      ShellExec('runas', RemoveQuotes(Uninst), '/SILENT', '', SW_SHOW, ewWaitUntilTerminated, Code);
-  end;
 end;

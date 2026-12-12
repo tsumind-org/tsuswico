@@ -3,13 +3,16 @@ PackageIdentifier: tsumind.TsuSwico
 PackageVersion: {{VERSION}}
 MinimumOSVersion: 10.0.0.0
 InstallerType: inno
-Scope: user
+Scope: machine
 InstallModes:
   - interactive
   - silent
   - silentWithProgress
 UpgradeBehavior: install
 ReleaseDate: {{DATE}}
+# Cong cu doc ban quyen, Defender va chay DISM/SFC nen bat buoc can quyen
+# Administrator. Khai bao o day de winget xin nang quyen truoc khi chay setup.
+ElevationRequirement: elevatesSelf
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/tsumind-org/tsuswico/releases/download/v{{VERSION}}/tsuswico_{{VERSION}}_windows-x64-setup.exe
