@@ -7,7 +7,7 @@
 
 - **Không tài khoản, không đăng nhập:** phần mềm **không gửi dữ liệu nào của máy bạn đi đâu cả**. Nó thực hiện đúng
   **một** kết nối mạng - hỏi GitHub xem đã có phiên bản mới chưa - và kết nối đó tắt được bằng `--no-update-check`.
-  Không tạo tệp nào ngoài báo cáo bạn yêu cầu.
+  Không tạo tệp nào ngoài báo cáo bạn yêu cầu (trừ tệp cập nhật tạm khi bạn bấm "Cập nhật" và nhật ký khi bạn bật `--log-file`).
 - **Không mở trang web nào thay bạn:** phần mềm không tự mở trình duyệt tới địa chỉ Internet. Chỉ có báo cáo HTML cục bộ
   vừa ghi ra được mở bằng ứng dụng mặc định (trừ khi bạn dùng `--silent`/`--json-only`).
 

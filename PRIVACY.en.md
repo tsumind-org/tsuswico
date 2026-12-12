@@ -7,7 +7,7 @@
 
 - **No account, no sign-in:** the software **sends no data about your computer anywhere**. It makes exactly **one**
   network connection - asking GitHub whether a newer version exists - and that connection can be turned off with
-  `--no-update-check`. It creates no files besides the reports you ask for.
+  `--no-update-check`. It creates no files besides the reports you ask for (except the temporary update file when you click "Update", and the log when you pass `--log-file`).
 - **It opens no web page on your behalf:** the tool never opens a browser at an Internet address. Only the local HTML
   report it just wrote is opened with the default application (unless you use `--silent`/`--json-only`).
 
