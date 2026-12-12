@@ -228,7 +228,7 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [ ] 👤 Ảnh chụp icon `swico.exe` + bộ cài trên Windows thật (cần bản dựng Windows - kèm lần phát hành kế)
 - [x] Bước CI `check-logo-nen.py` - làm ở Phase SQ1 (bước "Cổng logo" trong `standards.yml`)
 
-## Phase SQ1 - Đồng bộ bộ quy ước 10.7.0 → 13.87.0 (12/12/2026) - chờ PR gộp
+## Phase SQ1 - Đồng bộ bộ quy ước 10.7.0 → 13.87.0 (12/12/2026) ✅ (#121)
 
 - [x] Commit 41 phiếu `logs/handover/` đang nằm ngoài git (nhánh riêng)
 - [x] `./scripts/sync-standards.sh --ref v13.87.0`; ghi lại tệp `.standards/` mất/đổi ảnh hưởng repo
