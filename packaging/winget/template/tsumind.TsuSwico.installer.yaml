@@ -9,6 +9,8 @@ InstallModes:
   - silent
   - silentWithProgress
 UpgradeBehavior: install
+# AppId trong packaging/innosetup/swico.iss + hau to _is1 cua Inno Setup.
+ProductCode: '{7C4E9B2A-5D31-4F86-9A0C-3E8B1D6F2A47}_is1'
 ReleaseDate: {{DATE}}
 # Cong cu doc ban quyen, Defender va chay DISM/SFC nen bat buoc can quyen
 # Administrator. Khai bao o day de winget xin nang quyen truoc khi chay setup.
