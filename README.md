@@ -126,8 +126,8 @@ nó tự nén bên trong, giờ thì không.
 
 ```powershell
 winget install --id tsudev.SWICO -e          # bộ cài, có sẵn trên Windows 10/11
-scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
-scoop install tsudev/tsuswico                # bản portable
+scoop bucket add tsumind https://tsumind.com/git/scoop-bucket
+scoop install tsumind/tsuswico                # bản portable
 ```
 
 Mã gói winget đang chuyển sang `tsumind.TsuSwico` (ADR-0004): lệnh trên dùng mã cũ `tsudev.SWICO` cho tới khi mã mới
