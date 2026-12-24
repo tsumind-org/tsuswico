@@ -36,8 +36,10 @@ VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Setup
 VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 
-DefaultDirName={autopf}\{#AppName}
-DefaultGroupName={#AppName}
+; Exe tu xin quyen quan tri (app.manifest) nen cai THEO MAY vao Program Files: thu muc nguoi dung ghi duoc cho phep ma
+; doc thay tep roi cho lan UAC ke (INSTALL_LOCATIONS.md muc 1A). Ban cu cai de giu nguyen thu muc va nhom cu.
+DefaultDirName={autopf}\TsuMIND\{#AppName}
+DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
 AllowNoIcons=yes
 
@@ -142,7 +144,8 @@ Type: files; Name: "{autodesktop}\Tsu Swico.lnk"
 
 [Icons]
 Name: "{group}\{#AppName}";                 Filename: "{app}\{#AppExeName}"
-Name: "{group}\{cm:ViewReadme}";            Filename: "{app}\README.md"
+; Nhom TsuMIND dung chung cho nhieu san pham nen ten loi tat phai co ten san pham.
+Name: "{group}\{#AppName} - {cm:ViewReadme}";            Filename: "{app}\README.md"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}";           Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 

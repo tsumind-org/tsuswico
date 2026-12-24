@@ -1,0 +1,14 @@
+{
+  "product": "tsuswico",
+  "platforms": [
+    "windows"
+  ],
+  "install_scope": "per-machine",
+  "admin_required": {
+    "reason": "Đọc bản quyền Windows, Defender và DISM cần quyền quản trị ngay khi mở; tệp chạy phải nằm ở nơi chỉ quản trị viên ghi được (INSTALL_LOCATIONS.md mục 1A).",
+    "manifest": "src/TsuMind.Audit.Cli/app.manifest"
+  },
+  "silent_update": {
+    "na": "App chỉ báo có bản mới và chỉ đường cập nhật (winget, Scoop, trang tải về); không tự tải, không tự chạy bộ cài. Bật cập nhật một chạm khi có khoá ký gói cập nhật riêng: docs/PLAN.md Phase RI2."
+  }
+}

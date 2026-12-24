@@ -1,13 +1,13 @@
 # Privacy statement
 
 **Applies to:** `TsuSwico` (the `swico.exe` CLI), from the release that removed accounts and TsuMIND Pro (GP1).
-**Updated:** 12/12/2026 · [Tiếng Việt](PRIVACY.md) (the Vietnamese text is authoritative)
+**Updated:** 24/12/2026 · [Tiếng Việt](PRIVACY.md) (the Vietnamese text is authoritative)
 
 ## Summary
 
 - **No account, no sign-in:** the software **sends no data about your computer anywhere**. It makes exactly **one**
   network connection - asking GitHub whether a newer version exists - and that connection can be turned off with
-  `--no-update-check`. It creates no files besides the reports you ask for (except the temporary update file when you click "Update", and the log when you pass `--log-file`).
+  `--no-update-check`. It creates no files besides the reports you ask for (except the log when you pass `--log-file`).
 - **It opens no web page on your behalf:** the tool never opens a browser at an Internet address. Only the local HTML
   report it just wrote is opened with the default application (unless you use `--silent`/`--json-only`).
 
@@ -25,8 +25,8 @@ and the computer, domain and signed-in user names. None of it is used as a devic
 
 On start-up the tool sends **one** GET request to
 `https://api.github.com/repos/tsumind-org/tsuswico/releases/latest`. Sent: the public IP address (unavoidable for any
-HTTP request) and `User-Agent: TsuSwico/<version>`. **Not sent:** anything the tool collects. If you choose "Update",
-the installer and `SHA256SUMS.txt` of that release are downloaded and the hash is **verified before running**.
+HTTP request) and `User-Agent: TsuSwico/<version>`. **Not sent:** anything the tool collects. The tool only
+reports the new version and how to update. It **never downloads or runs** an installer itself.
 `swico.exe --no-update-check` turns this off; the tool then makes **no network connection at all**.
 
 ## Data left by older releases
@@ -47,5 +47,5 @@ anywhere.
 ## Verify it yourself
 
 The source is public. All code that touches the network lives in **one file**:
-`src/TsuMind.Audit.Windows/UpdateAdapters.cs` (update check and download). A test guards against any route that opens a
+`src/TsuMind.Audit.Windows/UpdateAdapters.cs` (update check). A test guards against any route that opens a
 URL outside the app. Threat model: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).

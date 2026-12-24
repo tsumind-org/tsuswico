@@ -109,7 +109,7 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
       <p>Chạy quét không cần người ngồi máy, xem <a href="/huong-dan/trien-khai/">Triển khai hàng loạt</a>.</p>
 
       <h2 id="cap-nhat">Cập nhật</h2>
-      <p>Khi khởi động, chương trình hỏi GitHub xem đã có bản mới chưa. Có thì hiện hộp thoại một nút <strong>Cập nhật</strong>: tải, đối chiếu SHA-256, rồi chạy trình cài đặt. Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và bộ luật cũ có thể bỏ sót dấu hiệu mới. Không kiểm tra được (mất mạng, tường lửa chặn) thì vẫn quét bình thường kèm ghi chú.</p>
+      <p>Khi khởi động, chương trình hỏi GitHub xem đã có bản mới chưa. Có thì chương trình dừng và chỉ cách cập nhật: dùng winget, Scoop, hoặc tải bộ cài mới ở trang này, <a href="#kiem-tra">đối chiếu SHA-256</a> rồi cài đè. Chương trình không tự tải, không tự chạy bộ cài. Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và bộ luật cũ có thể bỏ sót dấu hiệu mới. Không kiểm tra được (mất mạng, tường lửa chặn) thì vẫn quét bình thường kèm ghi chú.</p>
       <p>Bộ luật phát hiện còn cập nhật được độc lập, không cần bản mới: xem <a href="/luat-phat-hien/">Bộ luật phát hiện</a>.</p>
 
       <h2 id="tu-build">Tự build từ mã nguồn</h2>

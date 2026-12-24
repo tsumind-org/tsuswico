@@ -16,7 +16,7 @@ public sealed record ReleaseInfo(
 /// </summary>
 public enum InstallKind
 {
-    /// <summary>Cai qua file setup - cap nhat duoc bang cach chay file setup moi.</summary>
+    /// <summary>Cai qua file setup - cap nhat bang trinh quan ly goi hoac file setup moi.</summary>
     Installed,
 
     /// <summary>
@@ -66,7 +66,7 @@ public sealed record UpdateCheckResult(
 
     /// <summary>
     /// Co chan quet, nhung cong cu KHONG tu cai duoc - nguoi dung phai tu tai
-    /// va thay the. Dung cho ban portable.
+    /// va cai. Hien dung cho MOI ban, toi khi goi cap nhat co chu ky rieng (Phase RI2).
     ///
     /// Tach rieng khoi <see cref="MustUpdate"/> co chu dich: van chan (bo luat
     /// cu van la bo luat cu), chi khac o chuyen cai dat duoc hay khong. Hien

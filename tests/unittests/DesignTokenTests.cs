@@ -36,8 +36,8 @@ public class DesignTokenTests
     {
         Assert.True(StyleBlock.Contains(DesignTokens.Color("light", "primary"), StringComparison.OrdinalIgnoreCase),
             "mau primary trong CSS lay tu .standards/tokens/design-tokens.json");
-        Assert.True(StyleBlock.Contains("'Inter'", StringComparison.Ordinal),
-            "font Inter lay tu token (DESIGN_SYSTEM.md muc 4)");
+        Assert.True(StyleBlock.Contains("'Be Vietnam Pro'", StringComparison.Ordinal),
+            "font Be Vietnam Pro lay tu token (DESIGN_SYSTEM.md muc 4)");
         Assert.True(StyleBlock.Contains("--radius-lg:" + DesignTokens.ShapeRadii[DesignTokens.ProductShape].Lg, StringComparison.Ordinal),
             "thang radius lay tu bo bo goc cua san pham (shape)");
     }

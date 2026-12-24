@@ -102,6 +102,6 @@ public sealed class UpdateChecker
         return new UpdateCheckResult(UpdateStatus.UpdateRequired, current, latest,
             Loc.T($"Đã có phiên bản mới {latest.Version} (bạn đang dùng {current}).",
                   $"Version {latest.Version} is available (you are using {current})."),
-            CanSelfInstall: true);
+            CanSelfInstall: false);   // chua co khoa ky goi cap nhat rieng (Phase RI2): khong tu tai, khong tu chay
     }
 }

@@ -29,8 +29,8 @@ public class LoiRaNgoaiAppTests
 
     // Tep duoc phep chua URL http(s): kiem tra phien ban (GitHub), hang so ten mien, namespace XML cua XLSX.
     private static readonly string[] UrlAllowed = { "UpdateAdapters.cs", "Domains.cs", "XlsxWriter.cs" };
-    // Tep duoc phep goi Process.Start/ShellExecute: chay DISM/SFC..., cai ban cap nhat, mo bao cao cuc bo.
-    private static readonly string[] ProcAllowed = { "WindowsAdapters.cs", "UpdateAdapters.cs", "SystemBrowser.cs" };
+    // Tep duoc phep goi Process.Start/ShellExecute: chay DISM/SFC..., mo bao cao cuc bo.
+    private static readonly string[] ProcAllowed = { "WindowsAdapters.cs", "SystemBrowser.cs" };
 
     private static string StripComments(string t)
         => Regex.Replace(Regex.Replace(t, @"/\*.*?\*/", "", RegexOptions.Singleline), @"(?<!:)//[^\n]*", "");

@@ -271,10 +271,10 @@ hỏng lần quét**. Chi tiết: [`docs/DETECTION-RULES.md`](docs/DETECTION-RUL
 > Đây **không phải** bảo mật bằng che giấu - mã nguồn công khai nên luật cũng
 > công khai. Thứ thay đổi là **tốc độ cập nhật**.
 
-## Tự động cập nhật
+## Kiểm tra bản mới
 
-Khi khởi động, công cụ hỏi GitHub xem đã có phiên bản mới chưa. Nếu có, hiện hộp
-thoại một nút **"Cập nhật"** - tải, **đối chiếu SHA-256**, rồi chạy trình cài đặt.
+Khi khởi động, công cụ hỏi GitHub xem đã có phiên bản mới chưa. Nếu có, công cụ dừng
+và chỉ cách cập nhật: qua winget, Scoop hoặc tải bộ cài. Công cụ không tự tải, không tự chạy bộ cài.
 Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và một
 bộ luật lỗi thời có thể bỏ sót dấu hiệu mới.
 

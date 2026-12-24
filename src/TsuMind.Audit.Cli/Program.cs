@@ -5,6 +5,7 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using TsuMind.Audit.Core;
 using TsuMind.Audit.Core.Cli;
 using TsuMind.Audit.Core.Localization;
 using TsuMind.Audit.Core.Logging;
@@ -211,7 +212,7 @@ public static partial class Program
                 return null;
 
             case UpdateStatus.UpdateRequired:
-                return HandleUpdateRequired(opts, result);
+                return HandleUpdateRequired(opts, result, kind);
 
             default:
                 return null;
@@ -219,7 +220,7 @@ public static partial class Program
     }
 
     [SupportedOSPlatform("windows")]
-    private static int HandleUpdateRequired(CliOptions opts, UpdateCheckResult result)
+    private static int HandleUpdateRequired(CliOptions opts, UpdateCheckResult result, InstallKind kind)
     {
         Warn($"\n=== {result.Message} ===");
 
@@ -233,9 +234,7 @@ public static partial class Program
             return UpdateBlocked();
         }
 
-        // BAN PORTABLE: khong co gi de "bam Cap nhat" ca. Hien mot hop thoai
-        // mot nut o day la noi doi voi nguoi dung - bam vao khong cai duoc gi.
-        if (result.MustUpdateManually)
+        if (kind == InstallKind.Portable)
         {
             Warn(Loc.T("Bản portable không tự cập nhật được. Hãy làm thủ công:",
                        "The portable edition cannot update itself. Please do it manually:"));
@@ -247,31 +246,14 @@ public static partial class Program
             return UpdateBlocked();
         }
 
-        if (!UpdatePrompt.AskToUpdate(result))
-        {
-            Warn(Loc.T("Bạn đã đóng hộp thoại mà không cập nhật. Không thể tiếp tục quét.",
-                       "You closed the dialog without updating. Scanning cannot continue."));
-            Warn(Loc.T("Tải bản mới tại: ", "Download the new version at: ") + result.Latest?.PageUrl);
-            return UpdateBlocked();
-        }
-
-        var installer = UpdateInstaller.DownloadAndVerify(result.Latest!, Info, out var failure);
-        if (installer is null)
-        {
-            Warn(Loc.T("Cập nhật KHÔNG thành công: ", "Update FAILED: ") + failure);
-            Warn(Loc.T("Vui lòng tải và cài thủ công tại: ", "Please download and install manually from: ") + result.Latest?.PageUrl);
-            return UpdateBlocked();
-        }
-
-        if (!UpdateInstaller.Launch(installer, out var launchError))
-        {
-            Warn(Loc.T("Không chạy được file cài đặt: ", "Could not start the installer: ") + launchError);
-            Warn(Loc.T("File đã tải và đã xác minh nằm tại: ", "The downloaded, verified file is at: ") + installer);
-            return UpdateBlocked();
-        }
-
-        Info(Loc.T("\nĐã khởi động trình cài đặt. Sau khi cài xong, hãy chạy lại công cụ.",
-                   "\nThe installer has started. Run the tool again once it finishes."));
+        // BAN DA CAI: cong cu KHONG tu tai va tu chay file cai dat. Tien trinh nay co quyen quan tri; ma bam nam cung cho
+        // voi file tai ve thi khong chung minh duoc nguon goc. Bat lai khi goi cap nhat co chu ky rieng (Phase RI2).
+        Warn(Loc.T("Cập nhật rồi chạy lại công cụ:", "Update, then run the tool again:"));
+        Warn(Loc.T("  - Cài bằng winget hoặc Scoop: cập nhật bằng chính trình quản lý gói đó.",
+                   "  - Installed with winget or Scoop: update with that package manager."));
+        Warn(Loc.T("  - Cài bằng file setup: tải bản mới, đối chiếu SHA-256 rồi cài đè. Hướng dẫn: ",
+                   "  - Installed with the setup file: download the new version, check its SHA-256, then install over it. Guide: ")
+             + Domains.ProductSite + "/tai-ve/#cap-nhat");
         return UpdateBlocked();
     }
 

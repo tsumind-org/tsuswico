@@ -20,7 +20,17 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
 jobs:
+  # INSTALL_LOCATIONS.md + APP_INTEGRITY.md 8.1: truot cong cai dat/cap nhat thi khong dung, khong tao Release.
+  cong-cai-dat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: bash .standards/scripts/check-install-update.sh
+
   release:
+    needs: cong-cai-dat
     outputs:
       tag: v${{ steps.ver.outputs.version }}
     permissions:

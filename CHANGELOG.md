@@ -6,8 +6,14 @@
 
 ## [Chưa phát hành]
 
+### Bảo mật
+
+- Công cụ không còn tự tải và tự chạy bộ cài bằng quyền quản trị. Có bản mới thì dừng quét và chỉ cách cập nhật
+  qua winget, Scoop hoặc trang tải về. Cập nhật một chạm trở lại khi có khoá ký gói cập nhật riêng.
+
 ### Thay đổi
 
+- Bản cài mới nằm ở `%ProgramFiles%\TsuMIND\TsuSwico`, nhóm Start Menu `TsuMIND`. Cài đè bản cũ thì giữ thư mục cũ.
 - **Gỡ TsuMIND Pro (GP1)**: bỏ tài khoản và các lệnh `swico login|logout|account`, nhắc gia hạn, DPAPI, mọi kết nối tới
   `tsudev.com`. Kết nối mạng duy nhất còn lại là kiểm tra phiên bản mới. Dữ liệu cũ (`%LOCALAPPDATA%\TsuMIND\TsuSwico\`)
   không còn được đọc/gửi, có thể xoá tay. Không có lối mở URL ra ngoài ứng dụng (có test canh).
