@@ -14,12 +14,18 @@
     "cai-bang-lenh": "node scripts/cai-bang-lenh.mjs"
   },
   "dependencies": {
-    "astro": "7.4.13",
-    "marked": "18.3.0"
+    "astro": "7.5.1",
+    "marked": "18.4.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "playwright": "1.65.1",
-    "wrangler": "4.169.0"
+    "playwright": "1.66.0",
+    "wrangler": "4.173.1"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "ws": "^8.23.0"
   }
 }
