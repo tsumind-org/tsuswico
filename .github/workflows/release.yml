@@ -293,7 +293,7 @@ jobs:
             không cần cài đặt, không đụng tới registry.
 
             Hoặc cài bằng lệnh: `winget install --id tsudev.SWICO -e` hoặc
-            `scoop install tsudev/tsuswico` (sau `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket`).
+            `scoop install tsumind/tsuswico` (sau `scoop bucket add tsumind https://tsumind.com/git/scoop-bucket`).
 
             ## Xác minh file tải về
 

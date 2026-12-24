@@ -34,8 +34,8 @@ only network call is the check for a newer version, which can be turned off with
 
 ```powershell
 winget install --id tsudev.SWICO -e          # installer, Windows 10/11
-scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
-scoop install tsudev/tsuswico                # portable
+scoop bucket add tsumind https://tsumind.com/git/scoop-bucket
+scoop install tsumind/tsuswico                # portable
 ```
 
 Or download from [Releases](https://github.com/tsumind-org/tsuswico/releases): the installer
