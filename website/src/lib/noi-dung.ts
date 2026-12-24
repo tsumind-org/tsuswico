@@ -154,7 +154,8 @@ export function mucMd(tepMd: string, ten: string[]): string {
 /** `soMuc` phiên bản gần nhất của CHANGELOG (bỏ các khối "Chưa phát hành": việc nội bộ chưa tới tay người dùng). */
 export function changelogMoiNhat(soMuc: number): string {
   const md = docTep('CHANGELOG.md');
-  return md.split(/^(?=## \[)/m).filter((k) => /^## \[\d/.test(k)).slice(0, soMuc).join('');
+  return md.split(/^(?=## \[)/m).filter((k) => /^## \[\d/.test(k)).slice(0, soMuc).join('')
+    .replace(/`(?:tsumind-org|tsudev-org|tsudev-tsudev)\/[\w.-]+`/g, 'kho mã nguồn'); // TMNC-EXCEPTION: tên repo cũ không hiện trên trang (HD-0248)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
