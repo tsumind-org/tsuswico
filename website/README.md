@@ -49,6 +49,9 @@ miền riêng của Pages cần thêm bản ghi CNAME, mà phiên đăng nhập 
 của Workers tự tạo bản ghi DNS và chứng chỉ với quyền `workers:write` sẵn có. Cả hai đều miễn phí; `_headers`,
 trang 404 và đường dẫn có `/` cuối hoạt động như nhau. Dự án Pages tạm đã xóa.
 
+Đường deploy chính: workflow `deploy-website.yml` chạy mỗi lần gộp `main` (Environment `production`, HD-0253); sau khi phát hành bản mới
+thì chạy tay workflow đó. Lệnh tại máy dưới đây chỉ còn cho khẩn cấp.
+
 Triển khai: `../scripts/deploy-website.sh --kiem` (chỉ đọc: token dự án đúng tài khoản ghim, báo host sẽ THÊM/GỠ) rồi
 `../scripts/deploy-website.sh` (build + `wrangler deploy` + đo mọi host = 200). Token theo dự án
 (`~/.config/tsumind/tsuswico-cloudflare.env`, dự phòng `cloudflare.env`), KHÔNG dùng `wrangler login` chung.
