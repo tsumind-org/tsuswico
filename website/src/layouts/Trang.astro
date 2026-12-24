@@ -4,7 +4,7 @@ import '../styles/fonts.css';
 import '../../../.standards/tokens/tokens.css';
 import '../../../.standards/tokens/products.css';
 import '../styles/site.css';
-import { HE_SINH_THAI, REPO_URL, SAN_PHAM, SITE, UNG_HO_URL } from '../lib/noi-dung';
+import { HE_SINH_THAI, SAN_PHAM, SITE } from '../lib/noi-dung';
 
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
@@ -76,7 +76,6 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--phu nut--nho" href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn</a>
           <a class="nut nut--chinh nut--nho" href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
         </div>
       </div>
@@ -95,17 +94,15 @@ const dangO = (href: string) => duongDan.startsWith(href);
             <p>TsuSwico là phần mềm mã nguồn mở, phát hành theo
               <a href="/ban-quyen/">giấy phép Apache 2.0</a>. Báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết
               luận pháp lý.</p>
-            <p>Miễn phí, mã nguồn mở, không bán gì và không có tài khoản. Muốn ủng hộ tính năng mới:
-              <a href={UNG_HO_URL} target="_blank" rel="noopener noreferrer">tsumind.com/ung-ho</a>.</p>
+            <p>Miễn phí, mã nguồn mở, không bán gì và không có tài khoản.</p>
             <p>Thuộc hệ sinh thái <a href={HE_SINH_THAI} target="_blank" rel="noopener noreferrer">TsuMIND</a>
-              (trước đây là TsuDEV) - sản phẩm và công cụ phần mềm tại tsudev.com.</p> {/* TMNC-EXCEPTION: câu chuyển tiếp ECOSYSTEM_IDENTITY 4.4 */}
+              - sản phẩm và công cụ phần mềm tại tsumind.com.</p>
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
               <li><a href={`${HE_SINH_THAI}/terms`} target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
               <li><a href={`${HE_SINH_THAI}/privacy`} target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
-              <li><a href={`${HE_SINH_THAI}/projects`} target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
-              <li><a href={UNG_HO_URL} target="_blank" rel="noopener noreferrer">Ủng hộ TsuMIND</a></li>
+              <li><a href={`${HE_SINH_THAI}/apps`} target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
             </ul>
           </nav>
           <nav aria-label="Dự án">
@@ -113,8 +110,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
               <li><a href="/nhat-ky/">Nhật ký thay đổi</a></li>
               <li><a href="/dieu-khoan/">Thỏa thuận sử dụng (EULA)</a></li>
               <li><a href="/ban-quyen/">Bản quyền</a></li>
-              <li><a href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn</a></li>
-              <li><a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Báo lỗi, góp ý</a></li>
+              <li><a href="mailto:contact@tsumind.com?subject=TsuSwico">Báo lỗi, góp ý</a></li>
             </ul>
           </nav>
         </div>

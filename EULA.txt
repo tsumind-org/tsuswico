@@ -78,7 +78,8 @@ Nếu không kiểm tra được phiên bản (mất mạng, tường lửa ch�
 bình thường và ghi chú điều đó vào báo cáo - việc chặn trong trường hợp này sẽ
 làm phần mềm vô dụng đúng ở nơi cần nó nhất.
 
-File cài đặt tải về luôn được đối chiếu mã băm SHA-256 trước khi chạy.
+Phần mềm không tự tải và không tự chạy trình cài đặt. Trang Tải về công bố mã
+băm SHA-256 của từng tệp để bạn đối chiếu trước khi chạy.
 
 
 6. YÊU CẦU QUYỀN QUẢN TRỊ
@@ -98,6 +99,5 @@ nào, dù rõ ràng hay ngụ ý, theo đúng quy định tại mục 7 và 8 c�
 8. MÃ NGUỒN
 
 Toàn bộ mã nguồn được công khai. Bạn có thể tự kiểm chứng mọi điều nêu trên -
-đặc biệt là cam kết ở mục 4 - bằng cách đọc mã nguồn tại:
-
-https://github.com/tsumind-org/tsuswico
+đặc biệt là cam kết ở mục 4 - bằng cách đọc mã nguồn. Cần địa chỉ mã nguồn, hãy
+viết tới contact@tsumind.com.
