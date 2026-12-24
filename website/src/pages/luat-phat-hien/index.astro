@@ -1,6 +1,6 @@
 ---
 import TaiLieu from '../../components/TaiLieu.astro';
-import { boLuat, renderMd, REPO_URL, TEP_LUAT } from '../../lib/noi-dung';
+import { boLuat, renderMd } from '../../lib/noi-dung';
 
 // Đọc thẳng tệp luật đóng kèm trong exe lúc build: trang không bao giờ lệch bộ luật thật.
 const luat = boLuat();
@@ -28,7 +28,7 @@ const mucLuc = [
   <ul>
     <li>Phiên bản: <strong>{luat.version}</strong>, cập nhật {luat.updatedUtc.slice(0, 10).split('-').reverse().join('/')}.</li>
     <li>Ghi chú: {luat.notes}</li>
-    <li><a href="/luat-phat-hien/detection-rules.json" download>Tải detection-rules.json</a> hoặc xem <a href={`${REPO_URL}/blob/main/${TEP_LUAT}`} target="_blank" rel="noopener noreferrer">mã nguồn trên GitHub</a>.</li>
+    <li><a href="/luat-phat-hien/detection-rules.json" download>Tải detection-rules.json</a>.</li>
   </ul>
   <p>Dùng bộ luật mới mà không cần cài lại chương trình: đặt tệp cạnh <code>swico.exe</code>, hoặc chỉ đường dẫn:</p>
   <pre tabindex="0"><code>swico.exe --rules .\detection-rules.json</code></pre>
