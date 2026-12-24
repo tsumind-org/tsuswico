@@ -1,4 +1,4 @@
-# Chức năng tự cập nhật
+# Kiểm tra bản mới
 
 ## Vì sao bắt buộc cập nhật
 

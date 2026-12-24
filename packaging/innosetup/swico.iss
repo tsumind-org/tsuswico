@@ -141,6 +141,10 @@ Type: files; Name: "{group}\Tsu Swico.lnk"
 Type: files; Name: "{group}\Gỡ cài đặt Tsu Swico.lnk"
 Type: files; Name: "{group}\Uninstall Tsu Swico.lnk"
 Type: files; Name: "{autodesktop}\Tsu Swico.lnk"
+; Loi tat huong dan truoc day khong co ten san pham. Chi xoa trong nhom rieng cua TsuSwico: nhom chung TsuMIND co the co
+; loi tat trung ten cua san pham khac.
+Type: files; Name: "{group}\Xem hướng dẫn sử dụng.lnk"; Check: NhomRieng
+Type: files; Name: "{group}\View the user guide.lnk"; Check: NhomRieng
 
 [Icons]
 Name: "{group}\{#AppName}";                 Filename: "{app}\{#AppExeName}"
@@ -167,6 +171,12 @@ Filename: "{app}\{#AppExeName}"; Parameters: "--help"; \
 Type: dirifempty; Name: "{app}"
 
 [Code]
+{ Nhom Start Menu la nhom rieng cua TsuSwico (ban cai cu), khong phai nhom chung TsuMIND. }
+function NhomRieng: Boolean;
+begin
+  Result := CompareText(ExtractFileName(ExpandConstant('{group}')), 'TsuMIND') <> 0;
+end;
+
 { Kiem tra duong dan da co trong PATH chua. So sanh co bao boc dau cham phay
   va chu thuong hai dau de tranh khop nham voi duong dan chi trung mot phan. }
 function NeedsAddPath(Param: string): Boolean;

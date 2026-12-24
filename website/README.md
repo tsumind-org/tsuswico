@@ -10,7 +10,7 @@ của `wrangler.jsonc`). Tên miền trong mã: MỘT chỗ `src/lib/ten-mien.mj
 
   | Trang | Nguồn |
   | --- | --- |
-  | `/huong-dan/` | các mục `Cách dùng`, `Kết quả đầu ra`, `Tự động cập nhật`, `Đánh số phiên bản` của `README.md` |
+  | `/huong-dan/` | các mục `Cách dùng`, `Kết quả đầu ra`, `Kiểm tra bản mới`, `Đánh số phiên bản` của `README.md` |
   | `/luat-phat-hien/` | `src/TsuMind.Audit.Core/Rules/detection-rules.json` + `docs/DETECTION-RULES.md` |
   | `/quyen-rieng-tu/`, `/dieu-khoan/` | `PRIVACY.md`, `EULA.txt` |
   | `/nhat-ky/`, `/ban-quyen/` | `CHANGELOG.md` (6 bản gần nhất), `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` |

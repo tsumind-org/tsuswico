@@ -316,7 +316,7 @@ jobs:
 
             Hai bản đó không tự nhận ra khuôn số hiệu mới (`docs/adr/0003-khuon-phat-hanh-v1-khong-cau-noi.md`).
             Cập nhật một lần bằng `winget upgrade tsudev.SWICO`, `scoop update tsuswico` hoặc tải tay bộ cài ở trên;
-            từ bản này trở đi tự cập nhật bình thường.
+            các bản sau app chỉ báo có bản mới, bạn cập nhật bằng cùng cách.
 
             ## Lưu ý
 

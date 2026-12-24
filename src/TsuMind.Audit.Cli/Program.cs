@@ -168,8 +168,8 @@ public static partial class Program
     ///
     /// BON TINH HUONG, BON CACH XU LY KHAC NHAU:
     ///
-    ///  1. Co ban moi + ban DA CAI + chay tuong tac -> hien hop thoai mot nut,
-    ///     cap nhat xong roi thoat. Nguoi dung se chay lai ban moi.
+    ///  1. Co ban moi + ban DA CAI + chay tuong tac -> chi cach cap nhat roi thoat.
+    ///     App khong tu tai, khong tu chay bo cai (Phase RI2).
     ///  2. Co ban moi + dang chay --silent  -> KHONG hien hop thoai (se treo
     ///     cung tien trinh trien khai tu dong), thoat voi ma 30.
     ///  3. Co ban moi + ban PORTABLE -> chan lai nhung KHONG hien hop thoai va
@@ -230,7 +230,7 @@ public static partial class Program
             // bam nut, va tien trinh trien khai se treo vo thoi han.
             Warn(Loc.T("Chế độ --silent: không hiện hộp thoại. Cập nhật rồi chạy lại.",
                        "--silent mode: no dialog shown. Update, then run again."));
-            Warn(Loc.T("Tải bản mới tại: ", "Download the new version at: ") + result.Latest?.PageUrl);
+            Warn(Loc.T("Tải bản mới tại: ", "Download the new version at: ") + Domains.ProductSite + "/tai-ve/#cap-nhat");
             return UpdateBlocked();
         }
 
