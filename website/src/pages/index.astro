@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, boLuat, mb, RELEASES_URL } from '../lib/noi-dung';
+import { banMoiNhat, boLuat, mb } from '../lib/noi-dung';
 import { machInPhanTu } from '../lib/mach-in.mjs';
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
@@ -141,7 +141,6 @@ const tinhNang = [
       <div class="mo-dau__nut">
         <a class="nut nut--chinh" href="/tai-ve/">Tải về</a>
         <a class="nut nut--phu" href="/huong-dan/">Hướng dẫn sử dụng</a>
-        <a class="nut nut--phu" href={RELEASES_URL} target="_blank" rel="noopener noreferrer">Trang phát hành trên GitHub</a>
       </div>
     </div>
   </section>

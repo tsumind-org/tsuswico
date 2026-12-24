@@ -23,7 +23,7 @@ namespace TsuMind.Audit.Windows;
 public sealed class GitHubUpdateFeed : IUpdateFeed
 {
     private const string LatestReleaseApi =
-        "https://api.github.com/repos/tsumind-org/tsuswico/releases/latest";
+        "https://api.github.com/repos/tsumind-org/tsuswico/releases/latest"; // GHLINK-MAY: hỏi phiên bản mới, tắt bằng --no-update-check
 
     private readonly TimeSpan _timeout;
     private readonly string _userAgent;

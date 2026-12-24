@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, mb, RELEASES_URL, REPO, REPO_URL } from '../lib/noi-dung';
+import { banMoiNhat, mb } from '../lib/noi-dung';
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
 const ban = await banMoiNhat();
@@ -17,19 +17,18 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
         <li><a href="#kiem-tra">Kiểm tra tệp</a></li>
         <li><a href="#cai-dat">Cài đặt</a></li>
         <li><a href="#cap-nhat">Cập nhật</a></li>
-        <li><a href="#tu-build">Tự build</a></li>
       </ul>
     </nav>
     <article class="van-ban">
       {ban ? (
         <>
           <h1>Tải TsuSwico {ban.phienBan}</h1>
-          <p>Phát hành ngày {ban.ngay}. Mọi gói được GitHub Actions build từ mã nguồn công khai; trang này chỉ dẫn tới <a href={ban.url} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>, không lưu bản sao.</p>
+          <p>Phát hành ngày {ban.ngay}. Mọi gói do máy chủ dựng tự động tạo ra, kèm mã SHA-256 để bạn đối chiếu.</p>
         </>
       ) : (
         <>
           <h1>Tải TsuSwico</h1>
-          <div class="chu-y"><p><strong>Bản phát hành đầu tiên đang được chuẩn bị.</strong> Khi có, danh sách gói kèm SHA-256 hiện ngay tại đây và ở <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>.</p></div>
+          <div class="chu-y"><p><strong>Bản phát hành đầu tiên đang được chuẩn bị.</strong> Khi có, danh sách gói kèm SHA-256 hiện ngay tại đây.</p></div>
         </>
       )}
 
@@ -51,8 +50,7 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
           ))}
         </section>
       ))}
-      <p>Khi chạy, TsuSwico xin quyền Administrator vì các bước đọc bản quyền cần quyền đó. Mã nguồn gói:
-        {caiBangLenh.nhom.flatMap((n) => n.kenh).filter((k) => k.nguon).map((k, i) => <>{i > 0 && ', '}<a href={k.nguon} target="_blank" rel="noopener noreferrer">{k.kenh}</a></>)}.</p>
+      <p>Khi chạy, TsuSwico xin quyền Administrator vì các bước đọc bản quyền cần quyền đó.</p>
       <p class="an-di" aria-live="polite" id="chep-trang-thai"></p>
       <script is:inline src="/chep.js" defer></script>
 
@@ -94,7 +92,7 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
       <p>Mỗi bản phát hành có tệp <code>SHA256SUMS.txt</code>. So mã SHA-256 của tệp bạn tải với mã ở trên hoặc trong tệp đó. PowerShell:</p>
       <pre tabindex="0"><code>Get-FileHash .\{vd} -Algorithm SHA256</code></pre>
       <div class="chu-y">
-        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
+        <p><strong>Chỉ tải từ trang này hoặc cài bằng lệnh ở trên.</strong> Mọi trang khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
         <p>Bản Windows chưa có chứng thư Authenticode (đang chờ duyệt chương trình ký mã miễn phí) nên SmartScreen có thể cảnh báo ở lần chạy đầu: chọn <em>Thông tin thêm</em>, rồi <em>Vẫn chạy</em> sau khi đã kiểm SHA-256.</p>
       </div>
 
@@ -111,13 +109,6 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
       <h2 id="cap-nhat">Cập nhật</h2>
       <p>Khi khởi động, chương trình hỏi GitHub xem đã có bản mới chưa. Có thì chương trình dừng và chỉ cách cập nhật: dùng winget, Scoop, hoặc tải bộ cài mới ở trang này, <a href="#kiem-tra">đối chiếu SHA-256</a> rồi cài đè. Chương trình không tự tải, không tự chạy bộ cài. Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và bộ luật cũ có thể bỏ sót dấu hiệu mới. Không kiểm tra được (mất mạng, tường lửa chặn) thì vẫn quét bình thường kèm ghi chú.</p>
       <p>Bộ luật phát hiện còn cập nhật được độc lập, không cần bản mới: xem <a href="/luat-phat-hien/">Bộ luật phát hiện</a>.</p>
-
-      <h2 id="tu-build">Tự build từ mã nguồn</h2>
-      <p>Cần .NET SDK 8. Phần lõi (logic quét, chấm điểm, dựng báo cáo) build và chạy test được cả trên Linux, macOS.</p>
-      <pre tabindex="0"><code>git clone {REPO_URL}.git
-cd tsuswico
-dotnet test tests/unittests
-dotnet publish src/TsuMind.Audit.Cli -c Release -r win-x64</code></pre>
     </article>
   </div>
 </Trang>

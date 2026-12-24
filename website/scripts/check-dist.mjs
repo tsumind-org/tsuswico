@@ -59,6 +59,11 @@ function kiemTra(tep, html) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
+  // Không dẫn người dùng tới GitHub của hệ, không kêu gọi góp tiền (ADR-0046, ADR-0047, HD-0248).
+  for (const m of html.matchAll(/href="([^"]*)"/g)) {
+    if (/github(usercontent)?\.com\/(tsumind-org|tsudev-org|tsudev-tsudev|tsumind-dev|tsumind-tsudev)\b/i.test(m[1])) loi.push(`${ten}: liên kết GitHub của hệ: ${m[1]}`); // TMNC-EXCEPTION: nhận cả tên cũ
+    if (/ung-ho|donate|sponsor/i.test(m[1])) loi.push(`${ten}: liên kết kêu gọi góp tiền: ${m[1]}`);
+  }
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) lienKet.push([ten, m[1]]);
 }
 duyet(dist);
@@ -90,7 +95,10 @@ if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
   };
   if (existsSync(join(dist, 'bao-cao-mau/xem'))) duyetBaoCao(join(dist, 'bao-cao-mau/xem'));
 }
+const DONG_TAI = '/tai/:the/:tep https://github.com/tsumind-org/tsuswico/releases/download/:the/:tep 302'; // GHLINK-MAY: đích của nút tải, lớp máy
+if (!readFileSync(join(dist, '_redirects'), 'utf8').split('\n').includes(DONG_TAI)) loi.push(`/_redirects: thiếu dòng ${DONG_TAI}`);
 for (const [ten, duong] of lienKet) {
+  if (/^\/tai\/v[0-9][^/]*\/[\w.+-]+$/.test(duong)) continue; // nút tải: _redirects chuyển tiếp, không có tệp trong dist
   const dich = join(dist, decodeURI(duong));
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
 }
