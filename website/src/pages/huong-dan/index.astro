@@ -3,14 +3,14 @@ import TaiLieu from '../../components/TaiLieu.astro';
 import { mucMd, renderMd } from '../../lib/noi-dung';
 
 // Một nguồn: các mục này lấy nguyên văn từ README.md của repo. Sửa ở README, không sửa ở đây.
-const MUC = ['Cách dùng', 'Kết quả đầu ra', 'Tự động cập nhật', 'Đánh số phiên bản'];
+const MUC = ['Cách dùng', 'Kết quả đầu ra', 'Kiểm tra bản mới', 'Đánh số phiên bản'];
 const { html } = renderMd('README.md', { md: mucMd('README.md', MUC) });
 const mucLuc = [
   { id: 'cách-dùng', ten: 'Cách dùng' },
   { id: 'theo-dõi-tiến-trình-khi-đang-quét', ten: 'Theo dõi tiến trình' },
   { id: 'mã-thoát-cho-tích-hợp-rmmgiám-sát', ten: 'Mã thoát' },
   { id: 'kết-quả-đầu-ra', ten: 'Kết quả đầu ra' },
-  { id: 'tự-động-cập-nhật', ten: 'Tự động cập nhật' },
+  { id: 'tự-động-cập-nhật', ten: 'Kiểm tra bản mới' },
   { id: 'đánh-số-phiên-bản', ten: 'Đánh số phiên bản' },
 ];
 ---
