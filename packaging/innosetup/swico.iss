@@ -36,8 +36,10 @@ VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Setup
 VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 
-DefaultDirName={autopf}\{#AppName}
-DefaultGroupName={#AppName}
+; Exe tu xin quyen quan tri (app.manifest) nen cai THEO MAY vao Program Files: thu muc nguoi dung ghi duoc cho phep ma
+; doc thay tep roi cho lan UAC ke (INSTALL_LOCATIONS.md muc 1A). Ban cu cai de giu nguyen thu muc va nhom cu.
+DefaultDirName={autopf}\TsuMIND\{#AppName}
+DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
 AllowNoIcons=yes
 
@@ -139,10 +141,15 @@ Type: files; Name: "{group}\Tsu Swico.lnk"
 Type: files; Name: "{group}\Gỡ cài đặt Tsu Swico.lnk"
 Type: files; Name: "{group}\Uninstall Tsu Swico.lnk"
 Type: files; Name: "{autodesktop}\Tsu Swico.lnk"
+; Loi tat huong dan truoc day khong co ten san pham. Chi xoa trong nhom rieng cua TsuSwico: nhom chung TsuMIND co the co
+; loi tat trung ten cua san pham khac.
+Type: files; Name: "{group}\Xem hướng dẫn sử dụng.lnk"; Check: NhomRieng
+Type: files; Name: "{group}\View the user guide.lnk"; Check: NhomRieng
 
 [Icons]
 Name: "{group}\{#AppName}";                 Filename: "{app}\{#AppExeName}"
-Name: "{group}\{cm:ViewReadme}";            Filename: "{app}\README.md"
+; Nhom TsuMIND dung chung cho nhieu san pham nen ten loi tat phai co ten san pham.
+Name: "{group}\{#AppName} - {cm:ViewReadme}";            Filename: "{app}\README.md"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}";           Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
@@ -164,6 +171,12 @@ Filename: "{app}\{#AppExeName}"; Parameters: "--help"; \
 Type: dirifempty; Name: "{app}"
 
 [Code]
+{ Nhom Start Menu la nhom rieng cua TsuSwico (ban cai cu), khong phai nhom chung TsuMIND. }
+function NhomRieng: Boolean;
+begin
+  Result := CompareText(ExtractFileName(ExpandConstant('{group}')), 'TsuMIND') <> 0;
+end;
+
 { Kiem tra duong dan da co trong PATH chua. So sanh co bao boc dau cham phay
   va chu thuong hai dau de tranh khop nham voi duong dan chi trung mot phan. }
 function NeedsAddPath(Param: string): Boolean;

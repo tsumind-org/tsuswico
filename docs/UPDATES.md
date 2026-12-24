@@ -1,4 +1,4 @@
-# Chức năng tự cập nhật
+# Kiểm tra bản mới
 
 ## Vì sao bắt buộc cập nhật
 
@@ -13,7 +13,7 @@ Vì vậy khi phát hiện có bản mới, công cụ **chặn lần quét** ch
 | Tình huống | Xử lý | Mã thoát |
 |---|---|---|
 | Đã là bản mới nhất | Quét bình thường | theo kết quả quét |
-| **Có bản mới**, bản **đã cài**, chạy tương tác | Hộp thoại một nút **"Cập nhật"** → tải, xác minh, cài | `30` |
+| **Có bản mới**, bản **đã cài**, chạy tương tác | Chỉ cách cập nhật: winget, Scoop hoặc trang tải về | `30` |
 | **Có bản mới**, chạy `--silent` | **Không** hộp thoại, thoát ngay | `30` |
 | **Có bản mới**, bản **portable** | **Không** hộp thoại, chỉ rõ chỗ tải bản portable mới | `30` |
 | **Không kiểm tra được** | ⚠️ **Quét bình thường** kèm ghi chú | theo kết quả quét |
@@ -56,25 +56,16 @@ bản portable giải nén từ `.zip` thì không có tệp đó. Khi không ch
 Mã: `InstallKindDetector` trong `src/TsuMind.Audit.Windows/UpdateAdapters.cs`;
 quyết định nằm ở `UpdateChecker` trong Core nên **test được trên Linux**.
 
-## Bảo mật: xác minh trước khi chạy
+## Bảo mật: không tự tải, không tự chạy
 
-Tải một file `.exe` từ mạng rồi chạy nó với quyền Administrator mà không kiểm
-tra gì là **đúng mô tả của một cuộc tấn công**. Quy trình cập nhật vì thế:
+Từ 24/12/2026 công cụ chỉ báo có bản mới. Trước đó nó tải bộ cài về `%TEMP%`, đối
+chiếu SHA-256 rồi chạy bằng quyền Administrator. Cách đó có hai lỗ hổng:
 
-1. Đọc bản phát hành mới nhất từ GitHub API
-2. Tải file cài đặt (`tsuswico_<phiên-bản>_windows-x64-setup.exe`)
-3. Tải `SHA256SUMS.txt` từ **cùng bản phát hành đó**
-4. **Đối chiếu SHA-256.** Không khớp → xoá file, dừng lại, báo lỗi
-5. Chỉ khi khớp mới chạy file cài đặt
+- `SHA256SUMS.txt` nằm cùng chỗ với bộ cài, nên ai chiếm được quyền phát hành thì thay được cả hai.
+- Mã độc quyền thường ghi được vào `%TEMP%`, nên thay được tệp giữa lúc kiểm và lúc chạy.
 
-### Giới hạn phải nói rõ
-
-`SHA256SUMS.txt` **hiện chưa được ký**. Việc đối chiếu chặn được file hỏng hoặc
-tải thiếu, nhưng **không** chặn được kẻ đã chiếm quyền phát hành trên GitHub -
-họ có thể thay cả file lẫn checksum.
-
-Khi có chữ ký Authenticode (đang chờ SignPath), phải bổ sung kiểm tra chữ ký của
-chính file `.exe`. Đó mới là hàng rào thật sự.
+Cập nhật một chạm sẽ trở lại khi có khoá ký gói cập nhật riêng và gói được kiểm trong
+thư mục chỉ quản trị viên ghi được: `docs/PLAN.md` Phase RI2.
 
 ## Quyền riêng tư
 
@@ -157,9 +148,7 @@ Theo đúng nguyên tắc Ports & Adapters của dự án:
 | Quy ước đặt tên (`ReleaseName`) | Core | ✅ |
 | Quyết định có chặn hay không (`UpdateChecker`) | Core | ✅ |
 | Đọc JSON của GitHub (`GitHubReleaseParser`) | Core | ✅ |
-| Tra mã băm (`ChecksumFile`) | Core | ✅ |
-| Gọi HTTP, tải file (`GitHubUpdateFeed`, `UpdateInstaller`) | Windows | ❌ |
-| Hộp thoại (`UpdatePrompt`) | Windows | ❌ |
+| Gọi HTTP (`GitHubUpdateFeed`) | Windows | ❌ |
 
 Toàn bộ **logic quyết định** nằm trong Core và có test - chỉ phần chạm hệ thống
 mới nằm ở lớp adapter.

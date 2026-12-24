@@ -75,14 +75,14 @@ public class UpdateCheckerTests
     }
 
     [Fact]
-    public void Ban_da_cai_thi_tu_cai_duoc()
+    public void Ban_da_cai_cung_khong_tu_tai_va_chay_file_cai_dat()
     {
         var installed = new UpdateChecker(new FakeFeed(Rel("v26.8.20"))).Check("26.8.19", InstallKind.Installed);
 
-        Assert.True(installed.MustUpdate && installed.CanSelfInstall && !installed.MustUpdateManually,
-            "ban da cai thi tu cai duoc -> van hien hop thoai mot nut nhu cu");
-        Assert.True(new UpdateChecker(new FakeFeed(Rel("v26.8.20"))).Check("26.8.19").CanSelfInstall,
-            "mac dinh khi khong noi ro la ban DA CAI - giu nguyen hanh vi cu");
+        Assert.True(installed.MustUpdate && !installed.CanSelfInstall && installed.MustUpdateManually,
+            "co ban moi -> van chan quet, nhung chua co khoa ky goi cap nhat rieng thi khong tu cai (Phase RI2)");
+        Assert.False(new UpdateChecker(new FakeFeed(Rel("v26.8.20"))).Check("26.8.19").CanSelfInstall,
+            "mac dinh khi khong noi ro la ban DA CAI - cung khong tu cai");
     }
 
     [Fact]

@@ -241,12 +241,12 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 
 - [x] `network-egress.json` (cổng `check-network-egress.sh` đạt); mục `## Kế hoạch huy hiệu`; `docs/ARCHITECTURE.md` ghi ngoại lệ cài đặt
 - [x] Rà độc lập opus: cài theo người dùng + `requireAdministrator` = leo thang quyền ⇒ KHÔNG làm (12.4); giữ cài theo máy
-- [ ] 👤/điều phối: phiếu `XD` xin ngoại lệ INSTALL_LOCATIONS cho công cụ bắt buộc quyền quản trị (phiếu `XD-0059`); có ngoại lệ ⇒ thêm `app-integrity.json` (`install_scope` theo ngoại lệ) + bước `check-install-update.sh` trong release.yml
+- [x] Ngoại lệ có ở bộ quy ước (INSTALL_LOCATIONS 1A); đã thêm `app-integrity.json` và cổng trong release.yml 24/12/2026. Việc gốc: phiếu `XD` xin ngoại lệ INSTALL_LOCATIONS cho công cụ bắt buộc quyền quản trị (phiếu `XD-0059`); có ngoại lệ ⇒ thêm `app-integrity.json` (`install_scope` theo ngoại lệ) + bước `check-install-update.sh` trong release.yml
 - Phương án dự phòng nếu bị từ chối: tách lõi quét thành tiến trình quản trị riêng ký/đặt ở Program Files, lớp ngoài theo người dùng - cần ADR + chủ dự án duyệt.
 
 ## Phase RI2 - Cập nhật một chạm có chữ ký (APP_INTEGRITY 2.7 + 2.7.1) - 👤 chờ khoá updater
 
-- [ ] 👤 Chủ dự án tạo khoá updater Ed25519 riêng sản phẩm (Environment `release` của repo), đưa khoá công khai để ghim; agent KHÔNG tạo/xoay khoá ký
+- [ ] 👤 Chủ dự án tạo khoá updater Ed25519 riêng sản phẩm bằng `tao-khoa-cap-nhat.sh` (Environment `release` đã tạo 24/12/2026; app tạm không tự cập nhật nên việc này không chặn PR), đưa khoá công khai để ghim; agent KHÔNG tạo/xoay khoá ký
 - [ ] Mô tả gói `.json` + `.sig` do release.yml sinh/ký; app kiểm theo mục 2.7.1 (fail-closed khi khoá ghim rỗng); cài ngầm `/VERYSILENT` không UAC, tự mở lại
 - [ ] Test 6 ca (a-f) `update_gate.silent_test`; đổi `silent_update` thành `true`
 - Hạn liên quan: `version_raise` (Environment `versions`, `TSU_VERSIONS_TOKEN`) trước **31/12/2026**, sau đó TRƯỢT từ 01/01/2027.

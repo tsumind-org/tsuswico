@@ -1,13 +1,13 @@
 # Tuyên bố quyền riêng tư
 
 **Áp dụng cho:** `TsuSwico` (bản CLI `swico.exe`), từ bản phát hành đã gỡ tài khoản và TsuMIND Pro (GP1).
-**Cập nhật:** 12/12/2026 · [English](PRIVACY.en.md)
+**Cập nhật:** 24/12/2026 · [English](PRIVACY.en.md)
 
 ## Tóm tắt
 
 - **Không tài khoản, không đăng nhập:** phần mềm **không gửi dữ liệu nào của máy bạn đi đâu cả**. Nó thực hiện đúng
   **một** kết nối mạng - hỏi GitHub xem đã có phiên bản mới chưa - và kết nối đó tắt được bằng `--no-update-check`.
-  Không tạo tệp nào ngoài báo cáo bạn yêu cầu (trừ tệp cập nhật tạm khi bạn bấm "Cập nhật" và nhật ký khi bạn bật `--log-file`).
+  Không tạo tệp nào ngoài báo cáo bạn yêu cầu (trừ nhật ký khi bạn bật `--log-file`).
 - **Không mở trang web nào thay bạn:** phần mềm không tự mở trình duyệt tới địa chỉ Internet. Chỉ có báo cáo HTML cục bộ
   vừa ghi ra được mở bằng ứng dụng mặc định (trừ khi bạn dùng `--silent`/`--json-only`).
 
@@ -53,8 +53,8 @@ https://api.github.com/repos/tsumind-org/tsuswico/releases/latest
 phần mềm, trạng thái bản quyền, kết quả quét - **không một dữ liệu nào** trong
 số công cụ thu thập.
 
-Nếu bạn bấm "Cập nhật", công cụ tải thêm file cài đặt và file `SHA256SUMS.txt`
-từ cùng bản phát hành đó, rồi **đối chiếu mã băm trước khi chạy**.
+Công cụ chỉ báo có bản mới và chỉ đường cập nhật. Nó **không tự tải** và **không tự
+chạy** file cài đặt.
 
 ### Tắt hoàn toàn
 
@@ -98,6 +98,6 @@ Mọi kết nối mới hoặc dữ liệu mới rời khỏi máy **bắt buộ
 ## Tự kiểm chứng
 
 Mã nguồn công khai. Toàn bộ mã chạm tới mạng nằm trong **một file**: `src/TsuMind.Audit.Windows/UpdateAdapters.cs` (kiểm
-tra và tải bản cập nhật). Mọi lệnh gọi hệ thống phục vụ quét tập trung tại `src/TsuMind.Audit.Windows/WindowsAdapters.cs`.
+tra bản mới). Mọi lệnh gọi hệ thống phục vụ quét tập trung tại `src/TsuMind.Audit.Windows/WindowsAdapters.cs`.
 Có test canh việc không có lối mở URL ra ngoài app. Bạn cũng có thể chặn công cụ bằng tường lửa và quan sát - nó vẫn quét
 bình thường, chỉ ghi một ghi chú rằng chưa đối chiếu được phiên bản.

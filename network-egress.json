@@ -2,10 +2,7 @@
   "v": 1,
   "product": "tsuswico",
   "update_hosts": [
-    "api.github.com",
-    "github.com",
-    "objects.githubusercontent.com",
-    "release-assets.githubusercontent.com"
+    "api.github.com"
   ],
   "store": [],
   "local_network": false,
@@ -17,6 +14,7 @@
   "exceptions": [],
   "os_components": [],
   "scan_exclude": [
-    "website/**"
+    "website/**",
+    "tools/brand/**"
   ]
 }

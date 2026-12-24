@@ -271,10 +271,10 @@ hỏng lần quét**. Chi tiết: [`docs/DETECTION-RULES.md`](docs/DETECTION-RUL
 > Đây **không phải** bảo mật bằng che giấu - mã nguồn công khai nên luật cũng
 > công khai. Thứ thay đổi là **tốc độ cập nhật**.
 
-## Tự động cập nhật
+## Kiểm tra bản mới
 
-Khi khởi động, công cụ hỏi GitHub xem đã có phiên bản mới chưa. Nếu có, hiện hộp
-thoại một nút **"Cập nhật"** - tải, **đối chiếu SHA-256**, rồi chạy trình cài đặt.
+Khi khởi động, công cụ hỏi GitHub xem đã có phiên bản mới chưa. Nếu có, công cụ dừng
+và chỉ cách cập nhật: qua winget, Scoop hoặc tải bộ cài. Công cụ không tự tải, không tự chạy bộ cài.
 Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và một
 bộ luật lỗi thời có thể bỏ sót dấu hiệu mới.
 
@@ -410,7 +410,7 @@ Kịch bản kiểm chứng đầy đủ: [`docs/WINDOWS-VERIFICATION.md`](docs/
 | [`docs/CONTINUITY.md`](docs/CONTINUITY.md) | Giao thức nối tiếp giữa các phiên làm việc |
 | [`docs/SIGNING.md`](docs/SIGNING.md) | Ký số qua SignPath Foundation |
 | [`docs/WINGET.md`](docs/WINGET.md) | Đưa gói lên winget, cập nhật phiên bản mới |
-| [`docs/UPDATES.md`](docs/UPDATES.md) | Chức năng tự cập nhật và các quyết định thiết kế |
+| [`docs/UPDATES.md`](docs/UPDATES.md) | Kiểm tra bản mới và các quyết định thiết kế |
 | [`docs/VERSIONING.md`](docs/VERSIONING.md) | Quy ước đặt tên phiên bản phát hành |
 | [`docs/DETECTION-RULES.md`](docs/DETECTION-RULES.md) | Bộ luật phát hiện và cách cập nhật |
 | [`docs/WINDOWS-VERIFICATION.md`](docs/WINDOWS-VERIFICATION.md) | Kịch bản kiểm chứng trên Windows |
