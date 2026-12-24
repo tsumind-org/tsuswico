@@ -59,6 +59,9 @@ function kiemTra(tep, html) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
+  // Địa chỉ dạng chữ cũng tính; trang Quyền riêng tư được khai đúng máy chủ mà chương trình hỏi phiên bản.
+  const chuRepo = html.match(/(tsumind-org|tsudev-org|tsudev-tsudev)\/[\w-]+/); // TMNC-EXCEPTION: nhận cả tên cũ
+  if (chuRepo && !ten.includes('quyen-rieng-tu')) loi.push(`${ten}: còn tên repo ${chuRepo[0]}`);
   // Không dẫn người dùng tới GitHub của hệ, không kêu gọi góp tiền (ADR-0046, ADR-0047, HD-0248).
   for (const m of html.matchAll(/href="([^"]*)"/g)) {
     if (/github(usercontent)?\.com\/(tsumind-org|tsudev-org|tsudev-tsudev|tsumind-dev|tsumind-tsudev)\b/i.test(m[1])) loi.push(`${ten}: liên kết GitHub của hệ: ${m[1]}`); // TMNC-EXCEPTION: nhận cả tên cũ
