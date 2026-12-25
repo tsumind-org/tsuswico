@@ -5,13 +5,13 @@
 #   scripts/deploy-website.sh --kiem   chỉ đọc: đúng tài khoản, token đọc được Worker + custom domain; không ghi gì
 #   scripts/deploy-website.sh          kiểm như trên, build (npm run build) rồi `wrangler deploy`, rồi đo mọi host
 #
-# Token: tệp KEY=VALUE (quyền 600) có CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, tìm theo thứ tự (mẫu qulythuchi):
-#   $TSUSWICO_CF_ENV, ~/.config/tsumind/tsuswico-cloudflare.env, ~/.config/tsumind/cloudflare.env
+# Token: bó `cloudflare-tsumind-workers` trong kho, script tự gọi `tsu-kv` (ADR-0058).
 # Quyền tối thiểu: Account > Workers Scripts: Edit; Zone tsumind.com + tsudev.com > Workers Routes: Edit (custom domain
 # tự tạo DNS + chứng chỉ). Chủ dự án tạo token; agent không tự tạo/xoay. Script KHÔNG in giá trị token.
 #
 # CHÚ Ý: `wrangler deploy` đồng bộ ĐÈ custom domain theo `routes` trong website/wrangler.jsonc - host không khai bị GỠ.
 set -euo pipefail
+SCRIPT=$(realpath "$0")
 cd "$(git rev-parse --show-toplevel)"
 
 CHI_KIEM=0
@@ -23,20 +23,16 @@ for a in "$@"; do
 done
 
 CFG=website/wrangler.jsonc
-TEP=""
-for t in "${TSUSWICO_CF_ENV:-}" "$HOME/.config/tsumind/tsuswico-cloudflare.env" "$HOME/.config/tsumind/cloudflare.env"; do
-  [[ -n "$t" && -f "$t" ]] && { TEP="$t"; break; }
-done
-[[ -n "$TEP" ]] || { echo "Không thấy tệp token Cloudflare (xem đầu script)." >&2; exit 1; }
-quyen=$(stat -c %a "$TEP")
-[[ "$quyen" == 600 ]] || { echo "Tệp token $TEP có quyền $quyen, cần 600." >&2; exit 1; }
-set -a; # shellcheck disable=SC1090
-. "$TEP"; set +a
-[[ -n "${CLOUDFLARE_API_TOKEN:-}" && -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || { echo "$TEP thiếu CLOUDFLARE_API_TOKEN/CLOUDFLARE_ACCOUNT_ID." >&2; exit 1; }
+# Token lấy từ kho Bitwarden, không đọc tệp trên máy (ADR-0058 bộ quy ước): chưa có trong môi trường thì chạy lại chính script qua tsu-kv.
+if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  command -v tsu-kv >/dev/null || { echo "Thiếu tsu-kv: cài theo scripts/kv/README.md của bộ quy ước." >&2; exit 1; }
+  exec tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- "$SCRIPT" "$@"
+fi
+[[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || { echo "Có CLOUDFLARE_API_TOKEN nhưng thiếu CLOUDFLARE_ACCOUNT_ID - dừng." >&2; exit 1; }
 
 GHIM=$(sed -n 's/^[[:space:]]*"account_id":[[:space:]]*"\([0-9a-f]*\)".*/\1/p' "$CFG" | head -1)
 [[ -n "$GHIM" && "$CLOUDFLARE_ACCOUNT_ID" == "$GHIM" ]] || { echo "Token thuộc tài khoản khác account_id ghim trong $CFG - dừng." >&2; exit 1; }
-echo "Token: $TEP (tài khoản khớp $CFG)."
+echo "Token: từ kho (tài khoản khớp $CFG)."
 
 # Host khai trong routes (custom_domain) - deploy sẽ đồng bộ đúng tập này.
 mapfile -t HOSTS < <(sed -n 's/.*"pattern":[[:space:]]*"\([^"]*\)".*"custom_domain":[[:space:]]*true.*/\1/p' "$CFG")
