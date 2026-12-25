@@ -22,10 +22,10 @@
 # chuỗi trình xử lý oninput="tsuMindFilter(this)" ('unsafe-hashes' chỉ mở cho băm đã liệt kê, không phải mọi nội tuyến).
 # Sinh lại báo cáo (npm run bao-cao-mau) mà đổi script thì scripts/check-dist.mjs báo băm lệch. CSS vẫn nội tuyến.
 # Nội dung tĩnh, sinh từ dữ liệu giả lập của tools/demo-report, không nhận dữ liệu người dùng.
-/bao-cao-mau/xem/*
+/sample-report/xem/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'sha256-HCCLQ4oN2fHK+jkOVmP1jD41GsNhRjIBKHcNlcS9AGo=' 'unsafe-hashes' 'sha256-bgo+qriQu87tDeyMBhdEuIOcRT66+C3cWBXsl7nARQU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
   X-Robots-Tag: noindex
 
-/luat-phat-hien/detection-rules.json
+/detection-rules/detection-rules.json
   Content-Disposition: attachment; filename="detection-rules.json"

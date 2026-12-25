@@ -5,14 +5,14 @@ import Trang from '../layouts/Trang.astro';
 interface Props { tieuDe: string; moTa: string; duongDan: string; html?: string; mucLuc?: { id: string; ten: string }[] }
 const { tieuDe, moTa, duongDan, html, mucLuc } = Astro.props;
 const MENU = [
-  { href: '/huong-dan/', ten: 'Hướng dẫn sử dụng' },
-  { href: '/huong-dan/trien-khai/', ten: 'Triển khai hàng loạt' },
-  { href: '/bao-cao-mau/', ten: 'Báo cáo mẫu' },
-  { href: '/luat-phat-hien/', ten: 'Bộ luật phát hiện' },
-  { href: '/quyen-rieng-tu/', ten: 'Quyền riêng tư' },
-  { href: '/dieu-khoan/', ten: 'Thỏa thuận sử dụng' },
-  { href: '/nhat-ky/', ten: 'Nhật ký thay đổi' },
-  { href: '/ban-quyen/', ten: 'Bản quyền' },
+  { href: '/docs/', ten: 'Hướng dẫn sử dụng' },
+  { href: '/docs/deployment/', ten: 'Triển khai hàng loạt' },
+  { href: '/sample-report/', ten: 'Báo cáo mẫu' },
+  { href: '/detection-rules/', ten: 'Bộ luật phát hiện' },
+  { href: '/privacy/', ten: 'Quyền riêng tư' },
+  { href: '/terms/', ten: 'Thỏa thuận sử dụng' },
+  { href: '/changelog/', ten: 'Nhật ký thay đổi' },
+  { href: '/license/', ten: 'Bản quyền' },
 ];
 ---
 <Trang tieuDe={tieuDe} moTa={moTa} duongDan={duongDan}>

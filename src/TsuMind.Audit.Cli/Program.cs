@@ -228,7 +228,7 @@ public static partial class Program
             // bam nut, va tien trinh trien khai se treo vo thoi han.
             Warn(Loc.T("Chế độ --silent: không hiện hộp thoại. Cập nhật rồi chạy lại.",
                        "--silent mode: no dialog shown. Update, then run again."));
-            Warn(Loc.T("Tải bản mới tại: ", "Download the new version at: ") + Domains.ProductSite + "/tai-ve/#cap-nhat");
+            Warn(Loc.T("Tải bản mới tại: ", "Download the new version at: ") + Domains.ProductSite + "/download/#cap-nhat");
             return UpdateBlocked();
         }
 
@@ -251,7 +251,7 @@ public static partial class Program
                    "  - Installed with winget or Scoop: update with that package manager."));
         Warn(Loc.T("  - Cài bằng file setup: tải bản mới, đối chiếu SHA-256 rồi cài đè. Hướng dẫn: ",
                    "  - Installed with the setup file: download the new version, check its SHA-256, then install over it. Guide: ")
-             + Domains.ProductSite + "/tai-ve/#cap-nhat");
+             + Domains.ProductSite + "/download/#cap-nhat");
         return UpdateBlocked();
     }
 

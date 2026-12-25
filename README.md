@@ -30,7 +30,7 @@ dẫn, báo cáo mẫu xem trực tiếp trên trình duyệt.
 </p>
 
 *Ảnh chụp báo cáo do chương trình sinh ra trên hai máy giả lập (`tools/demo-report`) - không có dữ liệu máy thật.
-[Xem báo cáo mẫu trực tiếp](https://swico.tsumind.com/bao-cao-mau/).*
+[Xem báo cáo mẫu trực tiếp](https://swico.tsumind.com/sample-report/).*
 
 > **Báo cáo do công cụ tạo ra là dữ liệu kỹ thuật để tham khảo, không phải kết
 > luận pháp lý.** Xem [`EULA.txt`](EULA.txt) mục 3 trước khi dùng kết quả vào

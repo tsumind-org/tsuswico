@@ -1,2 +1,23 @@
+# Đường dẫn cũ, giữ vĩnh viễn (URL_AND_UI_TERMS.md, HD-0245)
+/ban-quyen/ /license/ 301
+/ban-quyen /license/ 301
+/bao-cao-mau/ /sample-report/ 301
+/bao-cao-mau /sample-report/ 301
+/dieu-khoan/ /terms/ 301
+/dieu-khoan /terms/ 301
+/huong-dan/ /docs/ 301
+/huong-dan /docs/ 301
+/huong-dan/trien-khai/ /docs/deployment/ 301
+/huong-dan/trien-khai /docs/deployment/ 301
+/luat-phat-hien/ /detection-rules/ 301
+/luat-phat-hien /detection-rules/ 301
+/luat-phat-hien/detection-rules.json /detection-rules/detection-rules.json 301
+/bao-cao-mau/xem/* /sample-report/xem/:splat 301
+/nhat-ky/ /changelog/ 301
+/nhat-ky /changelog/ 301
+/quyen-rieng-tu/ /privacy/ 301
+/quyen-rieng-tu /privacy/ 301
+/tai-ve/ /download/ 301
+/tai-ve /download/ 301
 # Nút "Tải về" dẫn /tai/<thẻ>/<tệp> trên chính trang này (PRODUCT_POLICY 3.10, HD-0248).
 /tai/:the/:tep https://github.com/tsumind-org/tsuswico/releases/download/:the/:tep 302

@@ -17,7 +17,7 @@ function duyet(thuMuc) {
     if (e.isDirectory()) duyet(p);
     // Báo cáo mẫu là tệp chương trình sinh ra (không phải trang của website): có CSS/JS nội tuyến theo thiết kế,
     // được nới CSP riêng trong public/_headers. Chỉ kiểm các trang của website.
-    else if (e.isFile() && e.name.endsWith('.html') && !p.includes('/bao-cao-mau/xem/')) kiemTra(p, readFileSync(p, 'utf8'));
+    else if (e.isFile() && e.name.endsWith('.html') && !p.includes('/sample-report/xem/')) kiemTra(p, readFileSync(p, 'utf8'));
   }
 }
 function kiemTra(tep, html) {
@@ -32,8 +32,8 @@ function kiemTra(tep, html) {
   // Script: đúng một thẻ <script src="/theme.js"></script> (không defer/async/module: phải chặn để không nháy màu),
   // nằm trong <head> và trước stylesheet đầu tiên. Script nội tuyến bị CSP chặn im lặng ở production.
   const theScript = [...html.matchAll(/<script(?![^>]*type="application\/ld\+json")[^>]*>/g)].map((m) => m[0]);
-  // Ngoại lệ: /tai-ve/ và trang chủ (vùng thao tác `cong-cu`) thêm <script src="/chep.js" defer> cho nút Chép (tệp tĩnh cùng nguồn, không chặn).
-  const phu = ['/tai-ve/index.html', '/index.html'].includes(ten) ? ['<script src="/chep.js" defer>'] : [];
+  // Ngoại lệ: /download/ và trang chủ (vùng thao tác `cong-cu`) thêm <script src="/chep.js" defer> cho nút Chép (tệp tĩnh cùng nguồn, không chặn).
+  const phu = ['/download/index.html', '/index.html'].includes(ten) ? ['<script src="/chep.js" defer>'] : [];
   const chinh = theScript.filter((t) => !phu.includes(t));
   if (chinh.length !== 1 || chinh[0] !== '<script src="/theme.js">' || theScript.length > 1 + phu.length) loi.push(`${ten}: script phải đúng một <script src="/theme.js">: ${theScript.join(' ')}`);
   const viTriScript = html.indexOf('<script src="/theme.js">');
@@ -55,13 +55,13 @@ function kiemTra(tep, html) {
   }
   // Em-dash/en-dash trong phần chữ do trang này viết. Nhật ký thay đổi và giấy phép bên thứ ba sao nguyên văn
   // từ upstream (ngoại lệ đã ghi trong logs/STATE.md) nên được bỏ qua.
-  if (!/^\/(nhat-ky|ban-quyen)\//.test(ten)) {
+  if (!/^\/(changelog|license)\//.test(ten)) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
   // Địa chỉ dạng chữ cũng tính; trang Quyền riêng tư được khai đúng máy chủ mà chương trình hỏi phiên bản.
   const chuRepo = html.match(/(tsumind-org|tsudev-org|tsudev-tsudev)\/[\w-]+/); // TMNC-EXCEPTION: nhận cả tên cũ
-  if (chuRepo && !ten.includes('quyen-rieng-tu')) loi.push(`${ten}: còn tên repo ${chuRepo[0]}`);
+  if (chuRepo && !ten.includes('privacy')) loi.push(`${ten}: còn tên repo ${chuRepo[0]}`);
   // Không dẫn người dùng tới GitHub của hệ, không kêu gọi góp tiền (ADR-0046, ADR-0047, HD-0248).
   for (const m of html.matchAll(/href="([^"]*)"/g)) {
     if (/github(usercontent)?\.com\/(tsumind-org|tsudev-org|tsudev-tsudev|tsumind-dev|tsumind-tsudev)\b/i.test(m[1])) loi.push(`${ten}: liên kết GitHub của hệ: ${m[1]}`); // TMNC-EXCEPTION: nhận cả tên cũ
@@ -76,14 +76,14 @@ const scriptSrc = csp.split(';').map((x) => x.trim()).find((x) => x.startsWith('
 if (!scriptSrc.split(/\s+/).includes("'self'")) loi.push(`_headers: CSP thiếu script-src 'self' (theme.js sẽ bị chặn): ${csp}`);
 if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được có 'unsafe-inline'/'unsafe-eval'`);
 if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
-// Báo cáo mẫu: mọi script nội tuyến và trình xử lý on* phải có băm trong CSP riêng của /bao-cao-mau/xem/*, và CSP đó
+// Báo cáo mẫu: mọi script nội tuyến và trình xử lý on* phải có băm trong CSP riêng của /sample-report/xem/*, và CSP đó
 // không được dùng 'unsafe-inline' cho script (phiếu 20261110-05). Sinh lại báo cáo mà đổi script thì phải cập nhật băm.
 {
   const headers = readFileSync(join(dist, '_headers'), 'utf8');
-  const khoi = headers.split(/\n(?=\/)/).find((k) => k.startsWith('/bao-cao-mau/xem/*')) ?? '';
+  const khoi = headers.split(/\n(?=\/)/).find((k) => k.startsWith('/sample-report/xem/*')) ?? '';
   const cspBaoCao = khoi.match(/^\s*Content-Security-Policy:\s*(.+)$/m)?.[1] ?? '';
   const ssBaoCao = cspBaoCao.split(';').map((x) => x.trim()).find((x) => x.startsWith('script-src ')) ?? '';
-  if (!ssBaoCao || ssBaoCao.includes("'unsafe-inline'")) loi.push(`_headers /bao-cao-mau/xem/*: script-src phải theo băm, không 'unsafe-inline': ${ssBaoCao}`);
+  if (!ssBaoCao || ssBaoCao.includes("'unsafe-inline'")) loi.push(`_headers /sample-report/xem/*: script-src phải theo băm, không 'unsafe-inline': ${ssBaoCao}`);
   const bam = (s) => `'sha256-${createHash('sha256').update(s, 'utf8').digest('base64')}'`;
   const duyetBaoCao = (thuMuc) => {
     for (const e of readdirSync(thuMuc, { withFileTypes: true })) {
@@ -93,10 +93,10 @@ if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
       const html = readFileSync(p, 'utf8');
       const can = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
         .concat([...html.matchAll(/\son[a-z]+="([^"]*)"/g)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
-      for (const s of can) if (!ssBaoCao.includes(bam(s))) loi.push(`${p.slice(dist.length)}: script nội tuyến chưa có băm ${bam(s)} trong CSP /bao-cao-mau/xem/*`);
+      for (const s of can) if (!ssBaoCao.includes(bam(s))) loi.push(`${p.slice(dist.length)}: script nội tuyến chưa có băm ${bam(s)} trong CSP /sample-report/xem/*`);
     }
   };
-  if (existsSync(join(dist, 'bao-cao-mau/xem'))) duyetBaoCao(join(dist, 'bao-cao-mau/xem'));
+  if (existsSync(join(dist, 'sample-report/xem'))) duyetBaoCao(join(dist, 'sample-report/xem'));
 }
 const DONG_TAI = '/tai/:the/:tep https://github.com/tsumind-org/tsuswico/releases/download/:the/:tep 302'; // GHLINK-MAY: đích của nút tải, lớp máy
 if (!readFileSync(join(dist, '_redirects'), 'utf8').split('\n').includes(DONG_TAI)) loi.push(`/_redirects: thiếu dòng ${DONG_TAI}`);
@@ -112,6 +112,16 @@ const secTxt = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
 // RFC 9116: được khai nhiều Canonical (host cũ còn phục vụ tới TM11); phải có bản trên SITE, Policy trỏ SITE.
 if (!secTxt.includes(`Canonical: ${SITE}/.well-known/security.txt`)) loi.push(`/.well-known/security.txt: thiếu Canonical trên ${SITE}`);
 if (!secTxt.includes(`Policy: ${SITE}/`)) loi.push(`/.well-known/security.txt: Policy phải trỏ ${SITE}`);
+// Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
+{
+  const cu = {'ban-quyen': 'license', 'bao-cao-mau': 'sample-report', 'dieu-khoan': 'terms', 'huong-dan': 'docs', 'huong-dan/trien-khai': 'docs/deployment', 'luat-phat-hien': 'detection-rules', 'nhat-ky': 'changelog', 'quyen-rieng-tu': 'privacy', 'tai-ve': 'download'};
+  const rd = readFileSync(join(dist, '_redirects'), 'utf8').split('\n');
+  for (const [a, b] of Object.entries(cu)) {
+    for (const d of [`/${a}/ /${b}/ 301`, `/${a} /${b}/ 301`]) if (!rd.includes(d)) loi.push(`_redirects: thiếu dòng "${d}"`);
+    if (!existsSync(join(dist, b, 'index.html'))) loi.push(`301 trỏ tới trang không có: /${b}/`);
+    if (existsSync(join(dist, a, 'index.html'))) loi.push(`còn trang ở đường dẫn cũ: /${a}/`);
+  }
+}
 for (const l of loi) console.error('[check-dist] LỖI', l);
 console.log(`[check-dist] ${loi.length} lỗi`);
 process.exit(loi.length ? 1 : 0);

@@ -1,0 +1,8 @@
+---
+import TaiLieu from '../components/TaiLieu.astro';
+import { renderMd } from '../lib/noi-dung';
+const { html } = renderMd('PRIVACY.md');
+---
+<TaiLieu tieuDe="Quyền riêng tư" moTa="Quyền riêng tư của TsuSwico: dữ liệu nào được đọc, báo cáo ghi ở đâu, một kết nối mạng duy nhất để kiểm tra phiên bản mới, cách tắt nó và cách tự kiểm chứng." duongDan="/privacy/">
+  <Fragment set:html={html} />
+</TaiLieu>
