@@ -71,3 +71,9 @@ Công cụ đóng gói: Inno Setup 6. Cổng `check-install-update.sh` chạy tr
 Loại sản phẩm: **chỉ Windows** (kiểm kê bản quyền và phần cứng qua WMI, registry của Windows). Thứ tự: website, rồi Windows. Nền tảng khác chỉ mở khi chủ dự án ấn định ngày.
 
 Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/PHAT-TRIEN.md`](vi/PHAT-TRIEN.md).
+
+## 7. Website sản phẩm
+
+- **Host**: `swico.tsumind.com` (Astro tĩnh, Cloudflare Workers).
+- **Đầu trang**: tiêu đề, mô tả và bảng tải ngay cạnh.
+- **Thứ tự khối**: giới thiệu, tính năng, ba bước, ảnh báo cáo, dữ liệu ở lại trên máy, bắt đầu.

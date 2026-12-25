@@ -42,6 +42,8 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Stack**: C# / .NET
 - **Mức phân loại dữ liệu cao nhất**: D1
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND
+- **Nền tảng theo giai đoạn**: Windows x64; chi tiết ở `docs/ARCHITECTURE.md`
+- **Website sản phẩm**: `swico.tsumind.com`; bố cục ở `docs/ARCHITECTURE.md`
 
 ### B.2. Nợ chuẩn đang mở
 
