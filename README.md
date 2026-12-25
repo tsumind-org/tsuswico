@@ -5,7 +5,7 @@
 Kiểm tra tình trạng bản quyền Windows/Office và thu thập cấu hình phần cứng -
 **một file `.exe` duy nhất**, không cần cài .NET Runtime.
 
-Một sản phẩm của [TsuMIND](https://tsudev.com). **Miễn phí, mã nguồn mở**, không bán gì, không có tài khoản; bản dùng đủ
+Một sản phẩm của [TsuMIND](https://tsumind.com). **Miễn phí, mã nguồn mở**, không bán gì, không có tài khoản; bản dùng đủ
 mọi chức năng quét.
 
 **Hạng sản phẩm: C - Ngoại tuyến** (theo `.standards/docs/AUTH_AND_ACCOUNT.md`

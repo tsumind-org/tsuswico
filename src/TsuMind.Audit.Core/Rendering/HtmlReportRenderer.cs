@@ -128,7 +128,7 @@ public sealed class HtmlReportRenderer
     }
 
     /// <summary>
-    /// Chan trang: khoi "nha lam" - logo tsudev + "TsuMIND", lien ket toi tsudev.com, giong
+    /// Chan trang: khoi "nha lam" - logo TsuMIND, lien ket toi tsumind.com, giong
     /// footer website (BRAND_ASSETS.md muc 15.5, ECOSYSTEM_IDENTITY.md).
     /// </summary>
     private static void AppendMakerBrand(StringBuilder sb)
@@ -457,7 +457,7 @@ public sealed class HtmlReportRenderer
                   gap:var(--sp-4);margin-bottom:var(--sp-4)}
 
         /* Thuong hieu - giong website: dau trang = logo san pham + "TsuSwico" (lien ket
-           swico.tsumind.com); chan trang = logo tsudev + "TsuMIND" (lien ket tsudev.com). */
+           swico.tsumind.com); chan trang = logo TsuMIND (lien ket tsumind.com). */
         .brand{display:inline-flex;align-items:center;gap:var(--sp-3);text-decoration:none;line-height:1}
         .brand-logo{display:block;width:36px;height:36px;flex:none;background:no-repeat center/contain}
         .brand-name{font-size:var(--fs-h3);font-weight:var(--fw-bold);letter-spacing:var(--ls-heading)}

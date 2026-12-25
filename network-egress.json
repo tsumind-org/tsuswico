@@ -8,8 +8,7 @@
   "local_network": false,
   "allow_open_in_browser": [
     "swico.tsumind.com",
-    "tsumind.com",
-    "tsudev.com"
+    "tsumind.com"
   ],
   "exceptions": [],
   "os_components": [],

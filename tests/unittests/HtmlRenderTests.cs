@@ -13,7 +13,7 @@ public class HtmlRenderTests
         var html = Infected.Html;
 
         Assert.True(html.Contains("<!DOCTYPE html>") && html.TrimEnd().EndsWith("</html>"), "HTML hoan chinh");
-        Assert.True(html.Contains("https://tsudev.com"), "co link tsudev.com");
+        Assert.True(html.Contains("https://tsumind.com"), "co link tsumind.com");
         Assert.True(html.Contains("KMSAuto"), "noi dung phat hien xuat hien trong HTML");
     }
 
