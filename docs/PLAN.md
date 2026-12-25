@@ -246,6 +246,7 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 
 ## Phase RI2 - Cập nhật một chạm có chữ ký (APP_INTEGRITY 2.7 + 2.7.1) - 👤 chờ khoá updater
 
+- [ ] Gỡ lối bỏ qua `--no-update-check` (HD-0261): vẫn nhận tham số để kịch bản triển khai cũ không lỗi, nhưng có bản mới thì vẫn chặn; máy không có mạng vốn đã quét bình thường
 - [ ] 👤 Chủ dự án tạo khoá updater Ed25519 riêng sản phẩm bằng `tao-khoa-cap-nhat.sh` (Environment `release` đã tạo 24/12/2026; app tạm không tự cập nhật nên việc này không chặn PR), đưa khoá công khai để ghim; agent KHÔNG tạo/xoay khoá ký
 - [ ] Mô tả gói `.json` + `.sig` do release.yml sinh/ký; app kiểm theo mục 2.7.1 (fail-closed khi khoá ghim rỗng); cài ngầm `/VERYSILENT` không UAC, tự mở lại
 - [ ] Test 6 ca (a-f) `update_gate.silent_test`; đổi `silent_update` thành `true`
