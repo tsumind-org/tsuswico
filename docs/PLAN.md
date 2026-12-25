@@ -315,4 +315,4 @@ Ghi rõ để phiên sau không vô tình làm lại:
 
 **Nghiệm thu**: các trang trả 200 trên bản thật; `check-standards.sh` đạt.
 
-- [ ] Trang chủ có khối câu hỏi thường gặp.
+- [x] Trang chủ có khối câu hỏi thường gặp.

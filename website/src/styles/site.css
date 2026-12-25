@@ -259,3 +259,9 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
   .chan-trang__trong { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
   .chan-trang__cot { grid-column: 1 / -1; }
 }
+
+/* Câu hỏi thường gặp ở trang chủ (Phase NN1): details gốc của trình duyệt, không cần JS. */
+.hoi-dap { max-width: 48rem; margin-top: 1.25rem; border-top: 1px solid var(--border); }
+.hoi-dap__muc { border-bottom: 1px solid var(--border); }
+.hoi-dap__muc summary { padding: 0.9rem 0; font-weight: 600; cursor: pointer; }
+.hoi-dap__muc p { margin: 0; padding: 0 0 1.1rem; color: var(--text-secondary); }
