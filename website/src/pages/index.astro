@@ -39,9 +39,9 @@ const tinhNang = [
       <div class="cong-cu" role="group" aria-labelledby="cong-cu-tieu-de">
         <h2 id="cong-cu-tieu-de" class="an-di">Tải và chạy</h2>
         <div class="cong-cu__chinh">
-          <a class="nut nut--chinh nut--lon" href={setup?.url ?? '/tai-ve/'}>Tải bộ cài{ban ? ` ${ban.phienBan}` : ''}</a>
+          <a class="nut nut--chinh nut--lon" href={setup?.url ?? '/download/'}>Tải bộ cài{ban ? ` ${ban.phienBan}` : ''}</a>
           <p class="cong-cu__tep">{setup ? <><code>{setup.ten}</code> <span class="dem">· {mb(setup.kichThuoc)} · phát hành {ban!.ngay}</span></> : 'Xem các gói trên trang Tải về'}</p>
-          <p class="cong-cu__phu"><a href="/tai-ve/#chon-goi">Bản di động (ZIP) hoặc chỉ swico.exe</a> · <a href="/tai-ve/#kiem-tra">Kiểm SHA-256</a></p>
+          <p class="cong-cu__phu"><a href="/download/#chon-goi">Bản di động (ZIP) hoặc chỉ swico.exe</a> · <a href="/download/#kiem-tra">Kiểm SHA-256</a></p>
         </div>
         {kenhWin.length > 0 && (
           <div class="cong-cu__lenh">
@@ -70,8 +70,8 @@ const tinhNang = [
         <h2 id="gioi-thieu">Một lần chạy, đủ hồ sơ của một máy</h2>
         <p class="muc__dan">TsuSwico kiểm tra tình trạng kích hoạt Windows và Office, tìm dấu hiệu kích hoạt trái phép, thu thập cấu hình phần cứng, rồi xuất báo cáo dễ đọc.</p>
         <div class="mo-dau__nut">
-          <a class="nut nut--phu" href="/bao-cao-mau/">Xem báo cáo mẫu</a>
-          <a class="nut nut--phu" href="/huong-dan/">Hướng dẫn sử dụng</a>
+          <a class="nut nut--phu" href="/sample-report/">Xem báo cáo mẫu</a>
+          <a class="nut nut--phu" href="/docs/">Hướng dẫn sử dụng</a>
         </div>
       </div>
       <figure class="minh-hoa">
@@ -106,7 +106,7 @@ const tinhNang = [
   <section class="muc" aria-labelledby="anh-chup">
     <div class="khung">
       <h2 id="anh-chup">Báo cáo trông như thế nào</h2>
-      <p class="muc__dan">Ảnh chụp từ báo cáo thật do chương trình sinh ra trên hai máy giả lập, tự đổi theo chế độ sáng, tối của hệ điều hành. <a href="/bao-cao-mau/">Mở báo cáo mẫu trực tiếp trên trình duyệt</a>.</p>
+      <p class="muc__dan">Ảnh chụp từ báo cáo thật do chương trình sinh ra trên hai máy giả lập, tự đổi theo chế độ sáng, tối của hệ điều hành. <a href="/sample-report/">Mở báo cáo mẫu trực tiếp trên trình duyệt</a>.</p>
       <div class="anh-luoi">
         <figure>
           <img src="/anh/tong-hop-sang.png" alt="Trang tổng hợp: hai máy, bốn bản báo cáo, một báo cáo cần xem lại, bảng danh sách có ô lọc" width="1280" height="800" loading="lazy">
@@ -130,7 +130,7 @@ const tinhNang = [
         <li class="the"><h3>Kiểm chứng được</h3><p>Toàn bộ mã chạm tới mạng nằm trong một tệp: <code>UpdateAdapters.cs</code>.</p></li>
         <li class="the"><h3>Cập nhật an toàn</h3><p>Báo khi có bản mới. Không tự tải, không tự chạy tệp nào trên máy bạn.</p></li>
       </ul>
-      <p><a href="/quyen-rieng-tu/">Đọc tuyên bố quyền riêng tư đầy đủ</a></p>
+      <p><a href="/privacy/">Đọc tuyên bố quyền riêng tư đầy đủ</a></p>
     </div>
   </section>
 
@@ -139,8 +139,8 @@ const tinhNang = [
       <h2 id="bat-dau">Bắt đầu</h2>
       <p class="muc__dan">{ban ? `Bản mới nhất ${ban.phienBan}, phát hành ngày ${ban.ngay}.` : 'Bản phát hành đầu tiên đang được chuẩn bị.'} Báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết luận pháp lý.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--chinh" href="/tai-ve/">Tải về</a>
-        <a class="nut nut--phu" href="/huong-dan/">Hướng dẫn sử dụng</a>
+        <a class="nut nut--chinh" href="/download/">Tải về</a>
+        <a class="nut nut--phu" href="/docs/">Hướng dẫn sử dụng</a>
       </div>
     </div>
   </section>

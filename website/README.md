@@ -10,20 +10,20 @@ của `wrangler.jsonc`). Tên miền trong mã: MỘT chỗ `src/lib/ten-mien.mj
 
   | Trang | Nguồn |
   | --- | --- |
-  | `/huong-dan/` | các mục `Cách dùng`, `Kết quả đầu ra`, `Kiểm tra bản mới`, `Đánh số phiên bản` của `README.md` |
-  | `/luat-phat-hien/` | `src/TsuMind.Audit.Core/Rules/detection-rules.json` + `docs/DETECTION-RULES.md` |
-  | `/quyen-rieng-tu/`, `/dieu-khoan/` | `PRIVACY.md`, `EULA.txt` |
-  | `/nhat-ky/`, `/ban-quyen/` | `CHANGELOG.md` (6 bản gần nhất), `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` |
-  | `/tai-ve/` | GitHub Releases (phiên bản, liên kết, SHA-256 từ `SHA256SUMS.txt`) lúc build |
+  | `/docs/` | các mục `Cách dùng`, `Kết quả đầu ra`, `Kiểm tra bản mới`, `Đánh số phiên bản` của `README.md` |
+  | `/detection-rules/` | `src/TsuMind.Audit.Core/Rules/detection-rules.json` + `docs/DETECTION-RULES.md` |
+  | `/privacy/`, `/terms/` | `PRIVACY.md`, `EULA.txt` |
+  | `/changelog/`, `/license/` | `CHANGELOG.md` (6 bản gần nhất), `LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES.md` |
+  | `/download/` | GitHub Releases (phiên bản, liên kết, SHA-256 từ `SHA256SUMS.txt`) lúc build |
 
-  Đổi tên một mục `##` của README thì sửa danh sách `MUC` trong `src/pages/huong-dan/index.astro` (build báo lỗi nếu lệch).
-* **Báo cáo mẫu** (`public/bao-cao-mau/xem/`) và ảnh chụp (`public/anh/`) sinh bằng chính mã dựng báo cáo của chương
+  Đổi tên một mục `##` của README thì sửa danh sách `MUC` trong `src/pages/docs/index.astro` (build báo lỗi nếu lệch).
+* **Báo cáo mẫu** (`public/sample-report/xem/`) và ảnh chụp (`public/anh/`) sinh bằng chính mã dựng báo cáo của chương
   trình, chạy trên hai máy **giả lập** (`tools/demo-report`): không bao giờ có dữ liệu máy thật. Đổi giao diện báo cáo
   thì chạy lại `npm run bao-cao-mau` (cần .NET SDK 8; trên Linux cài font Noto Color Emoji để ký hiệu hiện như Windows).
 * Tài sản thương hiệu (`public/favicon*`, `android-chrome-*`, `og-image.png`, `brand/`) sinh bằng
   `scripts/brand-assets.mjs` từ MỘT ảnh gốc `assets/brand/source/` (cấu hình `assets/brand/brand.json`); không sửa tay - đổi logo: thay ảnh gốc rồi `node website/scripts/brand-assets.mjs`, CI chạy `--check`.
 * Font Be Vietnam Pro tự host (SIL OFL 1.1); `src/styles/tokens.css` sao nguyên văn `.standards/tokens/tokens.css`.
-* Header bảo mật ở `public/_headers`: CSP chặt cho mọi trang; riêng `/bao-cao-mau/xem/*` cho CSS nội tuyến và script
+* Header bảo mật ở `public/_headers`: CSP chặt cho mọi trang; riêng `/sample-report/xem/*` cho CSS nội tuyến và script
   nội tuyến THEO BĂM (`sha256` + `'unsafe-hashes'` cho đúng trình xử lý `tsuMindFilter(this)`) vì đó là tệp báo cáo
   một-tệp do chương trình sinh ra (vẫn không nạp gì từ nguồn ngoài, `noindex`). Sinh lại báo cáo mà đổi script thì
   `check-dist` báo băm lệch: cập nhật băm trong `_headers`.

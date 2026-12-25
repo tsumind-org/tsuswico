@@ -10,7 +10,7 @@ const mucLuc = [
   { id: 'json', ten: 'Đọc kết quả JSON' },
 ];
 ---
-<TaiLieu tieuDe="Triển khai hàng loạt" moTa="Chạy TsuSwico trên nhiều máy cùng lúc qua GPO, RMM, Intune hoặc PowerShell: chế độ im lặng, gom báo cáo về thư mục chung, đọc mã thoát và JSON." duongDan="/huong-dan/trien-khai/" mucLuc={mucLuc}>
+<TaiLieu tieuDe="Triển khai hàng loạt" moTa="Chạy TsuSwico trên nhiều máy cùng lúc qua GPO, RMM, Intune hoặc PowerShell: chế độ im lặng, gom báo cáo về thư mục chung, đọc mã thoát và JSON." duongDan="/docs/deployment/" mucLuc={mucLuc}>
   <h1>Triển khai hàng loạt</h1>
   <p>Trang này dành cho quản trị viên cần rà soát hàng chục, hàng trăm máy. Mọi ví dụ dùng tham số có sẵn trong <code>swico.exe --help</code>.</p>
 
@@ -76,5 +76,5 @@ Invoke-Command -ComputerName $may -ScriptBlock {'{'}
   ForEach-Object {'{'} Get-Content $_.FullName -Raw | ConvertFrom-Json {'}'} |
   Where-Object VerdictLevel -eq 'Bad' |
   Select-Object ComputerName, ScanTime, VerdictText, @{'{'}n='Diem'; e={'{'} $_.RiskScore.Value {'}'}{'}'}</code></pre>
-  <p>Xem mẫu tệp JSON thật ở trang <a href="/bao-cao-mau/">Báo cáo mẫu</a>.</p>
+  <p>Xem mẫu tệp JSON thật ở trang <a href="/sample-report/">Báo cáo mẫu</a>.</p>
 </TaiLieu>

@@ -6,7 +6,7 @@ import caiBangLenh from '../data/cai-bang-lenh.json';
 const ban = await banMoiNhat();
 const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bản>_windows-x64-setup.exe';
 ---
-<Trang tieuDe="Tải về" moTa="Tải TsuSwico cho Windows 10, 11: bộ cài, bản di động hoặc chỉ tệp swico.exe; mã SHA-256 từng gói, cách kiểm tra tệp và cài im lặng." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải TsuSwico cho Windows 10, 11: bộ cài, bản di động hoặc chỉ tệp swico.exe; mã SHA-256 từng gói, cách kiểm tra tệp và cài im lặng." duongDan="/download/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
@@ -104,11 +104,11 @@ const vd = ban?.goi.find((g) => g.ma === 'setup')?.ten ?? 'tsuswico_<phiên bả
       </ol>
       <p>Cài im lặng cho nhiều máy:</p>
       <pre tabindex="0"><code>{vd} /VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code></pre>
-      <p>Chạy quét không cần người ngồi máy, xem <a href="/huong-dan/trien-khai/">Triển khai hàng loạt</a>.</p>
+      <p>Chạy quét không cần người ngồi máy, xem <a href="/docs/deployment/">Triển khai hàng loạt</a>.</p>
 
       <h2 id="cap-nhat">Cập nhật</h2>
       <p>Khi khởi động, chương trình hỏi GitHub xem đã có bản mới chưa. Có thì chương trình dừng và chỉ cách cập nhật: dùng winget, Scoop, hoặc tải bộ cài mới ở trang này, <a href="#kiem-tra">đối chiếu SHA-256</a> rồi cài đè. Chương trình không tự tải, không tự chạy bộ cài. Phải cập nhật xong mới quét tiếp, vì kết luận dựa trên bộ luật phát hiện và bộ luật cũ có thể bỏ sót dấu hiệu mới. Không kiểm tra được (mất mạng, tường lửa chặn) thì vẫn quét bình thường kèm ghi chú.</p>
-      <p>Bộ luật phát hiện còn cập nhật được độc lập, không cần bản mới: xem <a href="/luat-phat-hien/">Bộ luật phát hiện</a>.</p>
+      <p>Bộ luật phát hiện còn cập nhật được độc lập, không cần bản mới: xem <a href="/detection-rules/">Bộ luật phát hiện</a>.</p>
     </article>
   </div>
 </Trang>

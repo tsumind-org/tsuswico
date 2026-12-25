@@ -1,4 +1,4 @@
-// Sinh báo cáo mẫu (public/bao-cao-mau/xem/) và ảnh chụp (public/anh/) từ tools/demo-report - chính mã dựng báo cáo
+// Sinh báo cáo mẫu (public/sample-report/xem/) và ảnh chụp (public/anh/) từ tools/demo-report - chính mã dựng báo cáo
 // của chương trình, chạy trên hai máy GIẢ LẬP. Chạy tay khi giao diện báo cáo đổi, kết quả được commit:
 //   npm run bao-cao-mau          (cần .NET SDK 8 và: npx playwright install chromium)
 // Ký hiệu ✓ ⚠ trong báo cáo cần font emoji; trên Linux cài Noto Color Emoji để ảnh giống Windows.
@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(web, '..');
-const xem = join(web, 'public/bao-cao-mau/xem');
+const xem = join(web, 'public/sample-report/xem');
 const anh = join(web, 'public/anh');
 
 const tam = mkdtempSync(join(tmpdir(), 'swico-mau-'));

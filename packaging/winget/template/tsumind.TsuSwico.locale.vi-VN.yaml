@@ -4,13 +4,13 @@ PackageVersion: {{VERSION}}
 PackageLocale: vi-VN
 Publisher: TsuMIND
 PublisherUrl: https://tsumind.com
-PrivacyUrl: https://swico.tsumind.com/quyen-rieng-tu/
+PrivacyUrl: https://swico.tsumind.com/privacy/
 PackageName: TsuSwico
 PackageUrl: https://swico.tsumind.com
 License: Apache-2.0
-LicenseUrl: https://swico.tsumind.com/ban-quyen/#giay-phep-apache-2-0
+LicenseUrl: https://swico.tsumind.com/license/#giay-phep-apache-2-0
 Copyright: Copyright (c) 2026 TsuMIND
-CopyrightUrl: https://swico.tsumind.com/ban-quyen/#notice
+CopyrightUrl: https://swico.tsumind.com/license/#notice
 ShortDescription: Kiểm tra bản quyền Windows và thu thập cấu hình phần cứng
 Description: |-
   TsuSwico kiểm tra tình trạng kích hoạt bản quyền Windows và Office, thu
@@ -31,11 +31,11 @@ Tags:
   - inventory
   - license
   - windows
-ReleaseNotesUrl: https://swico.tsumind.com/nhat-ky/
+ReleaseNotesUrl: https://swico.tsumind.com/changelog/
 Documentations:
   - DocumentLabel: Hướng dẫn sử dụng
-    DocumentUrl: https://swico.tsumind.com/huong-dan/
+    DocumentUrl: https://swico.tsumind.com/docs/
   - DocumentLabel: Tuyên bố quyền riêng tư
-    DocumentUrl: https://swico.tsumind.com/quyen-rieng-tu/
+    DocumentUrl: https://swico.tsumind.com/privacy/
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0

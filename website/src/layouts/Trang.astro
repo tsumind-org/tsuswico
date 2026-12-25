@@ -9,7 +9,7 @@ import { HE_SINH_THAI, SAN_PHAM, SITE } from '../lib/noi-dung';
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
   moTa: string;        // 120-160 ký tự
-  duongDan: string;    // ví dụ "/tai-ve/"
+  duongDan: string;    // ví dụ "/download/"
 }
 const { tieuDe, moTa, duongDan } = Astro.props;
 const title = tieuDe ? `${tieuDe} - ${SAN_PHAM} | TsuMIND` : `${SAN_PHAM} | TsuMIND`;
@@ -17,10 +17,10 @@ const ogTitle = tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
 const menu = [
-  { href: '/huong-dan/', ten: 'Hướng dẫn' },
-  { href: '/bao-cao-mau/', ten: 'Báo cáo mẫu' },
-  { href: '/luat-phat-hien/', ten: 'Luật phát hiện' },
-  { href: '/quyen-rieng-tu/', ten: 'Quyền riêng tư' },
+  { href: '/docs/', ten: 'Hướng dẫn' },
+  { href: '/sample-report/', ten: 'Báo cáo mẫu' },
+  { href: '/detection-rules/', ten: 'Luật phát hiện' },
+  { href: '/privacy/', ten: 'Quyền riêng tư' },
 ];
 // Ba lựa chọn như tsudev.com (phiếu 20261110-05 mục 3); public/theme.js đọc data-chon-giao-dien.
 // Icon 16px nét 1.5, cùng hình với ThemeToggle của tsudev.com; màu theo currentColor.
@@ -76,7 +76,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--chinh nut--nho" href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
+          <a class="nut nut--chinh nut--nho" href="/download/" aria-current={dangO('/download/') ? 'page' : undefined}>Tải về</a>
         </div>
       </div>
     </header>
@@ -92,7 +92,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
               <picture class="logo-sang"><source type="image/avif" srcset="/brand/tsumind-logo-horizontal-light-240w.avif"><source type="image/webp" srcset="/brand/tsumind-logo-horizontal-light-240w.webp"><img src="/brand/tsumind-logo-horizontal-light-240w.png" alt="" width="240" height="108"></picture>
             </a>
             <p>TsuSwico là phần mềm mã nguồn mở, phát hành theo
-              <a href="/ban-quyen/">giấy phép Apache 2.0</a>. Báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết
+              <a href="/license/">giấy phép Apache 2.0</a>. Báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết
               luận pháp lý.</p>
             <p>Miễn phí, mã nguồn mở, không bán gì và không có tài khoản.</p>
             <p>Thuộc hệ sinh thái <a href={HE_SINH_THAI} target="_blank" rel="noopener noreferrer">TsuMIND</a>
@@ -107,9 +107,9 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </nav>
           <nav aria-label="Dự án">
             <ul class="chan-trang__lien-ket">
-              <li><a href="/nhat-ky/">Nhật ký thay đổi</a></li>
-              <li><a href="/dieu-khoan/">Thỏa thuận sử dụng (EULA)</a></li>
-              <li><a href="/ban-quyen/">Bản quyền</a></li>
+              <li><a href="/changelog/">Nhật ký thay đổi</a></li>
+              <li><a href="/terms/">Thỏa thuận sử dụng (EULA)</a></li>
+              <li><a href="/license/">Bản quyền</a></li>
               <li><a href="mailto:contact@tsumind.com?subject=TsuSwico">Báo lỗi, góp ý</a></li>
             </ul>
           </nav>
