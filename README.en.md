@@ -16,7 +16,7 @@ to install. A product of [TsuMIND](https://tsudev.com). Product page: [swico.tsu
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tsumind-org/tsuswico/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsuswico)
 
 **Offline by design.** Every scan runs fully without Internet access or an account. The
-only network call is the check for a newer version, which can be turned off with `--no-update-check`. Scan data never leaves the machine
+only network call is the check for a newer version; offline computers skip it and scan normally. Scan data never leaves the machine
 ([PRIVACY.en.md](PRIVACY.en.md), [threat model](docs/THREAT_MODEL.md)).
 
 ## What it does

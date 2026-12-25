@@ -8,6 +8,8 @@
 
 ### Bảo mật
 
+- `--no-update-check` không còn tác dụng: lệnh cũ vẫn chạy, nhưng có bản mới thì phải cập nhật. Máy không có mạng vẫn quét
+  bình thường.
 - Công cụ không còn tự tải và tự chạy bộ cài bằng quyền quản trị. Có bản mới thì dừng quét và chỉ cách cập nhật
   qua winget, Scoop hoặc trang tải về. Cập nhật một chạm trở lại khi có khoá ký gói cập nhật riêng.
 

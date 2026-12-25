@@ -260,6 +260,9 @@ jobs:
           $exit = $LASTEXITCODE
           Get-Content json-only.log | ForEach-Object { Write-Host $_ }
           if ($exit -ge 2) { throw "--json-only thoat voi ma $exit" }
+          # HD-0261: --no-update-check khong con bo qua duoc cong cap nhat, van phai di kiem ban moi.
+          $log = Get-Content json-only.log -Raw
+          if ($log -notmatch 'no longer has any effect' -or $log -notmatch 'Checking for a newer version') { throw '--no-update-check van bo qua kiem ban moi' }
           $doc = Get-Content json-only.json -Raw | ConvertFrom-Json
           if ($doc.tool -ne 'TsuSwico') { throw 'JSON thieu truong tool' }
           if ($doc.language -ne 'en') { throw "Ngon ngu bao cao '$($doc.language)', mong doi 'en'" }

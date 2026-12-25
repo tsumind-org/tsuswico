@@ -1,5 +1,9 @@
 {
   "product": "tsuswico",
+  "channels": [
+    "github",
+    "scoop"
+  ],
   "platforms": [
     "windows"
   ],
@@ -12,10 +16,19 @@
     "since": "26.8.18",
     "test": "tests/unittests/UpdateCheckerTests.cs",
     "no_skip_test": {
-      "na": "Công cụ dòng lệnh, không có giao diện để khoá: có bản mới thì không quét, thoát mã 30. Tham số --no-update-check còn cho bỏ qua, gỡ ở Phase RI2 (docs/PLAN.md)"
+      "na": "Công cụ dòng lệnh, không có giao diện để khoá: có bản mới thì không quét, thoát mã 30. Từ bản kế tiếp --no-update-check không còn tác dụng (kiểm ở ci.yml, bước --json-only)."
     }
   },
   "silent_update": {
     "na": "App chỉ báo có bản mới và chỉ đường cập nhật (winget, Scoop, trang tải về); không tự tải, không tự chạy bộ cài. Bật cập nhật một chạm khi có khoá ký gói cập nhật riêng: docs/PLAN.md Phase RI2."
+  },
+  "version_raise": {
+    "repo": "tsumind-org/tsuswico",
+    "environment": "versions",
+    "workflow": ".github/workflows/kenh-phat-hanh.yml",
+    "scoop": {
+      "manifest": "tsuswico",
+      "asset": "tsuswico_{version}_windows-x64-portable.zip"
+    }
   }
 }
