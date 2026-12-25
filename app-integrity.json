@@ -17,6 +17,9 @@
     "test": "tests/unittests/UpdateCheckerTests.cs",
     "no_skip_test": {
       "na": "Công cụ dòng lệnh, không có giao diện để khoá: có bản mới thì không quét, thoát mã 30. Từ bản kế tiếp --no-update-check không còn tác dụng (kiểm ở ci.yml, bước --json-only)."
+    },
+    "unofficial_test": {
+      "na": "Bản đã phát hành chưa ký Authenticode (chờ SignPath) nên chưa có chứng thư để so; có chữ ký thì làm và bỏ dòng này"
     }
   },
   "silent_update": {

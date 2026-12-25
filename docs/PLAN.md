@@ -251,7 +251,7 @@ Tiêu chí nghiệm thu: phiếu TM7 mục 6. Mỗi mốc một PR riêng, CI xa
 - [ ] 👤 Chủ dự án tạo khoá updater Ed25519 riêng sản phẩm bằng `tao-khoa-cap-nhat.sh` (Environment `release` đã tạo 24/12/2026; app tạm không tự cập nhật nên việc này không chặn PR), đưa khoá công khai để ghim; agent KHÔNG tạo/xoay khoá ký
 - [ ] Mô tả gói `.json` + `.sig` do release.yml sinh/ký; app kiểm theo mục 2.7.1 (fail-closed khi khoá ghim rỗng); cài ngầm `/VERYSILENT` không UAC, tự mở lại
 - [ ] Test 6 ca (a-f) `update_gate.silent_test`; đổi `silent_update` thành `true`
-- Hạn liên quan: `version_raise` (Environment `versions`, `TSU_VERSIONS_TOKEN`) trước **31/12/2026**, sau đó TRƯỢT từ 01/01/2027.
+- [x] `version_raise`: đã có bí mật riêng (HD-0267), bật `PHAT_HANH_SAN_SANG`, bản kê có mục `tsuswico` kênh github và scoop từ 25/12/2026; release.yml kiểm bản kê trước khi dựng
 
 ## Kế hoạch huy hiệu` - phiếu riêng, KHÔNG làm trong SQ1.
 - Nghiệm thu: `.standards-version` = 13.87.0; CI xanh; `check-logo-nen.py` 0 vi phạm trong CI.
