@@ -310,3 +310,9 @@ Ghi rõ để phiên sau không vô tình làm lại:
 | SignPath duyệt lâu | Trung bình - chặn ngày phát hành | Nộp sớm; pipeline vẫn chạy được khi chưa có chữ ký |
 | Luật phát hiện bị né sau khi mở mã | Trung bình | Tách luật ra dữ liệu có phiên bản (Phase 5) |
 | SmartScreen vẫn cảnh báo dù đã ký | Trung bình - người dùng hoang mang | Nói rõ trong tài liệu; uy tín tích luỹ dần theo lượt tải |
+
+## Phase NN1 - Phần website và tài liệu còn thiếu (phiếu NN1)
+
+**Nghiệm thu**: các trang trả 200 trên bản thật; `check-standards.sh` đạt.
+
+- [ ] Trang chủ có khối câu hỏi thường gặp.
