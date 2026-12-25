@@ -10,8 +10,8 @@ mọi chức năng quét.
 
 **Hạng sản phẩm: C - Ngoại tuyến** (theo `.standards/docs/AUTH_AND_ACCOUNT.md`
 mục 1): mọi chức năng quét chạy trọn vẹn không cần Internet và không cần tài
-khoản; kết nối mạng duy nhất là kiểm tra phiên bản mới, tắt được bằng
-`--no-update-check`.
+khoản; kết nối mạng duy nhất là kiểm tra phiên bản mới, không có mạng
+thì bỏ qua.
 
 [English](README.en.md) · **Tiếng Việt**
 
@@ -282,7 +282,7 @@ bộ luật lỗi thời có thể bỏ sót dấu hiệu mới.
 bình thường** kèm ghi chú. Chặn ở đây sẽ làm công cụ vô dụng đúng ở nơi cần nhất.
 
 Ở chế độ `--silent` không hiện hộp thoại - thoát với mã `30` để hệ thống triển
-khai tự xử lý. Tắt hẳn bằng `--no-update-check`.
+khai tự xử lý.
 
 Chi tiết: [`docs/UPDATES.md`](docs/UPDATES.md).
 
@@ -290,7 +290,7 @@ Chi tiết: [`docs/UPDATES.md`](docs/UPDATES.md).
 
 **Không dữ liệu nào của máy được quét rời khỏi máy.** Công cụ thực hiện đúng
 **một** kết nối mạng - kiểm tra phiên bản mới - và kết nối đó chỉ để lộ địa chỉ
-IP cùng số hiệu phiên bản, như mọi yêu cầu HTTP. Tắt bằng `--no-update-check`.
+IP cùng số hiệu phiên bản, như mọi yêu cầu HTTP.
 Không có tài khoản, không có quyền lợi trả phí.
 
 Toàn bộ mã chạm tới mạng nằm trong một file để bạn tự kiểm chứng:

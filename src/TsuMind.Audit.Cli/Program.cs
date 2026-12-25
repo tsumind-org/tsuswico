@@ -183,12 +183,10 @@ public static partial class Program
     [SupportedOSPlatform("windows")]
     private static int? CheckForUpdate(CliOptions opts)
     {
+        // Van nhan tham so cu de kich ban trien khai khong loi, nhung khong con bo qua duoc cong nay (HD-0261).
         if (opts.NoUpdateCheck)
-        {
-            Info(Loc.T("Đã bỏ qua kiểm tra phiên bản mới (--no-update-check).",
-                       "Skipped the check for a newer version (--no-update-check)."));
-            return null;
-        }
+            Warn(Loc.T("--no-update-check không còn tác dụng: có bản mới thì phải cập nhật. Máy không có mạng vẫn quét bình thường.",
+                       "--no-update-check no longer has any effect: a newer version must be installed. Offline machines still scan normally."));
 
         var current = CurrentVersion();
         Info(Loc.T("Đang kiểm tra phiên bản mới...", "Checking for a newer version..."));

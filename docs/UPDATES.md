@@ -75,17 +75,10 @@ thư mục chỉ quản trị viên ghi được: `docs/PLAN.md` Phase RI2.
 Toàn bộ mã chạm tới mạng nằm gọn trong **một file**:
 `src/TsuMind.Audit.Windows/UpdateAdapters.cs`.
 
-## Tắt kiểm tra cập nhật
+## Không tắt được kiểm tra cập nhật
 
-```powershell
-swico.exe --no-update-check
-```
-
-Khi tắt, công cụ **không thực hiện bất kỳ kết nối mạng nào**. Phù hợp với:
-
-- máy không nối mạng hoặc mạng cấm ra ngoài
-- đội ngũ tự quản lý cập nhật qua hệ thống triển khai riêng
-- kiểm thử hồi quy cần cố định một phiên bản
+Từ bản kế sau 26.11.2201, `--no-update-check` không còn tác dụng (HD-0261): lệnh cũ vẫn chạy, nhưng có bản mới thì công cụ
+dừng với mã `30`. Máy không có mạng, hoặc tường lửa chặn, thì vẫn quét bình thường.
 
 ## Đánh số phiên bản
 

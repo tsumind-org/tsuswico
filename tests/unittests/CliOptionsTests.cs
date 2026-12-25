@@ -36,6 +36,7 @@ public class CliOptionsTests
     public void Cac_co_don_le()
     {
         Assert.True(CliOptions.Parse(new[]{"--version"}).ShowVersion, "--version");
+        Assert.True(CliOptions.Parse(new[]{"--no-update-check"}).NoUpdateCheck, "--no-update-check van nhan, khong bao loi (HD-0261)");
         Assert.True(CliOptions.Parse(new[]{"--silent"}).Silent && CliOptions.Parse(new[]{"-s"}).Silent, "--silent / -s");
         Assert.True(CliOptions.Parse(new[]{"--sfc"}).RunSfc, "--sfc bat quet sau");
         Assert.True(!CliOptions.Parse(new[]{"--no-dism"}).RunDism, "--no-dism tat DISM");

@@ -218,7 +218,7 @@ THAM SỐ:
       --no-csv                    Không xuất file .csv
       --rules <file.json>         Dùng bộ luật phát hiện từ file ngoài
       --no-verdict-exit           Kết luận đánh giá KHÔNG ảnh hưởng mã thoát
-      --no-update-check           Bỏ qua kiểm tra phiên bản mới
+      --no-update-check           Không còn tác dụng, giữ để lệnh cũ không báo lỗi
       --json-only                 Chỉ in báo cáo JSON ra stdout (không ghi tệp, không mở trình duyệt)
       --lang <auto|vi|en>         Ngôn ngữ (mặc định: auto - theo Windows; hoặc biến TSUSWICO_LANG)
       --log-file <tệp.jsonl>      Ghi nhật ký có cấu trúc (JSON Lines) để gửi khi cần hỗ trợ
@@ -294,7 +294,7 @@ OPTIONS:
       --no-csv                    Do not export .csv files
       --rules <file.json>         Use detection rules from an external file
       --no-verdict-exit           The verdict does NOT affect the exit code
-      --no-update-check           Skip the check for a newer version
+      --no-update-check           No longer has any effect, kept so old commands still run
       --json-only                 Print only the JSON report to stdout (no files, no browser)
       --lang <auto|vi|en>         Language (default: auto - follows Windows; or TSUSWICO_LANG)
       --log-file <file.jsonl>     Write a structured log (JSON Lines) to send for support

@@ -62,7 +62,7 @@ Phần mềm đọc các thông tin sau từ máy được quét:
 Phần mềm thực hiện đúng MỘT kết nối Internet: hỏi GitHub xem đã có phiên bản
 mới chưa. Kết nối đó chỉ để lộ địa chỉ IP và số hiệu phiên bản đang dùng - như
 mọi yêu cầu HTTP - và KHÔNG mang theo bất kỳ dữ liệu nào của máy được quét.
-Tắt bằng tham số --no-update-check. Chi tiết tại PRIVACY.md.
+Máy không có mạng vẫn dùng được bình thường. Chi tiết tại PRIVACY.md.
 
 Việc kết quả đi đâu sau khi được ghi ra đĩa hoàn toàn do bạn quyết định. Nếu bạn
 gửi báo cáo cho bên khác, bạn có trách nhiệm với dữ liệu trong đó.

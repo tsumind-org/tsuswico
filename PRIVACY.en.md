@@ -6,8 +6,8 @@
 ## Summary
 
 - **No account, no sign-in:** the software **sends no data about your computer anywhere**. It makes exactly **one**
-  network connection - asking GitHub whether a newer version exists - and that connection can be turned off with
-  `--no-update-check`. It creates no files besides the reports you ask for (except the log when you pass `--log-file`).
+  network connection - asking GitHub whether a newer version exists - and offline
+  computers still scan normally. It creates no files besides the reports you ask for (except the log when you pass `--log-file`).
 - **It opens no web page on your behalf:** the tool never opens a browser at an Internet address. Only the local HTML
   report it just wrote is opened with the default application (unless you use `--silent`/`--json-only`).
 
@@ -27,7 +27,8 @@ On start-up the tool sends **one** GET request to
 `https://api.github.com/repos/tsumind-org/tsuswico/releases/latest`. Sent: the public IP address (unavoidable for any
 HTTP request) and `User-Agent: TsuSwico/<version>`. **Not sent:** anything the tool collects. The tool only
 reports the new version and how to update. It **never downloads or runs** an installer itself.
-`swico.exe --no-update-check` turns this off; the tool then makes **no network connection at all**.
+Offline computers still run every scan; to prevent the connection altogether, block `swico.exe` in the firewall. After
+version 26.11.2201 the `--no-update-check` switch no longer has any effect: a newer version must be installed.
 
 ## Data left by older releases
 

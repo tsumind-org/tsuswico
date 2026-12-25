@@ -21,7 +21,7 @@ Description: |-
   công cụ tự gom thành một trang tổng hợp.
 
   Toàn bộ dữ liệu chỉ ghi ra đĩa của chính máy đó, không gửi đi đâu. Kết nối mạng
-  duy nhất là kiểm tra phiên bản mới, tắt được bằng --no-update-check.
+  duy nhất là kiểm tra phiên bản mới, không có mạng thì bỏ qua.
 
   Lưu ý: báo cáo là dữ liệu kỹ thuật để tham khảo, không phải kết luận pháp lý.
 Moniker: tsuswico

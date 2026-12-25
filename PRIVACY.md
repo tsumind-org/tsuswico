@@ -6,7 +6,7 @@
 ## Tóm tắt
 
 - **Không tài khoản, không đăng nhập:** phần mềm **không gửi dữ liệu nào của máy bạn đi đâu cả**. Nó thực hiện đúng
-  **một** kết nối mạng - hỏi GitHub xem đã có phiên bản mới chưa - và kết nối đó tắt được bằng `--no-update-check`.
+  **một** kết nối mạng - hỏi GitHub xem đã có phiên bản mới chưa - máy không có mạng vẫn quét bình thường.
   Không tạo tệp nào ngoài báo cáo bạn yêu cầu (trừ nhật ký khi bạn bật `--log-file`).
 - **Không mở trang web nào thay bạn:** phần mềm không tự mở trình duyệt tới địa chỉ Internet. Chỉ có báo cáo HTML cục bộ
   vừa ghi ra được mở bằng ứng dụng mặc định (trừ khi bạn dùng `--silent`/`--json-only`).
@@ -56,13 +56,10 @@ số công cụ thu thập.
 Công cụ chỉ báo có bản mới và chỉ đường cập nhật. Nó **không tự tải** và **không tự
 chạy** file cài đặt.
 
-### Tắt hoàn toàn
+### Không có mạng
 
-```
-swico.exe --no-update-check
-```
-
-Khi tắt, công cụ **không thực hiện bất kỳ kết nối mạng nào**.
+Công cụ vẫn quét đủ mọi mục. Muốn chặn hẳn kết nối thì chặn `swico.exe` ở tường lửa. Từ bản kế sau 26.11.2201,
+tham số `--no-update-check` không còn tác dụng: có bản mới thì phải cập nhật.
 
 ## Dữ liệu cũ của bản có tài khoản
 

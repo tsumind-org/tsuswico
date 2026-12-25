@@ -24,7 +24,7 @@ Releases qua TLS.
 | T1 | **Thay tệp cài đặt cập nhật** (T/E) | App không tự tải, không tự chạy bộ cài (từ 24/12/2026), nên không còn đường chạy tệp ở `%TEMP%` bằng quyền quản trị. winget/Scoop tự kiểm SHA-256; bản tải tay có `SHA256SUMS.txt` ký Sigstore keyless để người dùng kiểm | Test cổng cập nhật + đối chiếu mã băm |
 | T2 | **URL ngoài danh sách trắng** (S/E): URL lạ (từ dữ liệu quét, bản phát hành, đường dẫn) bị mở bằng trình duyệt/Shell ở quyền quản trị | `swico.exe` **không có lối mở URL nào** ra ngoài app (mục 3.9 PRODUCT_POLICY: CLI không có nút Ủng hộ ⇒ `na`). Mở tệp cục bộ chỉ nhận đường dẫn tệp tồn tại do chính công cụ vừa ghi, qua explorer của desktop (không nâng quyền) | `LoiRaNgoaiAppTests`: mã nguồn không còn `Process.Start`/ShellExecute với URL `http(s)`/scheme lạ, không có hàm mở `Uri` |
 | T3 | **Trình duyệt/ứng dụng chạy quyền quản trị** (E): ShellExecute từ tiến trình đã nâng quyền | Nhờ explorer của desktop (không nâng quyền) gọi `ShellExecute` qua COM `ShellWindows`; không được ⇒ ShellExecute trực tiếp chỉ cho tệp do chính công cụ ghi | Đã đo trên Windows 11 thật (20/11/2026) |
-| T4 | **Gọi mạng ngầm** (I, vi phạm hạng C) | Kết nối mạng duy nhất là kiểm tra phiên bản; tắt bằng `--no-update-check`; không có telemetry/báo lỗi qua mạng (ADR-0008) | `check-network-egress.sh`, `PRIVACY.md` |
+| T4 | **Gọi mạng ngầm** (I, vi phạm hạng C) | Kết nối mạng duy nhất là kiểm tra phiên bản; không có telemetry/báo lỗi qua mạng (ADR-0008) | `check-network-egress.sh`, `PRIVACY.md` |
 | T5 | **Rò dữ liệu quét qua nhật ký** (I) | `--log-file` chỉ ghi dòng hiển thị, tên/thời lượng bước, mã thoát; không ghi kết quả quét | Test `RunLog` |
 
 ## 3. Rủi ro còn lại (chấp nhận, ghi rõ)
