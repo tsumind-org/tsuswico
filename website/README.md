@@ -52,8 +52,8 @@ trang 404 và đường dẫn có `/` cuối hoạt động như nhau. Dự án 
 Đường deploy chính: workflow `deploy-website.yml` chạy mỗi lần gộp `main` (Environment `production`, HD-0253); sau khi phát hành bản mới
 thì chạy tay workflow đó. Lệnh tại máy dưới đây chỉ còn cho khẩn cấp.
 
-Triển khai: `../scripts/deploy-website.sh --kiem` (chỉ đọc: token dự án đúng tài khoản ghim, báo host sẽ THÊM/GỠ) rồi
-`../scripts/deploy-website.sh` (build + `wrangler deploy` + đo mọi host = 200). Token theo dự án
-(`~/.config/tsumind/tsuswico-cloudflare.env`, dự phòng `cloudflare.env`), KHÔNG dùng `wrangler login` chung.
+Triển khai: `../scripts/deploy-website.sh --kiem` (chỉ đọc: token đúng tài khoản ghim, báo host sẽ THÊM/GỠ) rồi
+`../scripts/deploy-website.sh` (build + `wrangler deploy` + đo mọi host = 200). Token: bó
+`cloudflare-tsumind-workers` trong kho, script tự gọi `tsu-kv` (ADR-0058 bộ quy ước), KHÔNG dùng `wrangler login` chung.
 **Bẫy:** `wrangler deploy` đồng bộ ĐÈ custom domain theo `routes` - host không khai ở đó bị GỠ; luôn khai đủ host cũ + mới,
 không gắn tên miền qua dashboard/API. Trang chủ repo: `gh repo edit tsumind-org/tsuswico --homepage https://swico.tsumind.com`.
