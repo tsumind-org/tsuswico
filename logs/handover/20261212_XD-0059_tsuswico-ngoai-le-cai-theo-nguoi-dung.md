@@ -3,7 +3,7 @@
 - **Mã phiếu**: XD-0059
 - **Từ**: `tsumind-org/tsuswico` (phiên tsuswico-42, Phase RI1) - **Đến**: `tsumind-org/tsumind-standards`
 - **Thời điểm**: 21:10 12/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - 25/12/2026, đối chiếu với mã. Bộ quy ước đã có ngoại lệ mục 1A; `app-integrity.json` khai cài theo máy, cổng đạt.
 - **Ưu tiên / hạn**: cao - cổng `check-install-update.sh` TRƯỢT từ 23/12/2026
 
 ## 1. Xung đột
