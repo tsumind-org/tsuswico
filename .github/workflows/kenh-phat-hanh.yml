@@ -26,6 +26,8 @@ concurrency:
 
 jobs:
   nang:
+    # Chờ Environment `versions` có bí mật riêng của sản phẩm rồi mới bật biến repo PHAT_HANH_SAN_SANG=true (tránh lượt đỏ định kỳ).
+    if: vars.PHAT_HANH_SAN_SANG == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 40 # 3 kênh × (3 lần thử lại × 120 giây + chờ HTTP) + lượt latest_pre
     environment: versions
