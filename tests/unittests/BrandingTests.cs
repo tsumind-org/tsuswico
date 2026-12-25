@@ -64,7 +64,7 @@ public class BrandingTests
     public void Chan_trang_giu_khoi_he_sinh_thai_tsumind()
     {
         var foot = Html[Html.IndexOf("<footer class=\"foot\">", StringComparison.Ordinal)..];
-        Assert.Contains("href=\"https://tsudev.com\"", foot, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://tsumind.com\"", foot, StringComparison.Ordinal);
         Assert.Contains("<span class=\"brand-logo logo-tsu\" aria-hidden=\"true\">", foot, StringComparison.Ordinal);
         Assert.Contains(".logo-tsu{background-image:url(\"" + HtmlReportRenderer.MakerLogoDataUri + "\")}", Html, StringComparison.Ordinal);
         Assert.Contains("<span class=\"brand-name\">TsuMIND</span>", foot, StringComparison.Ordinal);

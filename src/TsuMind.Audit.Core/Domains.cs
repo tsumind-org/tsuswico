@@ -10,8 +10,7 @@ public static class Domains
     public const string ProductSite = "https://swico.tsumind.com";
 
     /// <summary>
-    /// Trang chu he sinh thai (logo + "Thuoc he sinh thai TsuMIND"): ECOSYSTEM_IDENTITY 4.4 (v10.7.0) giu tsudev.com toi
-    /// khi TM10 bat chuyen huong.
+    /// Trang chu he sinh thai (logo + "Thuoc he sinh thai TsuMIND"). Doi 25/12/2026: tsudev.com da chuyen 301 ve day.
     /// </summary>
-    public const string Ecosystem = "https://tsudev.com"; // TMNC-EXCEPTION: ECOSYSTEM_IDENTITY 4.4, cho TM10
+    public const string Ecosystem = "https://tsumind.com";
 }
