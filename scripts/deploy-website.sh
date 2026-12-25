@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy-website.sh - đưa website/ (Worker Static Assets `tsuswico`) lên Cloudflare bằng token CỦA DỰ ÁN, không dựa
+# deploy-website.sh - đưa website/ (Worker Static Assets `tsuswico`) lên Cloudflare bằng token trong kho, không dựa
 # vào phiên `wrangler login` chung của máy (có thể đang ở tài khoản khác).
 #
 #   scripts/deploy-website.sh --kiem   chỉ đọc: đúng tài khoản, token đọc được Worker + custom domain; không ghi gì
@@ -26,7 +26,8 @@ CFG=website/wrangler.jsonc
 # Token lấy từ kho Bitwarden, không đọc tệp trên máy (ADR-0058 bộ quy ước): chưa có trong môi trường thì chạy lại chính script qua tsu-kv.
 if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   command -v tsu-kv >/dev/null || { echo "Thiếu tsu-kv: cài theo scripts/kv/README.md của bộ quy ước." >&2; exit 1; }
-  exec tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- "$SCRIPT" "$@"
+  [[ -z "${TSU_DA_QUA_KHO:-}" ]] || { echo "Bó cloudflare-tsumind-workers trong kho thiếu CLOUDFLARE_API_TOKEN - dừng." >&2; exit 1; }
+  exec env TSU_DA_QUA_KHO=1 tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-workers -- "$SCRIPT" "$@"
 fi
 [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || { echo "Có CLOUDFLARE_API_TOKEN nhưng thiếu CLOUDFLARE_ACCOUNT_ID - dừng." >&2; exit 1; }
 
