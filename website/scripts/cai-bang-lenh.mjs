@@ -70,7 +70,7 @@ for (const p of scoop.goi) {
     ghiChu: 'bản portable, không cần quyền quản trị để cài',
     lenh: [...(scoop.cat.setup || []), p.install],
     lenhTao: p.commands || [],
-    nguon: scoop.cat.bucket?.url || 'https://github.com/tsumind-org/scoop-bucket',
+    nguon: scoop.cat.bucket?.url || 'https://tsumind.com/git/scoop-bucket',
   });
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });

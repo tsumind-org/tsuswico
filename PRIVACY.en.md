@@ -1,7 +1,7 @@
 # Privacy statement
 
 **Applies to:** `TsuSwico` (the `swico.exe` CLI), from the release that removed accounts and TsuMIND Pro (GP1).
-**Updated:** 24/12/2026 · [Tiếng Việt](PRIVACY.md) (the Vietnamese text is authoritative)
+**Updated:** 30/12/2026 · [Tiếng Việt](PRIVACY.md) (the Vietnamese text is authoritative)
 
 ## Summary
 
@@ -23,8 +23,8 @@ and the computer, domain and signed-in user names. None of it is used as a devic
 
 ## Network - exactly one connection
 
-On start-up the tool sends **one** GET request to
-`https://api.github.com/repos/tsumind-org/tsuswico/releases/latest`. Sent: the public IP address (unavoidable for any
+On start-up the tool sends **one** GET request to the host `api.github.com` (run by GitHub, port 443) to ask for the
+latest TsuSwico version number. Sent: the public IP address (unavoidable for any
 HTTP request) and `User-Agent: TsuSwico/<version>`. **Not sent:** anything the tool collects. The tool only
 reports the new version and how to update. It **never downloads or runs** an installer itself.
 Offline computers still run every scan; to prevent the connection altogether, block `swico.exe` in the firewall. After

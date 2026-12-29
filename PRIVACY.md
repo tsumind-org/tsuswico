@@ -1,7 +1,7 @@
 # Tuyên bố quyền riêng tư
 
 **Áp dụng cho:** `TsuSwico` (bản CLI `swico.exe`), từ bản phát hành đã gỡ tài khoản và TsuMIND Pro (GP1).
-**Cập nhật:** 24/12/2026 · [English](PRIVACY.en.md)
+**Cập nhật:** 30/12/2026 · [English](PRIVACY.en.md)
 
 ## Tóm tắt
 
@@ -38,11 +38,8 @@ Không dữ liệu nào trong bảng này được dùng làm định danh thi�
 
 ## Kết nối mạng - đúng một
 
-Khi khởi động, công cụ gọi **một** yêu cầu GET tới:
-
-```
-https://api.github.com/repos/tsumind-org/tsuswico/releases/latest
-```
+Khi khởi động, công cụ gọi **một** yêu cầu GET tới máy chủ `api.github.com` (của GitHub, cổng 443) để hỏi số phiên bản
+mới nhất của TsuSwico.
 
 **Được gửi đi** (không thể tránh với bất kỳ yêu cầu HTTP nào):
 
