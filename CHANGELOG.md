@@ -15,6 +15,8 @@
 
 ### Thay đổi
 
+- Bộ cài, thông tin tệp và ghi chú sau khi cài dẫn về `swico.tsumind.com` (tài liệu, trang tải về). Ghi chú sau khi cài nêu đúng
+  kết nối mạng duy nhất là kiểm tra phiên bản mới.
 - Bản cài mới nằm ở `%ProgramFiles%\TsuMIND\TsuSwico`, nhóm Start Menu `TsuMIND`. Cài đè bản cũ thì giữ thư mục cũ.
 - **Gỡ TsuMIND Pro (GP1)**: bỏ tài khoản và các lệnh `swico login|logout|account`, nhắc gia hạn, DPAPI, mọi kết nối tới
   `tsudev.com`. Kết nối mạng duy nhất còn lại là kiểm tra phiên bản mới. Dữ liệu cũ (`%LOCALAPPDATA%\TsuMIND\TsuSwico\`)

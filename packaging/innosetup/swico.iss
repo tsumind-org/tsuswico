@@ -15,7 +15,7 @@
 
 #define AppName        "TsuSwico"
 #define AppPublisher   "TsuMIND"
-#define AppUrl         "https://github.com/tsumind-org/tsuswico"
+#define AppUrl         "https://swico.tsumind.com"
 #define AppExeName     "swico.exe"
 #define SourceExe      "..\..\publish\" + AppExeName
 
@@ -28,9 +28,9 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
-AppPublisherURL=https://swico.tsumind.com
-AppSupportURL={#AppUrl}/issues
-AppUpdatesURL={#AppUrl}/releases
+AppPublisherURL={#AppUrl}
+AppSupportURL={#AppUrl}/docs/
+AppUpdatesURL={#AppUrl}/download/
 VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Setup

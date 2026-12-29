@@ -22,10 +22,10 @@ CÔNG CỤ ĐỌC NHỮNG GÌ
 
 DỮ LIỆU ĐI ĐÂU
 --------------
-KHÔNG đi đâu cả.
+Kết quả quét KHÔNG đi đâu cả.
 
-Công cụ không kết nối Internet và không gửi bất kỳ thông tin nào ra ngoài.
-Mọi kết quả chỉ được ghi ra đĩa của chính máy này, vào thư mục bạn chỉ định.
+Kết nối mạng duy nhất là hỏi máy chủ api.github.com xem đã có phiên bản mới
+chưa; kết nối đó chỉ để lộ địa chỉ IP và số phiên bản. Mọi kết quả chỉ được ghi ra đĩa của chính máy này, vào thư mục bạn chỉ định.
 
 Từ lúc file kết quả được ghi ra, dữ liệu thuộc quyền kiểm soát của bạn. Nếu bạn
 gửi báo cáo cho người khác, hãy nhớ nó chứa số sê-ri phần cứng và toàn bộ danh
@@ -45,6 +45,6 @@ Không dùng báo cáo này làm căn cứ duy nhất cho bất kỳ quyết đ�
 dứt hợp đồng lao động hay xử phạt nào. Chi tiết xem file EULA.txt mục 3.
 
 
-MÃ NGUỒN VÀ TÀI LIỆU
---------------------
-https://github.com/tsumind-org/tsuswico
+TÀI LIỆU VÀ HỖ TRỢ
+------------------
+https://swico.tsumind.com/docs/

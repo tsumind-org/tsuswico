@@ -79,9 +79,8 @@ git push -u origin main
 
 Rồi trên Windows `git clone` như bình thường.
 
-> Nếu đổi tên repo, phải sửa lại URL ở: `README.md`,
-> `Directory.Build.props` (`RepositoryUrl`), `packaging/winget/...` (3 file),
-> `packaging/innosetup/swico.iss` (`AppUrl`), `EULA.txt` mục 7, `PRIVACY.md`.
+> Nếu đổi tên repo, phải sửa lại URL ở: `README.md`, `packaging/winget/...` (`InstallerUrl`), `UpdateAdapters.cs`,
+> `website/public/_redirects`. Địa chỉ người dùng thấy (`PackageProjectUrl`, `AppUrl`) là `swico.tsumind.com`.
 
 ---
 
