@@ -6,6 +6,8 @@
 
 ## [Chưa phát hành]
 
+## [26.12.3101] - 31/12/2026
+
 ### Bảo mật
 
 - `--no-update-check` không còn tác dụng: lệnh cũ vẫn chạy, nhưng có bản mới thì phải cập nhật. Máy không có mạng vẫn quét
