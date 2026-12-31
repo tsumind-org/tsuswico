@@ -16,7 +16,7 @@ Quy trình: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3. Job `virustotal` c�
 ## Gửi hãng
 
 Thư soạn sẵn gộp cả hệ (mỗi hãng một thư): `~/projects/logs/handover/20261122-AV1_bao-nham-antivirus-toan-he.md` mục 3 -
-DeepInstinct qua email `vt-fps-requests@deepinstinct.com`; APEX = SecureAge, biểu mẫu https://www.secureage.com/contact-us
+DeepInstinct qua email `vt-fps-requests@deepinstinct.com`; APEX = SecureAge, biểu mẫu https://uav.secureage.com/falsepositive/index.php
 ("Submit false positive"). Nguồn kênh: https://docs.virustotal.com/docs/false-positive-contacts.
 
 ## Hồ sơ báo nhầm (DISTRIBUTION_TRUST mục 3.1) - 👤 nộp ở cổng false positive của APEX và DeepInstinct
@@ -34,7 +34,7 @@ DeepInstinct qua email `vt-fps-requests@deepinstinct.com`; APEX = SecureAge, bi�
 | --- | --- | --- | --- | --- |
 | 23/11/2026 | DeepInstinct | email `vt-fps-requests@deepinstinct.com` từ `security@tsudev.com` (Resend) | setup 26.11.2201 (+ 2 tệp Lotus Share) | Resend `01a20843-b49e-7dee-9217-045bfca4857e` |
 | 30/12/2026 | DeepInstinct | email, kèm đính chính thư 23/11 | setup 26.11.2201 | Gmail `1a2c554a26b66194` |
-| 30/12/2026 | SecureAge (APEX) | biểu mẫu https://www.secureage.com/contact-us | setup 26.11.2201 | không cấp mã, trang báo "Report Submitted" |
+| 30/12/2026 | SecureAge (APEX) | biểu mẫu https://uav.secureage.com/falsepositive/index.php | setup 26.11.2201 | không cấp mã, trang báo "Report Submitted" |
 
 ## Phòng từ khi dựng
 
