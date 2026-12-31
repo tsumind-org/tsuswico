@@ -11,7 +11,7 @@
        DD va NN deu PHAI du hai chu so - xem docs/VERSIONING.md.
        ============================================================ -->
   <PropertyGroup>
-    <VersionPrefix>26.11.2201</VersionPrefix>
+    <VersionPrefix>26.12.3101</VersionPrefix>
     <Company>TsuMIND</Company>
     <Authors>TsuMIND</Authors>
     <Product>TsuSwico</Product>
