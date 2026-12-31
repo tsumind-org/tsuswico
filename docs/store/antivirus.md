@@ -10,6 +10,7 @@ Quy trình: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3. Job `virustotal` c�
 | 22/11/2026 | `tsuswico_26.11.2201_windows-x64-setup.exe` (bản dựng đầu, Inno `SolidCompression=yes`, KHÔNG công bố) | `f198cc29ab1c4dc6be3a0cfc3e75899e11adb1c2aaafc505710f39a48d55ad9d` | APEX `Malicious`, DeepInstinct `MALICIOUS` (2/74, cả hai học máy) | `swico.exe` bên trong 0/70, zip 0/74 ⇒ cờ thuộc lớp bọc Inno nén solid. Đổi `SolidCompression=no` (cách tsucontact đã đo 0/74), xoá Release nháp, dựng lại cùng số hiệu. Không nộp báo nhầm | Vẫn 2/74 ⇒ không phải do solid |
 | 22/11/2026 | `tsuswico_26.11.2201_windows-x64-setup.exe` (bản dựng lại, `SolidCompression=no`, **ĐÃ CÔNG BỐ**) | `5439b7cbb3cea3bfe73abcad2f597102ebf48f16d0f6ceb131875f927be346db` | APEX `Malicious`, DeepInstinct `MALICIOUS` (2/74) | Đo đối chứng: bộ cài **26.11.2001** đang công bố = 1/74 (APEX) ⇒ cờ APEX có từ trước, bám lớp bọc Inno chưa ký; `swico.exe` 0/70, zip 0/74. Công bố vì bản trước nhúng runtime .NET 8 hết vá (agent chọn theo uỷ quyền của chủ dự án 22/11/2026); ghi chú minh bạch trong Release notes | 👤 nộp báo nhầm APEX + DeepInstinct (hạn nội bộ 24/11/2026) - hồ sơ dưới |
 | 22/11/2026 | `tsuswico_26.11.2001_windows-x64-setup.exe` (đo đối chứng, tải lên VT lần đầu) | `7a1ec864f8c3fcf28fccb3c183dfd2ca19f7ee49999ad93983028fe14a3cb196` | APEX `Malicious` (1/74) | Bản cũ, đã thay bằng 26.11.2201 | Gộp vào hồ sơ APEX |
+| 30/12/2026 (đo lại) | `tsuswico_26.11.2201_windows-x64-setup.exe` (đang phát hành) | `5439b7cbb3cea3bfe73abcad2f597102ebf48f16d0f6ceb131875f927be346db` | APEX, DeepInstinct (2 cờ) | Nộp lại 30/12/2026, xem mục "Đã gửi" | Đo lại từ 02/01 đến 06/01/2027 |
 | 31/12/2026 | `tsuswico_26.12.3101_windows-x64-setup.exe` (Release `v26.12.3101` giữ NHÁP; `portable.zip` 0/74) | `eb3fcefa8519c0b64c242d200719eb9c6b69822bfb6493fc10209d4034d15c17` | DeepInstinct `Malicious` (1/68) | Chờ nộp qua `vt-fps-requests@deepinstinct.com` (hạn 02/01/2027); cờ học máy kiểu bộ cài Inno chưa ký, từng tự hết ở bản dựng lại | Chưa có |
 
 ## Gửi hãng
@@ -32,8 +33,8 @@ DeepInstinct qua email `vt-fps-requests@deepinstinct.com`; APEX = SecureAge, bi�
 | Ngày | Hãng | Kênh | Tệp | Mã |
 | --- | --- | --- | --- | --- |
 | 23/11/2026 | DeepInstinct | email `vt-fps-requests@deepinstinct.com` từ `security@tsudev.com` (Resend) | setup 26.11.2201 (+ 2 tệp Lotus Share) | Resend `01a20843-b49e-7dee-9217-045bfca4857e` |
-
-APEX (SecureAge, biểu mẫu): 👤 chủ dự án tự nộp.
+| 30/12/2026 | DeepInstinct | email, kèm đính chính thư 23/11 | setup 26.11.2201 | Gmail `1a2c554a26b66194` |
+| 30/12/2026 | SecureAge (APEX) | biểu mẫu https://www.secureage.com/contact-us | setup 26.11.2201 | không cấp mã, trang báo "Report Submitted" |
 
 ## Phòng từ khi dựng
 
