@@ -7,11 +7,11 @@ bạn xác nhận đã đọc, hiểu và đồng ý với các điều khoản 
 
 1. CẤP PHÉP
 
-Phần mềm này là mã nguồn mở, phát hành theo giấy phép Apache License 2.0.
+Phần mềm này phát hành theo giấy phép Apache License 2.0.
 Toàn văn giấy phép được cài kèm trong file LICENSE và có tại:
 http://www.apache.org/licenses/LICENSE-2.0
 
-Bạn được sử dụng miễn phí, không giới hạn số lượng máy, cho cả mục đích cá nhân
+Bạn được sử dụng trên không giới hạn số lượng máy, cho cả mục đích cá nhân
 lẫn thương mại.
 
 
