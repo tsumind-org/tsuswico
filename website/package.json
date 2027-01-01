@@ -14,8 +14,8 @@
     "cai-bang-lenh": "node scripts/cai-bang-lenh.mjs"
   },
   "dependencies": {
-    "astro": "7.5.3",
-    "marked": "18.4.4"
+    "astro": "7.5.4",
+    "marked": "18.4.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
