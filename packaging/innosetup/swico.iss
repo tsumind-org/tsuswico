@@ -33,7 +33,7 @@ AppSupportURL={#AppUrl}/docs/
 AppUpdatesURL={#AppUrl}/download/
 VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#AppPublisher}
-VersionInfoDescription={#AppName} Setup
+VersionInfoDescription={#AppName} - bộ cài
 VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 
 ; Exe tu xin quyen quan tri (app.manifest) nen cai THEO MAY vao Program Files: thu muc nguoi dung ghi duoc cho phep ma
@@ -105,20 +105,14 @@ RestartApplications=no
 ; Inno Setup 6 mac dinh (chi tai rieng tu jrsoftware.org/files/istrans/).
 ; Vi vay file duoc kem thang trong repo - neu tro toi "compiler:Languages\..."
 ; thi ISCC se bao loi tren may sach va tren runner cua GitHub.
-Name: "en"; MessagesFile: "compiler:Default.isl"
-#if FileExists(AddBackslash(SourcePath) + "Vietnamese.isl")
+; Chi tieng Viet (PRODUCT_POLICY.md muc 1). Thieu tep thi ISCC phai bao loi, khong duoc im lang ra bo cai tieng Anh.
 Name: "vi"; MessagesFile: "Vietnamese.isl"
-#endif
 
 [CustomMessages]
 vi.AddToPathTask=Thêm vào biến môi trường PATH (chạy được lệnh "swico" từ mọi thư mục)
-en.AddToPathTask=Add to PATH environment variable (run "swico" from any directory)
 vi.DesktopIconTask=Tạo lối tắt ngoài Màn hình nền
-en.DesktopIconTask=Create a desktop shortcut
 vi.LaunchAfterInstall=Chạy thử %1 ngay bây giờ
-en.LaunchAfterInstall=Run %1 now
 vi.ViewReadme=Xem hướng dẫn sử dụng
-en.ViewReadme=View the user guide
 
 [Tasks]
 Name: "addtopath"; Description: "{cm:AddToPathTask}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkedonce
@@ -141,6 +135,9 @@ Type: files; Name: "{group}\Tsu Swico.lnk"
 Type: files; Name: "{group}\Gỡ cài đặt Tsu Swico.lnk"
 Type: files; Name: "{group}\Uninstall Tsu Swico.lnk"
 Type: files; Name: "{autodesktop}\Tsu Swico.lnk"
+; Ban cu cai bang tieng Anh: xoa loi tat ten tieng Anh de khong trung voi loi tat tieng Viet.
+Type: files; Name: "{group}\Uninstall {#AppName}.lnk"
+Type: files; Name: "{group}\{#AppName} - View the user guide.lnk"
 ; Loi tat huong dan truoc day khong co ten san pham. Chi xoa trong nhom rieng cua TsuSwico: nhom chung TsuMIND co the co
 ; loi tat trung ten cua san pham khac.
 Type: files; Name: "{group}\Xem hướng dẫn sử dụng.lnk"; Check: NhomRieng
