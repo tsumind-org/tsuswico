@@ -41,6 +41,8 @@ VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 DefaultDirName={autopf}\TsuMIND\{#AppName}
 DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
+; Bo trang "San sang cai dat": chi con dieu khoan -> tuy chon -> tien do -> man cuoi (LO-0139).
+DisableReadyPage=yes
 AllowNoIcons=yes
 
 ; Cong cu can quyen Administrator de doc ban quyen/Defender/DISM, nen cai dat
@@ -111,7 +113,6 @@ Name: "vi"; MessagesFile: "Vietnamese.isl"
 [CustomMessages]
 vi.AddToPathTask=Thêm vào biến môi trường PATH (chạy được lệnh "swico" từ mọi thư mục)
 vi.DesktopIconTask=Tạo lối tắt ngoài Màn hình nền
-vi.LaunchAfterInstall=Chạy thử %1 ngay bây giờ
 vi.ViewReadme=Xem hướng dẫn sử dụng
 
 [Tasks]
@@ -142,13 +143,19 @@ Type: files; Name: "{group}\{#AppName} - View the user guide.lnk"
 ; loi tat trung ten cua san pham khac.
 Type: files; Name: "{group}\Xem hướng dẫn sử dụng.lnk"; Check: NhomRieng
 Type: files; Name: "{group}\View the user guide.lnk"; Check: NhomRieng
+; Loi tat huong dan cu tro toi README.md (Windows khong mo duoc): thay bang Huong-dan.url.
+Type: files; Name: "{group}\{#AppName} - Xem hướng dẫn sử dụng.lnk"
 
 [Icons]
 Name: "{group}\{#AppName}";                 Filename: "{app}\{#AppExeName}"
 ; Nhom TsuMIND dung chung cho nhieu san pham nen ten loi tat phai co ten san pham.
-Name: "{group}\{#AppName} - {cm:ViewReadme}";            Filename: "{app}\README.md"
+; Windows khong co chuong trinh mo .md mac dinh nen tro toi trang huong dan (tep .url tao o muc [INI]).
+Name: "{group}\{#AppName} - {cm:ViewReadme}";            Filename: "{app}\Huong-dan.url"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}";           Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
+
+[INI]
+Filename: "{app}\Huong-dan.url"; Section: "InternetShortcut"; Key: "URL"; String: "{#AppUrl}/docs/"
 
 [Registry]
 ; Them {app} vao PATH cua toan may. Kiem tra truoc bang NeedsAddPath() de
@@ -157,14 +164,13 @@ Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Session Manager\Environmen
     ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}"; \
     Tasks: addtopath; Check: NeedsAddPath(ExpandConstant('{app}'))
 
-[Run]
-Filename: "{app}\{#AppExeName}"; Parameters: "--help"; \
-    Description: "{cm:LaunchAfterInstall,{#AppName}}"; \
-    Flags: postinstall nowait skipifsilent runascurrentuser
+; Khong co muc [Run]: swico.exe la chuong trinh dong lenh, chay o day thi cua so den chi loe len roi tat, va neu
+; quet loi thi thong bao bien mat cung cua so (LO-0139). Nguoi dung quet tu loi tat "TsuSwico" trong Start Menu.
 
 [UninstallDelete]
 ; Chi xoa thu muc rong con lai. TUYET DOI khong dong toi cac thu muc ket qua
 ; ra quet - do la du lieu cua nguoi dung, khong phai cua trinh cai dat.
+Type: files; Name: "{app}\Huong-dan.url"
 Type: dirifempty; Name: "{app}"
 
 [Code]
