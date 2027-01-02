@@ -184,7 +184,7 @@ Chạy tối thiểu trên 3 máy khác nhau. Càng khác nhau càng tốt.
 
 | # | Việc cần làm | Kỳ vọng | Kết quả thật |
 |---|---|---|---|
-| F1 | Chạy `tsuswico_<phiên-bản>_x64-setup.exe` | Hiện EULA, cài được, hiện tiếng Việt | |
+| F1 | Chạy `tsuswico_<phiên-bản>_x64-setup.exe` | Màn đầu có nút "Cài đặt" và địa chỉ điều khoản, bấm tối đa 3 lần, hiện tiếng Việt | |
 | F2 | Mở Command Prompt mới, gõ `swico --help` | Chạy được (nếu đã chọn thêm vào PATH) | |
 | F3 | Bảng điều khiển → Programs | Có mục "TsuSwico", gỡ được | |
 | F4 | Sau khi gỡ: kiểm tra biến PATH | Đường dẫn đã bị rút ra, không để lại rác | |
