@@ -1,4 +1,4 @@
-; ============================================================================
+﻿; ============================================================================
 ;  TsuSwico - kich ban dong goi Inno Setup 6
 ;
 ;  Bien dich:
@@ -41,7 +41,9 @@ VersionInfoCopyright=Copyright (C) 2026 {#AppPublisher}
 DefaultDirName={autopf}\TsuMIND\{#AppName}
 DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
-; Bo trang "San sang cai dat": chi con dieu khoan -> tuy chon -> tien do -> man cuoi (LO-0139).
+; Ba lan bam: tuy chon (co nut "Cài đặt") -> tien do -> huong dan ngan -> man cuoi (LO-0139, PACKAGING.md muc 3.3).
+; Cai lai giu thu muc cu; muon doi cho thi chay bo cai kem /DIR="...".
+DisableDirPage=yes
 DisableReadyPage=yes
 AllowNoIcons=yes
 
@@ -61,7 +63,7 @@ ArchitecturesInstallIn64BitMode=x64
 #endif
 MinVersion=10.0
 
-LicenseFile=..\..\EULA.txt
+; Dieu khoan dan bang dia chi o man tuy chon; EULA.txt van duoc chep vao thu muc cai.
 ; Trinh cai dat hien file nay nhu VAN BAN THUAN. Dung .md o day se hien nguyen
 ; cac dau markdown, nen cho tro toi ban .txt sinh rieng cho trinh cai dat.
 InfoAfterFile=SAU-KHI-CAI.txt
@@ -109,6 +111,11 @@ RestartApplications=no
 ; thi ISCC se bao loi tren may sach va tren runner cua GitHub.
 ; Chi tieng Viet (PRODUCT_POLICY.md muc 1). Thieu tep thi ISCC phai bao loi, khong duoc im lang ra bo cai tieng Anh.
 Name: "vi"; MessagesFile: "Vietnamese.isl"
+
+[Messages]
+WizardSelectTasks=Cài {#AppName} lên máy này
+SelectTasksDesc=Cài cho mọi người dùng, cần quyền quản trị
+SelectTasksLabel2=Bấm "Cài đặt" là bạn đồng ý với điều khoản tại {#AppUrl}/terms/
 
 [CustomMessages]
 vi.AddToPathTask=Thêm vào biến môi trường PATH (chạy được lệnh "swico" từ mọi thư mục)
@@ -173,6 +180,8 @@ Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Session Manager\Environmen
 Type: files; Name: "{app}\Huong-dan.url"
 Type: dirifempty; Name: "{app}"
 
+; BOCAI-MAY: InfoAfterFile - chương trình dòng lệnh, màn này chỉ cách mở cửa sổ lệnh và gõ swico
+; BOCAI-MAY: Run - chương trình dòng lệnh, màn hướng dẫn cuối chỉ cách chạy, không có cửa sổ để mở
 [Code]
 { Nhom Start Menu la nhom rieng cua TsuSwico (ban cai cu), khong phai nhom chung TsuMIND. }
 function NhomRieng: Boolean;
@@ -223,4 +232,11 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
     RemoveFromPath(ExpandConstant('{app}'));
+end;
+
+// Đã tắt màn xác nhận thì Inno vẫn ghi "Tiếp theo" trên màn cuối trước khi cài: đổi thành "Cài đặt" cho đúng việc nút làm.
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
 end;
