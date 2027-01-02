@@ -53,6 +53,7 @@ nên phần đổi kiểu dáng chờ chuẩn mới, phần lỗi chức năng v
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Kiểm định đo lại**:
+- **Đã làm**: #168 bỏ ô chạy thử loé cửa sổ, lối tắt hướng dẫn mở trang web, bỏ màn xác nhận; #169 bỏ màn điều khoản, còn 3 lần bấm.
+- **Còn lại**: chưa nhìn trên Windows thật; bản công khai mới nhất vẫn là bản cũ, chờ hãng diệt virus gỡ báo nhầm.
+- **Ngày**: 02/01/2027
+- **Kiểm định đo lại**: chờ bản phát hành kế.
