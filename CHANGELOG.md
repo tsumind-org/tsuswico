@@ -6,6 +6,10 @@
 
 ## [Chưa phát hành]
 
+### Thay đổi
+
+- Bộ cài chỉ còn tiếng Việt, không còn màn hình và lối tắt tiếng Anh.
+
 ## [26.12.3101] - 31/12/2026
 
 ### Bảo mật
