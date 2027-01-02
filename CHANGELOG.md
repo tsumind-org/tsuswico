@@ -9,6 +9,8 @@
 ### Thay đổi
 
 - Bộ cài chỉ còn tiếng Việt, không còn màn hình và lối tắt tiếng Anh.
+- Bộ cài gọn hơn: bỏ trang "Sẵn sàng cài đặt"; bỏ ô "Chạy thử" ở màn cuối (trước đây chỉ loé cửa sổ đen rồi tắt).
+- Lối tắt "Xem hướng dẫn sử dụng" mở trang hướng dẫn trên swico.tsumind.com thay vì tệp README.md mà Windows không mở được.
 
 ## [26.12.3101] - 31/12/2026
 
